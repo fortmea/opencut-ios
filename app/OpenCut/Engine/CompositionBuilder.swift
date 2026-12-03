@@ -51,11 +51,13 @@ struct TimelineStructure: Equatable {
 enum BuildError: LocalizedError {
     case emptyProject
     case cannotAddTrack
+    case insert(String, any Error)
 
     var errorDescription: String? {
         switch self {
         case .emptyProject: "O projeto está vazio."
         case .cannotAddTrack: "Não foi possível montar a composição."
+        case .insert(let what, let error): "Não foi possível inserir \(what): \(error.localizedDescription) (\((error as NSError).code))"
         }
     }
 }
@@ -99,6 +101,8 @@ final class CompositionBuilder {
 
         let composition = AVMutableComposition()
         var videoTrackIDs: [CMPersistentTrackID] = []
+        // Where each track's content ends; a new track's `timeRange` is not reliable for this.
+        var ends: [CMPersistentTrackID: CMTime] = [:]
         var mixParameters: [AVMutableAudioMixInputParameters] = []
 
         func addTrack(_ type: AVMediaType) throws -> AVMutableCompositionTrack {
@@ -123,8 +127,13 @@ final class CompositionBuilder {
         let blank = try await load(BlankVideo.url())
         if let blankVideo = blank.video {
             let track = try addTrack(.video)
-            let range = CMTimeRange(start: .zero, duration: blank.duration)
-            try track.insertTimeRange(range, of: blankVideo, at: .zero)
+            let source = try await blankVideo.load(.timeRange)
+            let range = CMTimeRange(start: .zero, duration: source.duration)
+            do {
+                try track.insertTimeRange(range, of: blankVideo, at: .zero)
+            } catch {
+                throw BuildError.insert("o fundo", error)
+            }
             track.scaleTimeRange(range, toDuration: Self.time(total))
         }
 
@@ -145,13 +154,15 @@ final class CompositionBuilder {
                 if let video = loaded.video {
                     while mainVideo.count <= index % 2 { mainVideo.append(try addTrack(.video)) }
                     let track = mainVideo[index % 2]
-                    try place(video, clip: clip, sourceLength: loaded.duration, at: start, into: track)
+                    ends[track.trackID] = try place(video, clip: clip, sourceLength: loaded.duration, at: start, into: track,
+                                                    end: ends[track.trackID] ?? .zero, what: "o clipe \(index + 1)")
                     source = .track(track.trackID, orientation: clip.media.orientation)
                 }
                 if let audio = loaded.audio {
                     while mainAudio.count <= index % 2 { mainAudio.append(try addTrack(.audio)) }
                     let track = mainAudio[index % 2]
-                    try place(audio, clip: clip, sourceLength: loaded.duration, at: start, into: track)
+                    ends[track.trackID] = try place(audio, clip: clip, sourceLength: loaded.duration, at: start, into: track,
+                                                    end: ends[track.trackID] ?? .zero, what: "o som do clipe \(index + 1)")
                     if let parameters = parameters(for: track) {
                         Self.setVolume(parameters, start: start, duration: clip.duration, volume: clip.muted ? 0 : clip.volume,
                                        fadeIn: max(clip.fadeIn, transitionIn), fadeOut: max(clip.fadeOut, transitionOut))
@@ -182,14 +193,16 @@ final class CompositionBuilder {
                 if let video = loaded.video {
                     if overlayVideo[lane] == nil { overlayVideo[lane] = try addTrack(.video) }
                     if let track = overlayVideo[lane] {
-                        try place(video, clip: clip, sourceLength: loaded.duration, at: item.start, into: track)
+                        ends[track.trackID] = try place(video, clip: clip, sourceLength: loaded.duration, at: item.start, into: track,
+                                                        end: ends[track.trackID] ?? .zero, what: "uma sobreposição")
                         source = .track(track.trackID, orientation: clip.media.orientation)
                     }
                 }
                 if let audio = loaded.audio {
                     if overlayAudio[lane] == nil { overlayAudio[lane] = try addTrack(.audio) }
                     if let track = overlayAudio[lane] {
-                        try place(audio, clip: clip, sourceLength: loaded.duration, at: item.start, into: track)
+                        ends[track.trackID] = try place(audio, clip: clip, sourceLength: loaded.duration, at: item.start, into: track,
+                                                        end: ends[track.trackID] ?? .zero, what: "o som de uma sobreposição")
                         if let parameters = parameters(for: track) {
                             Self.setVolume(parameters, start: item.start, duration: clip.duration, volume: clip.muted ? 0 : clip.volume,
                                            fadeIn: clip.fadeIn, fadeOut: clip.fadeOut)
@@ -214,8 +227,9 @@ final class CompositionBuilder {
             let lane = audioLanes[item.id] ?? 0
             if audioTracks[lane] == nil { audioTracks[lane] = try addTrack(.audio) }
             guard let track = audioTracks[lane] else { continue }
-            try place(audio, sourceStart: item.sourceStart, sourceDuration: item.sourceDuration, speed: item.speed,
-                      sourceLength: loaded.duration, at: item.start, into: track)
+            ends[track.trackID] = try place(audio, sourceStart: item.sourceStart, sourceDuration: item.sourceDuration, speed: item.speed,
+                                            sourceLength: loaded.duration, at: item.start, into: track,
+                                            end: ends[track.trackID] ?? .zero, what: "um áudio")
             if let parameters = parameters(for: track) {
                 Self.setVolume(parameters, start: item.start, duration: item.duration, volume: item.volume,
                                fadeIn: item.fadeIn, fadeOut: item.fadeOut)
@@ -242,31 +256,37 @@ final class CompositionBuilder {
         )
     }
 
-    private func place(_ source: AVAssetTrack, clip: Clip, sourceLength: CMTime, at start: Double, into track: AVMutableCompositionTrack) throws {
+    private func place(_ source: AVAssetTrack, clip: Clip, sourceLength: CMTime, at start: Double,
+                       into track: AVMutableCompositionTrack, end: CMTime, what: String) throws -> CMTime {
         try place(source, sourceStart: clip.sourceStart, sourceDuration: clip.sourceDuration, speed: clip.speed,
-                  sourceLength: sourceLength, at: start, into: track)
+                  sourceLength: sourceLength, at: start, into: track, end: end, what: what)
     }
 
-    /// Inserts `sourceDuration` seconds of `source` at `start`, stretched by `speed`. Gaps on the
-    /// track are filled with empty time first.
+    /// Inserts `sourceDuration` seconds of `source` at `start`, stretched by `speed`, after `end`
+    /// (where the track's content ends). Gaps are filled with empty time. Returns the new end.
     private func place(_ source: AVAssetTrack, sourceStart: Double, sourceDuration: Double, speed: Double,
-                       sourceLength: CMTime, at start: Double, into track: AVMutableCompositionTrack) throws {
+                       sourceLength: CMTime, at start: Double, into track: AVMutableCompositionTrack,
+                       end: CMTime, what: String) throws -> CMTime {
         let available = max(0, sourceLength.seconds - sourceStart)
         let length = min(sourceDuration, available)
-        guard length > 0.01 else { return }
+        guard length > 0.01 else { return end }
         let range = CMTimeRange(start: Self.time(sourceStart), duration: Self.time(length))
         var at = Self.time(start)
-        let end = track.timeRange.duration == .zero ? CMTime.zero : track.timeRange.end
         if at < end {
             // Rounding can make neighbours overlap by a few ticks; never insert into the middle.
             at = end
         } else if at > end {
             track.insertEmptyTimeRange(CMTimeRange(start: end, end: at))
         }
-        try track.insertTimeRange(range, of: source, at: at)
-        if abs(speed - 1) > 0.0001 {
-            track.scaleTimeRange(CMTimeRange(start: at, duration: range.duration), toDuration: Self.time(length / speed))
+        do {
+            try track.insertTimeRange(range, of: source, at: at)
+        } catch {
+            throw BuildError.insert(what, error)
         }
+        guard abs(speed - 1) > 0.0001 else { return at + range.duration }
+        let stretched = Self.time(length / speed)
+        track.scaleTimeRange(CMTimeRange(start: at, duration: range.duration), toDuration: stretched)
+        return at + stretched
     }
 
     /// Volume of one segment of an audio track, with fades.

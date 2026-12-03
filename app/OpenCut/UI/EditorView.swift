@@ -7,6 +7,11 @@ enum PickPurpose: Equatable {
     case mainTrack, overlay, replace
 }
 
+/// What the file importer is open for.
+enum FileImport: Equatable {
+    case media, music
+}
+
 /// The editor: preview, transport, timeline, contextual tool bar and tool panels.
 struct EditorView: View {
     @Bindable var model: EditorModel
@@ -14,8 +19,8 @@ struct EditorView: View {
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var pickPurpose: PickPurpose?
     @State private var activePurpose: PickPurpose = .mainTrack
-    @State private var importingFiles = false
-    @State private var importingMusic = false
+    @State private var fileImport: FileImport?
+    @State private var activeFileImport: FileImport = .media
     @State private var renaming = false
     @State private var newName = ""
 
@@ -25,10 +30,9 @@ struct EditorView: View {
             PreviewArea(model: model)
                 .frame(maxHeight: .infinity)
             transportBar
-            EditorTimeline(model: model, onAddMedia: { pickPurpose = .mainTrack })
+            EditorTimeline(model: model, onAddMedia: { open(.mainTrack) })
                 .frame(height: 236)
-            EditorToolbar(model: model, pick: { pickPurpose = $0 }, importFiles: { importingFiles = true },
-                          importMusic: { importingMusic = true })
+            EditorToolbar(model: model, pick: { open($0) }, importFiles: { open(.media) }, importMusic: { open(.music) })
         }
         .background(Theme.background.ignoresSafeArea())
         .sheet(item: $model.panel) { panel in
@@ -44,9 +48,6 @@ struct EditorView: View {
                       selectionBehavior: .ordered,
                       matching: .any(of: [.videos, .images]),
                       preferredItemEncoding: .current)
-        .onChange(of: pickPurpose) { _, purpose in
-            if let purpose { activePurpose = purpose }
-        }
         .onChange(of: pickerItems) { _, items in
             guard !items.isEmpty else { return }
             let purpose = activePurpose
@@ -63,20 +64,22 @@ struct EditorView: View {
                 }
             }
         }
-        .fileImporter(isPresented: $importingFiles, allowedContentTypes: [.movie, .image], allowsMultipleSelection: true) { result in
+        // One file importer only: SwiftUI honours a single `.fileImporter` per view.
+        .fileImporter(isPresented: Binding(get: { fileImport != nil }, set: { if !$0 { fileImport = nil } }),
+                      allowedContentTypes: activeFileImport == .music ? [.audio, .movie] : [.movie, .image],
+                      allowsMultipleSelection: activeFileImport == .media) { result in
             guard case .success(let urls) = result else { return }
+            let purpose = activeFileImport
             Task {
                 let refs = await model.importMedia(urls, move: false)
-                model.addToMainTrack(refs)
-            }
-        }
-        .fileImporter(isPresented: $importingMusic, allowedContentTypes: [.audio, .movie], allowsMultipleSelection: false) { result in
-            guard case .success(let urls) = result else { return }
-            Task {
-                let refs = await model.importMedia(urls, move: false)
-                if var first = refs.first {
-                    if first.kind == .video { first.kind = .audio }
-                    model.addMusic(first)
+                switch purpose {
+                case .media:
+                    model.addToMainTrack(refs)
+                case .music:
+                    if var first = refs.first {
+                        if first.kind == .video { first.kind = .audio }
+                        model.addMusic(first)
+                    }
                 }
             }
         }
@@ -89,6 +92,17 @@ struct EditorView: View {
         .toast($model.toast)
         .persistentSystemOverlays(.hidden)
         .statusBarHidden()
+    }
+
+    /// Remembers what a picker is for before showing it (the purpose outlives the presentation).
+    private func open(_ purpose: PickPurpose) {
+        activePurpose = purpose
+        pickPurpose = purpose
+    }
+
+    private func open(_ purpose: FileImport) {
+        activeFileImport = purpose
+        fileImport = purpose
     }
 
     // MARK: Top bar
