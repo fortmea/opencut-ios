@@ -67,6 +67,9 @@ enum BuildError: LocalizedError {
 @MainActor
 final class CompositionBuilder {
     private struct Loaded {
+        /// Kept alive here: a track does not retain its asset, and inserting from a track whose
+        /// asset is gone fails with an "unknown error" (-11800 / -12780).
+        let asset: AVURLAsset
         let video: AVAssetTrack?
         let audio: AVAssetTrack?
         let duration: CMTime
@@ -89,7 +92,7 @@ final class CompositionBuilder {
         let video = try await asset.loadTracks(withMediaType: .video).first
         let audio = try await asset.loadTracks(withMediaType: .audio).first
         let duration = try await asset.load(.duration)
-        let loaded = Loaded(video: video, audio: audio, duration: duration)
+        let loaded = Loaded(asset: asset, video: video, audio: audio, duration: duration)
         cache[url] = loaded
         return loaded
     }
