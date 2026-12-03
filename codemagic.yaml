@@ -1,0 +1,36 @@
+workflows:
+  minicut-unsigned-ipa:
+    name: MiniCutToGo unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build (device, unsigned)
+        script: |
+          set -o pipefail
+          xcodebuild \
+            -project MiniCut/MiniCut.xcodeproj \
+            -target MiniCutToGo \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            ONLY_ACTIVE_ARCH=NO \
+            clean build
+      - name: Package .app into .ipa
+        script: |
+          set -euo pipefail
+          APP_PATH="$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)"
+          if [ -z "$APP_PATH" ]; then echo "No .app produced"; exit 1; fi
+          echo "Found app: $APP_PATH"
+          rm -rf Payload MiniCutToGo.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry MiniCutToGo.ipa Payload
+          ls -lh MiniCutToGo.ipa
+    artifacts:
+      - MiniCutToGo.ipa
