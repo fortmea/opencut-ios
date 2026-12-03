@@ -6,6 +6,9 @@ on:
     paths-ignore: [ 'README.md' ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-26
@@ -49,3 +52,14 @@ jobs:
           name: MiniCutToGo-unsigned-ipa
           path: MiniCutToGo.ipa
           if-no-files-found: error
+
+      - name: Publish IPA to a Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" MiniCutToGo.ipa \
+            --title "MiniCutToGo unsigned IPA (build ${{ github.run_number }})" \
+            --notes "Unsigned MiniCutToGo.ipa built on macos-26. Sideload only (AltStore/Sideloadly)." \
+          || gh release upload "$TAG" MiniCutToGo.ipa --clobber
