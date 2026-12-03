@@ -91,10 +91,19 @@ public final class MiniCutScene: SKScene, SKInputHandler {
         )
 
         let aspectRatio: CGFloat = 16 / 9
-        let videoHeight = initialFrame.height / 2.5
-        let videoWidth = videoHeight * aspectRatio
-        let panelWidth = (initialFrame.width - videoWidth - ViewDefaults.padding) / 2
-        let timelineHeight = initialFrame.height - videoHeight - toolbar.calculateAccumulatedFrame().height - title.calculateAccumulatedFrame().height - 4 * ViewDefaults.padding
+        var videoHeight = initialFrame.height / 2.5
+        var videoWidth = videoHeight * aspectRatio
+        // On narrow/portrait screens the height-derived video would be wider than
+        // the scene, making the side panels negative-width — SpriteKit then crashes
+        // with "Invalid size specified". Cap the video so both panels stay positive.
+        let minPanelWidth: CGFloat = 60
+        let maxVideoWidth = initialFrame.width - ViewDefaults.padding - 2 * minPanelWidth
+        if videoWidth > maxVideoWidth {
+            videoWidth = max(1, maxVideoWidth)
+            videoHeight = videoWidth / aspectRatio
+        }
+        let panelWidth = max(minPanelWidth, (initialFrame.width - videoWidth - ViewDefaults.padding) / 2)
+        let timelineHeight = max(1, initialFrame.height - videoHeight - toolbar.calculateAccumulatedFrame().height - title.calculateAccumulatedFrame().height - 4 * ViewDefaults.padding)
 
         timeline = TimelineView(
             state: state,
