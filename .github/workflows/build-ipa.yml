@@ -18,7 +18,7 @@ jobs:
           set -o pipefail
           xcodebuild build \
             -project MiniCut/MiniCut.xcodeproj \
-            -target MiniCutToGo \
+            -scheme MiniCutToGo \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
