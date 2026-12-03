@@ -57,3 +57,12 @@ cd app && brew install xcodegen && xcodegen
 xcodebuild test -project OpenCut.xcodeproj -scheme OpenCut -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 CI (`.github/workflows/ci.yml`) runs the tests and uploads `OpenCut.ipa`; pushing a `v*` tag publishes a release.
+
+## Facts learnt
+
+- 2026-12-03: an `AVAssetTrack` does not retain its `AVAsset`; inserting from a track whose asset was
+  freed fails with -11800/-12780. `CompositionBuilder` keeps the asset with its tracks.
+- 2026-12-03: a new `AVMutableCompositionTrack`'s `timeRange` is not a reliable "end"; the builder tracks
+  each track's end itself.
+- 2026-12-03: local test loop: `~/dev/opencut-runner.sh` on the owner's Mac runs the tests in ~1 min
+  (CI waits up to 15 min for a macOS runner).

@@ -26,5 +26,5 @@
 
 ## Phase 4: Polimento
 
-- [ ] T013 Zero avisos com `SWIFT_TREAT_WARNINGS_AS_ERRORS = YES`
+- [X] T013 Zero avisos com `SWIFT_TREAT_WARNINGS_AS_ERRORS = YES`
 - [ ] T014 Medir a prévia num aparelho (lote 1) e ajustar `previewShortSide` se cair abaixo de 30 fps
