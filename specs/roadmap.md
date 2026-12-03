@@ -1,0 +1,51 @@
+# OpenCut — Roadmap e progresso
+
+Cada linha é uma feature do Spec Kit em `specs/NNN-nome/`; este arquivo é atualizado sempre que uma
+feature muda de estágio. Objetivo e restrições: `AGENTS.md` e `.specify/memory/constitution.md`.
+
+## Estágios
+
+`—` não iniciada · `spec` especificada · `plan` planejada · `tasks` tarefas prontas · `built` implementada,
+testes no host passam · `device` confirmada num aparelho pelo dono
+
+## Features
+
+| # | Feature | Depende de | Estágio | Lote no aparelho |
+|---|---------|-----------|---------|------------------|
+| 001 | [Biblioteca de projetos](001-project-library/spec.md): Criar, listar, abrir, renomear, duplicar e excluir projetos; salvar automaticamente. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 002 | [Importar mídia](002-media-import/spec.md): Trazer vídeos, fotos e áudio da galeria e de Arquivos, sem rede. | 001 | built | [lote 1](004-render-engine/quickstart.md) |
+| 003 | [Linha do tempo e edição básica](003-timeline-editing/spec.md): Linha do tempo multipista estilo CapCut: cursor fixo no centro, rolagem = tempo, zoom por pinça, seleção, dividir, aparar, duplicar, excluir, reordenar, desfazer/refazer. | 001, 002 | built | [lote 1](004-render-engine/quickstart.md) |
+| 004 | [Motor de render único](004-render-engine/spec.md): Prévia e exportação usam a mesma `AVComposition` e o mesmo compositor Core Image. | 003 | built | [lote 1](004-render-engine/quickstart.md) |
+| 005 | [Velocidade](005-speed/spec.md): Velocidade constante de 0,1x a 10x em clipes e áudios, mantendo o tom. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 006 | [Áudio](006-audio/spec.md): Volume (0–200%), mudo, fade in/out, música e sons de Arquivos, extrair áudio de clipes, formas de onda. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 007 | [Narração](007-voiceover/spec.md): Gravar voz pelo microfone a partir do cursor enquanto a linha do tempo toca. | 006 | built | [lote 1](004-render-engine/quickstart.md) |
+| 008 | [Texto](008-text/spec.md): Textos com fonte, cor, contorno, fundo, brilho neon, sombra, alinhamento, espaçamento e estilos prontos. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 009 | [Stickers](009-stickers/spec.md): Emojis como stickers, com animação pop por padrão. | 008 | built | [lote 1](004-render-engine/quickstart.md) |
+| 010 | [Sobreposições (picture-in-picture)](010-overlays/spec.md): Vídeos e fotos sobre a faixa principal, com posição, escala, rotação, opacidade e modo de mistura. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 011 | [Filtros e ajustes](011-filters-adjust/spec.md): 19 filtros com intensidade e 12 ajustes (brilho, contraste, saturação, exposição, temperatura, matiz, vibração, realces, sombras, nitidez, vinheta, esmaecer). | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 012 | [Efeitos](012-effects/spec.md): 20 efeitos combináveis, vários animados no tempo (tremor, pulsar, flash, glitch RGB, VHS, zoom blur…). | 011 | built | [lote 1](004-render-engine/quickstart.md) |
+| 013 | [Transições](013-transitions/spec.md): 20 transições entre clipes da faixa principal com duração ajustável. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 014 | [Formato e fundo](014-canvas/spec.md): Proporções (Original, 9:16, 16:9, 1:1, 4:5, 3:4, 4:3, 21:9) e fundo (desfoque do próprio vídeo ou cor). | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 015 | [Transformar e keyframes](015-transform-keyframes/spec.md): Arrastar, pinçar e girar itens na prévia com encaixe no centro e em ângulos retos; keyframes de posição, escala, rotação e opacidade. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 016 | [Animações de entrada e saída](016-animations/spec.md): Esmaecer, aproximar, afastar, deslizar (4 direções), girar, pop, quicar e digitar (texto). | 015 | built | [lote 1](004-render-engine/quickstart.md) |
+| 017 | [Recortar, girar e espelhar](017-crop-rotate/spec.md): Recorte livre ou por proporção, giro de 90° e espelhamento horizontal/vertical. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 018 | [Chroma key](018-chroma-key/spec.md): Remover uma cor (verde, azul ou outra) com intensidade e suavidade. | 010 | built | [lote 1](004-render-engine/quickstart.md) |
+| 019 | [Remover fundo](019-background-removal/spec.md): Recortar pessoas do fundo com a segmentação de pessoas do Vision, no aparelho. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 020 | [Legendas automáticas](020-captions/spec.md): Reconhecer a fala da linha do tempo com `requiresOnDeviceRecognition` e criar legendas editáveis. | 006, 008 | built | [lote 1](004-render-engine/quickstart.md) |
+| 021 | [Congelar quadro e inverter](021-freeze-reverse/spec.md): Congelar o quadro do cursor por 3 s e inverter um clipe (sem som). | 003 | built | [lote 1](004-render-engine/quickstart.md) |
+| 022 | [Exportar](022-export/spec.md): MP4 em 480p–4K, 24–60 fps, H.264 ou HEVC; salvar na galeria, compartilhar e manter em Arquivos. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
+| 023 | [Integração contínua e releases](023-ci/spec.md): CI em `macos-26`: XcodeGen, testes no simulador, IPA não assinado; tags `v*` publicam release. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 024 | Curvas de velocidade (montagem, herói, bala…) | — | — | — |
+| 025 | Máscaras (círculo, retângulo, linear, espelho) | — | — | — |
+| 026 | Efeitos de voz e redução de ruído (AVAudioEngine offline) | — | — | — |
+| 027 | Marcar batidas da música e encaixar cortes | — | — | — |
+| 028 | Texto para fala (AVSpeechSynthesizer, no aparelho) | — | — | — |
+| 029 | Interface em inglês (String Catalog) | — | — | — |
+| 030 | Estabilização (Vision registration) | — | — | — |
+| 031 | Seleção múltipla e edição em lote | — | — | — |
+| 032 | Exportar/importar projeto como pacote | — | — | — |
+
+## Fora do escopo
+
+- Qualquer coisa que dependa de servidor: modelos de IA na nuvem, biblioteca online de músicas/efeitos,
+  templates baixados, contas, sincronização. (Constituição, princípio I.)

@@ -221,13 +221,14 @@ final class CompositionBuilder {
             }
         }
 
-        let videoComposition = AVMutableVideoComposition()
-        videoComposition.customVideoCompositorClass = Compositor.self
-        videoComposition.renderSize = renderSize
-        videoComposition.frameDuration = CMTime(value: 1, timescale: CMTimeScale(max(1, frameRate)))
-        videoComposition.instructions = [
+        var configuration = AVVideoComposition.Configuration()
+        configuration.customVideoCompositorClass = Compositor.self
+        configuration.renderSize = renderSize
+        configuration.frameDuration = CMTime(value: 1, timescale: CMTimeScale(max(1, frameRate)))
+        configuration.instructions = [
             RenderInstruction(timeRange: CMTimeRange(start: .zero, duration: composition.duration), trackIDs: videoTrackIDs, plan: plan),
         ]
+        let videoComposition = AVVideoComposition(configuration: configuration)
         let audioMix = AVMutableAudioMix()
         audioMix.inputParameters = mixParameters
 

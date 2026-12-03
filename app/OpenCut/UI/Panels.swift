@@ -256,7 +256,8 @@ private struct AdjustPanel: View {
                     let (title, keyPath) = items[index]
                     let lower: Double = keyPath == \Adjustments.sharpen || keyPath == \Adjustments.fade ? 0 : -1
                     ValueSlider(title: title,
-                                value: model.clipBinding((\Clip.adjust).appending(path: keyPath), fallback: 0),
+                                value: Binding(get: { model.selectedClip?.adjust[keyPath: keyPath] ?? 0 },
+                                               set: { value in model.updateSelectedClip { $0.adjust[keyPath: keyPath] = value } }),
                                 range: lower ... 1, neutral: 0, model: model)
                 }
                 HStack {

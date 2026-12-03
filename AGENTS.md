@@ -1,0 +1,59 @@
+# AGENTS.md: OpenCut
+
+## Goal
+
+A feature-rich video editor for iPhone and iPad, inspired by CapCut, that runs **100% on the device**:
+no account, no server, no network code. Installed by sideloading the unsigned `OpenCut.ipa` from this
+repository's CI. Rules: `.specify/memory/constitution.md`. Progress: `specs/roadmap.md`.
+
+Status (2026-12-03): features 001–023 built; host tests run in CI; **untested on device** (device batch 1:
+`specs/004-render-engine/quickstart.md`).
+
+## Architecture
+
+- `app/OpenCut/Model` — the project is a `Codable`, `Sendable` value (`Project`). `Timeline` (where things
+  are in time), `Motion` (keyframes, in/out animations) and `EditOperations` (split, trim, speed, extract
+  audio…) are pure and covered by tests.
+- `app/OpenCut/Editor/EditorModel.swift` — `@MainActor @Observable`. Every change goes through `edit`:
+  one undo snapshot per action, one per whole gesture/slider (`beginInteraction`/`endInteraction`),
+  autosave after 0.7 s, preview rebuild.
+- `app/OpenCut/Engine` — one render path for preview and export:
+  - `CompositionBuilder` builds `AVComposition` (main track alternating A/B tracks so transitions can
+    overlap; one track per overlay/audio lane; a 64×64 black video stretched under the whole timeline so
+    photos and texts always get frames), one `RenderInstruction` covering the whole composition, and the
+    audio mix (volumes, fades, crossfades on transitions).
+  - `Compositor` (custom `AVVideoCompositing`) draws each frame with `FrameRenderer` (Core Image): canvas
+    background (colour or blurred clip) → main clip or transition → overlays with blend modes → texts
+    (Core Text, cached).
+  - All positions and sizes are canvas-relative, so the 720p preview matches a 4K export.
+  - `PreviewPlayer` swaps only the video composition and audio mix when the track structure did not change
+    (`TimelineStructure`), so looks and texts update instantly.
+- `app/OpenCut/UI` — SwiftUI. `EditorTimeline` keeps the playhead centred; scrolling seeks, pinch zooms,
+  edges trim, long-press drags move/reorder. `PreviewArea` moves, scales and rotates the selected item with
+  gestures and snaps to the centre and to right angles.
+
+## Decisions
+
+- 2026-12-03 (owner): new project instead of fixing MiniCut; same repository `fortmea/opencut-ios`
+  (not a fork — forks of public repositories got no macOS runners on this account); iPhone + iPad,
+  iOS 26; Spec Kit as in Selo; implement as much as possible.
+- 2026-12-03: Swift 6 language mode without default main-actor isolation: engine types are plain
+  `Sendable` values or `@unchecked Sendable` classes guarded by locks; UI and editor state are
+  `@MainActor`.
+- 2026-12-03: Captions use `SFSpeechRecognizer` with `requiresOnDeviceRecognition = true`; languages
+  without an on-device model show a clear message instead of falling back to the server.
+- 2026-12-03: Reverse writes a new silent clip (chunks of 0.5 s read from the end, ≤1920 px).
+
+## Unknowns (check on a device)
+
+- Preview frame rate with background removal (Vision per frame) and several effects.
+- Whether every PhotosPicker video arrives as a file with a usable extension (`.mov`/`.mp4`).
+- Export time and heat for 4K HEVC.
+
+## Building
+
+```
+cd app && brew install xcodegen && xcodegen
+xcodebuild test -project OpenCut.xcodeproj -scheme OpenCut -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+CI (`.github/workflows/ci.yml`) runs the tests and uploads `OpenCut.ipa`; pushing a `v*` tag publishes a release.
