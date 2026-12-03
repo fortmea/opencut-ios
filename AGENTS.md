@@ -19,7 +19,7 @@ Status (2026-12-03): features 001–023 built; host tests run in CI; **untested 
   autosave after 0.7 s, preview rebuild.
 - `app/OpenCut/Engine` — one render path for preview and export:
   - `CompositionBuilder` builds `AVComposition` (main track alternating A/B tracks so transitions can
-    overlap; one track per overlay/audio lane; a 64×64 black video stretched under the whole timeline so
+    overlap; one track per overlay/audio lane; a 128×128 black video stretched under the whole timeline so
     photos and texts always get frames), one `RenderInstruction` covering the whole composition, and the
     audio mix (volumes, fades, crossfades on transitions).
   - `Compositor` (custom `AVVideoCompositing`) draws each frame with `FrameRenderer` (Core Image): canvas

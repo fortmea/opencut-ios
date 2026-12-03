@@ -288,15 +288,17 @@ final class CompositionBuilder {
     }
 }
 
-/// A tiny black video generated once and kept in Caches, stretched under the whole timeline.
+/// A small black video generated once and kept in Caches, stretched under the whole timeline.
+/// (64×64 is below what the H.264 encoder accepts on some systems; 128×128 is safe.)
 @MainActor
 enum BlankVideo {
+    static let side = 128
     private static var ready: URL?
 
     static func url() async throws -> URL {
         if let ready { return ready }
         let caches = try FileManager.default.url(for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-        let url = caches.appendingPathComponent("blank-v1.mov")
+        let url = caches.appendingPathComponent("blank-v2.mov")
         if !FileManager.default.fileExists(atPath: url.path) {
             try await write(to: url)
         }
@@ -309,20 +311,20 @@ enum BlankVideo {
         let writer = try AVAssetWriter(outputURL: temporary, fileType: .mov)
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
             AVVideoCodecKey: AVVideoCodecType.h264,
-            AVVideoWidthKey: 64,
-            AVVideoHeightKey: 64,
+            AVVideoWidthKey: BlankVideo.side,
+            AVVideoHeightKey: BlankVideo.side,
         ])
         input.expectsMediaDataInRealTime = false
         let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
             kCVPixelBufferPixelFormatTypeKey as String: Int(kCVPixelFormatType_32BGRA),
-            kCVPixelBufferWidthKey as String: 64,
-            kCVPixelBufferHeightKey as String: 64,
+            kCVPixelBufferWidthKey as String: BlankVideo.side,
+            kCVPixelBufferHeightKey as String: BlankVideo.side,
         ])
         writer.add(input)
         guard writer.startWriting() else { throw writer.error ?? BuildError.cannotAddTrack }
         writer.startSession(atSourceTime: .zero)
         var buffer: CVPixelBuffer?
-        CVPixelBufferCreate(kCFAllocatorDefault, 64, 64, kCVPixelFormatType_32BGRA, nil, &buffer)
+        CVPixelBufferCreate(kCFAllocatorDefault, side, side, kCVPixelFormatType_32BGRA, nil, &buffer)
         guard let buffer else { throw BuildError.cannotAddTrack }
         CVPixelBufferLockBaseAddress(buffer, [])
         if let base = CVPixelBufferGetBaseAddress(buffer) {

@@ -44,7 +44,7 @@ AVFoundation threads ──► Compositor.startRequest ──► FrameRenderer.r
   por `altura/1080`. Assim 720p e 4K coincidem.
 - **Troca rápida**: `TimelineStructure` resume faixas e cortes. Se não mudou, a prévia troca só
   `videoComposition` e `audioMix` do `AVPlayerItem` (filtros, texto, transformações ficam instantâneos).
-- **Fotos e textos depois do fim**: o vídeo preto de 1 s (64×64) gerado uma vez em Caches é esticado sob
+- **Fotos e textos depois do fim**: o vídeo preto de 1 s (128×128) gerado uma vez em Caches é esticado sob
   toda a linha do tempo; o compositor sempre recebe pedidos de quadro.
 
 ## Project Structure
