@@ -1,0 +1,388 @@
+import Foundation
+import Testing
+@testable import OpenCut
+
+private func video(_ name: String = "a.mov", duration: Double = 4, width: Double = 1920, height: Double = 1080, audio: Bool = true) -> MediaRef {
+    MediaRef(fileName: name, kind: .video, width: width, height: height, duration: duration, hasAudio: audio)
+}
+
+private func photo(_ name: String = "p.jpg") -> MediaRef {
+    MediaRef(fileName: name, kind: .photo, width: 1000, height: 1500, duration: 0, hasAudio: false)
+}
+
+@Suite("Timeline")
+struct TimelineTests {
+    @Test func startsAreCumulative() {
+        let clips = [Clip(media: video(), sourceDuration: 2), Clip(media: video(), sourceDuration: 3), Clip(media: photo(), sourceDuration: 1)]
+        #expect(Timeline.starts(of: clips) == [0, 2, 5])
+        #expect(Timeline.mainDuration(of: clips) == 6)
+    }
+
+    @Test func speedChangesLength() {
+        var clip = Clip(media: video(), sourceDuration: 4)
+        clip.speed = 2
+        #expect(clip.duration == 2)
+        clip.speed = 0.5
+        #expect(clip.duration == 8)
+    }
+
+    @Test func transitionsOverlapAndAreLimitedToHalfAClip() {
+        var a = Clip(media: video(), sourceDuration: 2)
+        a.transitionOut = ClipTransition(kind: .dissolve, duration: 0.5)
+        var b = Clip(media: video(), sourceDuration: 0.6)
+        b.transitionOut = ClipTransition(kind: .dissolve, duration: 1)
+        let c = Clip(media: video(), sourceDuration: 2)
+        let clips = [a, b, c]
+        #expect(Timeline.transitionDuration(after: 0, in: clips) == 0.3)
+        #expect(Timeline.transitionDuration(after: 1, in: clips) == 0.3)
+        #expect(Timeline.transitionDuration(after: 2, in: clips) == 0)
+        let starts = Timeline.starts(of: clips)
+        #expect(abs(starts[1] - 1.7) < 1e-9)
+        #expect(abs(starts[2] - 2.0) < 1e-9)
+    }
+
+    @Test func lastClipTransitionIsIgnored() {
+        var a = Clip(media: video(), sourceDuration: 2)
+        a.transitionOut = ClipTransition(kind: .dissolve, duration: 0.5)
+        #expect(Timeline.transitionDuration(after: 0, in: [a]) == 0)
+        #expect(Timeline.mainDuration(of: [a]) == 2)
+    }
+
+    @Test func clipUnderPlayhead() {
+        let clips = [Clip(media: video(), sourceDuration: 2), Clip(media: video(), sourceDuration: 3)]
+        #expect(Timeline.clipIndex(at: 0, in: clips) == 0)
+        #expect(Timeline.clipIndex(at: 1.99, in: clips) == 0)
+        #expect(Timeline.clipIndex(at: 2, in: clips) == 1)
+        #expect(Timeline.clipIndex(at: 5, in: clips) == 1)
+        #expect(Timeline.clipIndex(at: 5.5, in: clips) == nil)
+    }
+
+    @Test func durationIncludesOverlaysAndAudio() {
+        var project = Project(name: "t")
+        project.clips = [Clip(media: video(), sourceDuration: 2)]
+        project.addOverlay(.text(TextItem(text: "oi", duration: 3)), at: 4)
+        #expect(Timeline.duration(of: project) == 7)
+        project.addAudio(video("m.m4a", duration: 10), role: .music, at: 1)
+        #expect(Timeline.duration(of: project) == 11)
+    }
+
+    @Test func lanesNeverOverlap() {
+        let ids = (0 ..< 4).map { _ in UUID() }
+        let lanes = Timeline.lanes(for: [
+            (ids[0], 0, 3), (ids[1], 1, 2), (ids[2], 2, 5), (ids[3], 3, 4),
+        ])
+        #expect(lanes[ids[0]] == 0)
+        #expect(lanes[ids[1]] == 1)
+        #expect(lanes[ids[2]] == 1)
+        #expect(lanes[ids[3]] == 0)
+    }
+}
+
+@Suite("Edit operations")
+struct EditOperationsTests {
+    @Test func splitKeepsSourceAndTime() throws {
+        var project = Project(name: "t")
+        var clip = Clip(media: video(duration: 10), sourceStart: 1, sourceDuration: 4)
+        clip.speed = 2
+        clip.keyframes = [Keyframe(time: 0.5, transform: .identity, opacity: 1), Keyframe(time: 1.5, transform: .identity, opacity: 0.5)]
+        clip.transitionOut = ClipTransition(kind: .dissolve)
+        project.clips = [clip]
+        let second = try #require(project.splitClip(at: 1))
+        #expect(project.clips.count == 2)
+        #expect(project.clips[0].sourceStart == 1)
+        #expect(project.clips[0].sourceDuration == 2)
+        #expect(project.clips[0].transitionOut == nil)
+        #expect(project.clips[0].keyframes.count == 1)
+        #expect(project.clips[1].id == second)
+        #expect(project.clips[1].sourceStart == 3)
+        #expect(project.clips[1].sourceDuration == 2)
+        #expect(project.clips[1].transitionOut != nil)
+        #expect(project.clips[1].keyframes.first?.time == 0.5)
+        #expect(Timeline.mainDuration(of: project.clips) == 2)
+    }
+
+    @Test func splitRefusesTinyPieces() {
+        var project = Project(name: "t")
+        project.clips = [Clip(media: video(), sourceDuration: 2)]
+        #expect(project.splitClip(at: 0.05) == nil)
+        #expect(project.splitClip(at: 1.97) == nil)
+        #expect(project.clips.count == 1)
+    }
+
+    @Test func splitPhotoKeepsSourceStartAtZero() {
+        var project = Project(name: "t")
+        project.clips = [Clip(media: photo(), sourceDuration: 3)]
+        project.splitClip(at: 1)
+        #expect(project.clips.map(\.sourceStart) == [0, 0])
+        #expect(project.clips.map(\.sourceDuration) == [1, 2])
+    }
+
+    @Test func trimStaysInsideMedia() {
+        let clip = Clip(media: video(duration: 5), sourceStart: 1, sourceDuration: 2)
+        let longer = Project.trimmed(clip, sourceStart: 1, sourceDuration: 10)
+        #expect(longer.sourceDuration == 4)
+        let earlier = Project.trimmed(clip, sourceStart: -3, sourceDuration: 2)
+        #expect(earlier.sourceStart == 0)
+        let tiny = Project.trimmed(clip, sourceStart: 1, sourceDuration: 0.01)
+        #expect(tiny.sourceDuration == Timeline.minimumDuration)
+        let still = Project.trimmed(Clip(media: photo(), sourceDuration: 3), sourceStart: 5, sourceDuration: 20)
+        #expect(still.sourceStart == 0)
+        #expect(still.sourceDuration == 20)
+    }
+
+    @Test func speedScalesKeyframes() {
+        var project = Project(name: "t")
+        var clip = Clip(media: video(), sourceDuration: 4)
+        clip.keyframes = [Keyframe(time: 2, transform: .identity, opacity: 1)]
+        project.clips = [clip]
+        project.setSpeed(clip.id, 2)
+        #expect(project.clips[0].duration == 2)
+        #expect(project.clips[0].keyframes[0].time == 1)
+        project.setSpeed(clip.id, 100)
+        #expect(project.clips[0].speed == 10)
+    }
+
+    @Test func deletingTheLastClipClearsTheDanglingTransition() {
+        var project = Project(name: "t")
+        var a = Clip(media: video(), sourceDuration: 2)
+        a.transitionOut = ClipTransition(kind: .slideLeft)
+        let b = Clip(media: video(), sourceDuration: 2)
+        project.clips = [a, b]
+        project.deleteClip(b.id)
+        #expect(project.clips.count == 1)
+        #expect(project.clips[0].transitionOut == nil)
+    }
+
+    @Test func moveSwapsNeighbours() {
+        var project = Project(name: "t")
+        let a = Clip(media: video("a.mov"), sourceDuration: 1)
+        let b = Clip(media: video("b.mov"), sourceDuration: 1)
+        project.clips = [a, b]
+        project.moveClip(a.id, by: 1)
+        #expect(project.clips.map(\.id) == [b.id, a.id])
+        project.moveClip(a.id, by: 1)
+        #expect(project.clips.map(\.id) == [b.id, a.id])
+    }
+
+    @Test func extractAudioMutesTheClip() throws {
+        var project = Project(name: "t")
+        let clip = Clip(media: video(duration: 6), sourceStart: 1, sourceDuration: 3)
+        project.clips = [Clip(media: photo(), sourceDuration: 2), clip]
+        let audioID = try #require(project.extractAudio(fromClip: clip.id))
+        let audio = try #require(project.audio.first { $0.id == audioID })
+        #expect(audio.start == 2)
+        #expect(audio.sourceStart == 1)
+        #expect(audio.sourceDuration == 3)
+        #expect(project.clips[1].muted)
+    }
+
+    @Test func extractAudioNeedsSound() {
+        var project = Project(name: "t")
+        let clip = Clip(media: video(audio: false), sourceDuration: 2)
+        project.clips = [clip]
+        #expect(project.extractAudio(fromClip: clip.id) == nil)
+    }
+
+    @Test func splitTextOverlay() throws {
+        var project = Project(name: "t")
+        let id = project.addOverlay(.text(TextItem(text: "oi", duration: 4)), at: 1)
+        let second = try #require(project.splitOverlay(id, at: 2))
+        #expect(project.overlays.count == 2)
+        #expect(project.overlays[0].duration == 1)
+        let right = try #require(project.overlays.first { $0.id == second })
+        #expect(right.start == 2)
+        #expect(right.duration == 3)
+    }
+
+    @Test func overlayClipSharesItsID() {
+        var project = Project(name: "t")
+        let clip = Clip(media: video(), sourceDuration: 2)
+        let id = project.addOverlay(.clip(clip), at: 0)
+        #expect(id == clip.id)
+        project.updateClip(id) { $0.opacity = 0.5 }
+        #expect(project.overlays[0].clip?.opacity == 0.5)
+    }
+
+    @Test func splitAudio() throws {
+        var project = Project(name: "t")
+        let id = project.addAudio(video("m.m4a", duration: 10), role: .music, at: 2)
+        let second = try #require(project.splitAudio(id, at: 5))
+        #expect(project.audio[0].sourceDuration == 3)
+        let right = try #require(project.audio.first { $0.id == second })
+        #expect(right.start == 5)
+        #expect(right.sourceStart == 3)
+        #expect(right.sourceDuration == 7)
+    }
+
+    @Test func keyframesUpsert() {
+        var frames: [Keyframe] = []
+        frames = Project.upsertKeyframe(frames, at: 1, transform: .identity, opacity: 1)
+        frames = Project.upsertKeyframe(frames, at: 0.5, transform: .identity, opacity: 1)
+        frames = Project.upsertKeyframe(frames, at: 1.001, transform: Transform(x: 0.2), opacity: 0.4)
+        #expect(frames.count == 2)
+        #expect(frames.map(\.time) == [0.5, 1])
+        #expect(frames[1].opacity == 0.4)
+    }
+}
+
+@Suite("Motion")
+struct MotionTests {
+    @Test func noKeyframesUsesBaseValues() {
+        var text = TextItem(text: "a")
+        text.transform = Transform(x: 0.1, y: 0.2, scale: 2, rotation: 30)
+        text.opacity = 0.7
+        let state = Motion.keyframed(text, at: 1)
+        #expect(state.transform == text.transform)
+        #expect(state.opacity == 0.7)
+    }
+
+    @Test func keyframesInterpolateWithEasing() {
+        var text = TextItem(text: "a", duration: 4)
+        text.keyframes = [
+            Keyframe(time: 1, transform: Transform(x: 0), opacity: 0),
+            Keyframe(time: 3, transform: Transform(x: 1), opacity: 1),
+        ]
+        #expect(Motion.keyframed(text, at: 0).transform.x == 0)
+        #expect(Motion.keyframed(text, at: 4).transform.x == 1)
+        let middle = Motion.keyframed(text, at: 2)
+        #expect(abs(middle.transform.x - 0.5) < 1e-9)
+        #expect(abs(middle.opacity - 0.5) < 1e-9)
+        let quarter = Motion.keyframed(text, at: 1.5)
+        #expect(quarter.transform.x < 0.25)
+    }
+
+    @Test func animationsFitTheItem() {
+        var text = TextItem(text: "a", duration: 1)
+        text.animationIn = ItemAnimation(kind: .fade, duration: 1)
+        text.animationOut = ItemAnimation(kind: .fade, duration: 1)
+        let spans = Motion.animationSpans(text)
+        #expect(spans.in == 0.5)
+        #expect(spans.out == 0.5)
+    }
+
+    @Test func fadeInAndOut() {
+        var text = TextItem(text: "a", duration: 4)
+        text.animationIn = ItemAnimation(kind: .fade, duration: 1)
+        text.animationOut = ItemAnimation(kind: .fade, duration: 1)
+        #expect(Motion.state(of: text, at: 0).opacity == 0)
+        #expect(abs(Motion.state(of: text, at: 0.5).opacity - 0.5) < 1e-9)
+        #expect(Motion.state(of: text, at: 2).opacity == 1)
+        #expect(abs(Motion.state(of: text, at: 3.5).opacity - 0.5) < 1e-9)
+    }
+
+    @Test func typewriterReveals() {
+        var text = TextItem(text: "abcd", duration: 2)
+        text.animationIn = ItemAnimation(kind: .typewriter, duration: 1)
+        #expect(Motion.state(of: text, at: 0.5).reveal == 0.5)
+        #expect(Motion.state(of: text, at: 1.5).reveal == 1)
+    }
+
+    @Test func slideStartsOffCanvas() {
+        var text = TextItem(text: "a", duration: 2)
+        text.animationIn = ItemAnimation(kind: .slideLeft, duration: 0.5)
+        #expect(Motion.state(of: text, at: 0).transform.x == 1)
+        #expect(Motion.state(of: text, at: 1).transform.x == 0)
+    }
+}
+
+@Suite("Project file")
+struct ProjectCodingTests {
+    @Test @MainActor func roundTrip() throws {
+        var project = Project(name: "Férias 🏖️")
+        // Project files store dates to the second.
+        project.created = Date(timeIntervalSince1970: 1_790_000_000)
+        project.modified = Date(timeIntervalSince1970: 1_790_000_123)
+        var clip = Clip(media: video(), sourceStart: 0.5, sourceDuration: 2)
+        clip.filter = FilterSetting(id: "vivid", intensity: 0.8)
+        clip.effects = [EffectSetting(id: "shake", amount: 0.3)]
+        clip.chromaKey = ChromaKey()
+        clip.transitionOut = ClipTransition(kind: .zoomIn, duration: 0.7)
+        clip.keyframes = [Keyframe(time: 1, transform: Transform(x: 0.1, y: -0.1, scale: 1.2, rotation: 15), opacity: 0.9)]
+        project.clips = [clip, Clip(media: photo(), sourceDuration: 3)]
+        var text = TextItem(text: "Olá\nmundo", style: TextStyle(fontName: "Futura-Bold", strokeColor: .black))
+        text.animationIn = ItemAnimation(kind: .typewriter, duration: 1)
+        project.addOverlay(.text(text), at: 1)
+        project.addOverlay(.clip(Clip(media: video("b.mov"), sourceDuration: 1)), at: 0.5)
+        project.addAudio(MediaRef(fileName: "m.m4a", kind: .audio, width: 0, height: 0, duration: 30, hasAudio: true), role: .music, at: 0)
+        project.canvas = CanvasSettings(aspect: .r1x1, background: .color(.pink))
+        project.export = ExportSettings(resolution: .p2160, frameRate: 60, codec: .hevc)
+
+        let data = try ProjectStore.encode(project)
+        let decoded = try ProjectStore.decode(data)
+        #expect(decoded == project)
+    }
+
+    @Test func renderSizeIsEvenAndKeepsTheAspect() {
+        var project = Project(name: "t")
+        project.canvas.aspect = .r9x16
+        #expect(project.renderSize(shortSide: 1080) == CGSize(width: 1080, height: 1920))
+        project.canvas.aspect = .r16x9
+        #expect(project.renderSize(shortSide: 720) == CGSize(width: 1280, height: 720))
+        project.canvas.aspect = .r21x9
+        let wide = project.renderSize(shortSide: 1080)
+        #expect(Int(wide.width) % 2 == 0)
+        project.canvas.aspect = .original
+        project.clips = [Clip(media: video(width: 1080, height: 1920), sourceDuration: 1)]
+        #expect(project.renderSize(shortSide: 720) == CGSize(width: 720, height: 1280))
+        project.clips[0].rotationSteps = 1
+        #expect(project.renderSize(shortSide: 720) == CGSize(width: 1280, height: 720))
+    }
+
+    @Test @MainActor func storeSavesListsAndDuplicates() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("store-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let store = ProjectStore(documents: folder)
+        var project = try store.create()
+        project.name = "Um"
+        try store.save(project)
+        let copy = try store.duplicate(project.id)
+        store.reload()
+        #expect(store.summaries.count == 2)
+        #expect(try store.load(copy.id).name == "Um (cópia)")
+        store.delete(project.id)
+        #expect(store.summaries.count == 1)
+    }
+}
+
+@Suite("Captions and keying")
+struct HelperTests {
+    @Test func captionLinesBreakAtPausesAndLength() {
+        let words = [
+            HeardWord(text: "Olá", start: 0, duration: 0.3),
+            HeardWord(text: "pessoal.", start: 0.35, duration: 0.4),
+            HeardWord(text: "Hoje", start: 0.9, duration: 0.3),
+            HeardWord(text: "vamos", start: 1.25, duration: 0.3),
+            HeardWord(text: "editar", start: 3, duration: 0.4),
+        ]
+        let lines = Captioner.lines(from: words)
+        #expect(lines.map(\.text) == ["Olá pessoal.", "Hoje vamos", "editar"])
+        #expect(lines[0].start == 0)
+        #expect(lines[1].end <= lines[2].start)
+    }
+
+    @Test func chromaKeyRemovesTheKeyHueOnly() {
+        let green = ChromaKeyer.hsv(0, 1, 0).h
+        #expect(ChromaKeyer.alphaFor(0, 0.9, 0.1, keyHue: green, tolerance: 0.2, softness: 0.1) == 0)
+        #expect(ChromaKeyer.alphaFor(1, 0, 0, keyHue: green, tolerance: 0.2, softness: 0.1) == 1)
+        #expect(ChromaKeyer.alphaFor(0.5, 0.5, 0.5, keyHue: green, tolerance: 0.2, softness: 0.1) == 1)
+        let data = ChromaKeyer.cubeData(for: ChromaKey())
+        #expect(data.count == ChromaKeyer.cubeSize * ChromaKeyer.cubeSize * ChromaKeyer.cubeSize * 4 * MemoryLayout<Float>.size)
+    }
+
+    @Test func orientationFromTransform() {
+        #expect(MediaImporter.orientation(of: .identity) == .up)
+        #expect(MediaImporter.orientation(of: CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: 1080, ty: 0)) == .right)
+        #expect(MediaImporter.orientation(of: CGAffineTransform(a: -1, b: 0, c: 0, d: -1, tx: 1920, ty: 1080)) == .down)
+        #expect(MediaImporter.orientation(of: CGAffineTransform(a: 0, b: -1, c: 1, d: 0, tx: 0, ty: 1920)) == .left)
+    }
+
+    @Test func textRasterizes() throws {
+        var text = TextItem(text: "OpenCut\nteste", style: TextStyle(strokeColor: .black, backgroundColor: .white, shadow: true))
+        text.style.alignment = .left
+        let image = try #require(TextRasterizer.image(for: text, canvasHeight: 1920, revealedCharacters: 20))
+        #expect(image.width > 100)
+        #expect(image.height > 100)
+        let size = TextRasterizer.size(of: text, canvasHeight: 1920)
+        #expect(abs(size.width - CGFloat(image.width)) <= 1)
+    }
+}

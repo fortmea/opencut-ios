@@ -1,0 +1,278 @@
+import PhotosUI
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// A file received from the photo picker, copied to the temporary folder.
+struct PickedFile: Transferable, Sendable {
+    let url: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(importedContentType: .movie) { received in try copy(received.file) }
+        FileRepresentation(importedContentType: .image) { received in try copy(received.file) }
+    }
+
+    private static func copy(_ file: URL) throws -> PickedFile {
+        let ext = file.pathExtension.isEmpty ? "dat" : file.pathExtension
+        let target = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).\(ext)")
+        try FileManager.default.copyItem(at: file, to: target)
+        return PickedFile(url: target)
+    }
+
+    /// Loads picked items in order; items that fail are skipped.
+    static func load(_ items: [PhotosPickerItem]) async -> [URL] {
+        var urls: [URL] = []
+        for item in items {
+            if let file = try? await item.loadTransferable(type: PickedFile.self) {
+                urls.append(file.url)
+            }
+        }
+        return urls
+    }
+}
+
+/// The first screen: create a project from the gallery, open, rename, duplicate or delete one.
+struct ProjectsView: View {
+    @Environment(ProjectStore.self) private var store
+    @State private var pickerItems: [PhotosPickerItem] = []
+    @State private var showPicker = false
+    @State private var editor: EditorModel?
+    @State private var renaming: ProjectSummary?
+    @State private var newName = ""
+    @State private var deleting: ProjectSummary?
+    @State private var preparing = false
+    @State private var message: String?
+
+    private let columns = [GridItem(.adaptive(minimum: 150, maximum: 240), spacing: 14)]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    header
+                    newProjectButton
+                    if store.summaries.isEmpty {
+                        emptyState
+                    } else {
+                        Text("Projetos")
+                            .font(.title3.weight(.semibold))
+                        LazyVGrid(columns: columns, spacing: 16) {
+                            ForEach(store.summaries) { summary in
+                                ProjectCard(summary: summary, store: store)
+                                    .onTapGesture { open(summary.id) }
+                                    .contextMenu { menu(for: summary) }
+                            }
+                        }
+                    }
+                    if let error = store.loadError {
+                        Label(error, systemImage: "exclamationmark.triangle")
+                            .font(.footnote)
+                            .foregroundStyle(.orange)
+                    }
+                }
+                .padding(20)
+            }
+            .background(Theme.background)
+            .photosPicker(isPresented: $showPicker, selection: $pickerItems, maxSelectionCount: 50,
+                          selectionBehavior: .ordered, matching: .any(of: [.videos, .images]),
+                          preferredItemEncoding: .current)
+            .onChange(of: pickerItems) { _, items in
+                guard !items.isEmpty else { return }
+                pickerItems = []
+                Task { await createProject(with: items) }
+            }
+            .fullScreenCover(item: $editor, onDismiss: { store.reload() }) { model in
+                EditorView(model: model)
+            }
+            .alert("Renomear projeto", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+                TextField("Nome", text: $newName)
+                Button("Cancelar", role: .cancel) {}
+                Button("Salvar") {
+                    if let renaming { store.rename(renaming.id, to: newName) }
+                }
+            }
+            .confirmationDialog("Excluir este projeto?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+                                titleVisibility: .visible) {
+                Button("Excluir", role: .destructive) {
+                    if let deleting { store.delete(deleting.id) }
+                }
+            } message: {
+                Text("O projeto e as mídias copiadas para ele serão apagados. Os originais na galeria não mudam.")
+            }
+            .overlay {
+                if preparing {
+                    ZStack {
+                        Color.black.opacity(0.5).ignoresSafeArea()
+                        ProgressView("Importando mídia…")
+                            .padding(24)
+                            .background(RoundedRectangle(cornerRadius: 16).fill(Theme.panel))
+                    }
+                }
+            }
+            .toast($message)
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("OpenCut")
+                .font(.system(size: 34, weight: .heavy, design: .rounded))
+            Label("Edição 100% no seu dispositivo", systemImage: "lock.shield")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var newProjectButton: some View {
+        HStack(spacing: 12) {
+            Button {
+                showPicker = true
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "plus")
+                        .font(.title2.weight(.bold))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Novo projeto").font(.headline)
+                        Text("Escolha vídeos e fotos").font(.caption).opacity(0.85)
+                    }
+                    Spacer()
+                }
+                .padding(18)
+                .frame(maxWidth: .infinity)
+                .background(RoundedRectangle(cornerRadius: 18).fill(Theme.gradient))
+            }
+            .buttonStyle(.plain)
+
+            Button {
+                Task { await createProject(with: []) }
+            } label: {
+                VStack(spacing: 6) {
+                    Image(systemName: "doc.badge.plus").font(.title2)
+                    Text("Vazio").font(.caption)
+                }
+                .frame(width: 76, height: 76)
+                .background(RoundedRectangle(cornerRadius: 18).fill(Theme.raised))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "film.stack")
+                .font(.system(size: 44))
+                .foregroundStyle(.secondary)
+            Text("Nenhum projeto ainda")
+                .font(.headline)
+            Text("Toque em Novo projeto para começar. Nada sai do seu aparelho: importação, edição, legendas e exportação acontecem aqui.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 40)
+    }
+
+    @ViewBuilder
+    private func menu(for summary: ProjectSummary) -> some View {
+        Button {
+            newName = summary.name
+            renaming = summary
+        } label: {
+            Label("Renomear", systemImage: "pencil")
+        }
+        Button {
+            do {
+                try store.duplicate(summary.id)
+            } catch {
+                message = error.localizedDescription
+            }
+        } label: {
+            Label("Duplicar", systemImage: "plus.square.on.square")
+        }
+        Button(role: .destructive) {
+            deleting = summary
+        } label: {
+            Label("Excluir", systemImage: "trash")
+        }
+    }
+
+    private func open(_ id: UUID) {
+        do {
+            editor = EditorModel(project: try store.load(id), store: store)
+        } catch {
+            message = "Não foi possível abrir: \(error.localizedDescription)"
+        }
+    }
+
+    private func createProject(with items: [PhotosPickerItem]) async {
+        do {
+            let project = try store.create()
+            let model = EditorModel(project: project, store: store)
+            if !items.isEmpty {
+                preparing = true
+                let urls = await PickedFile.load(items)
+                let refs = await model.importMedia(urls, move: true)
+                model.addToMainTrack(refs)
+                model.selection = nil
+                preparing = false
+            }
+            editor = model
+        } catch {
+            preparing = false
+            message = error.localizedDescription
+        }
+    }
+}
+
+extension EditorModel: Identifiable {
+    nonisolated var id: ObjectIdentifier { ObjectIdentifier(self) }
+}
+
+private struct ProjectCard: View {
+    let summary: ProjectSummary
+    let store: ProjectStore
+    @State private var cover: SendableImage?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 14).fill(Theme.raised)
+                if let cover {
+                    Image(decorative: cover.image, scale: 1)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Image(systemName: "film")
+                        .font(.largeTitle)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .aspectRatio(1, contentMode: .fit)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(alignment: .bottomTrailing) {
+                Text(timecode(summary.duration, fraction: false))
+                    .font(.caption2.monospacedDigit().weight(.semibold))
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(.black.opacity(0.6)))
+                    .padding(8)
+            }
+            Text(summary.name)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+            Text(summary.modified.formatted(date: .abbreviated, time: .shortened))
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
+        .contentShape(Rectangle())
+        .task(id: summary.cover?.fileName) {
+            guard let media = summary.cover else { return }
+            let url = store.mediaURL(project: summary.id, fileName: media.fileName)
+            if media.kind == .photo {
+                cover = MediaTools.thumbnail(ofPhoto: url, maxPixels: 400)
+            } else {
+                cover = await MediaTools.frames(of: url, from: 0, duration: min(1, media.duration), count: 1, height: 300).first
+            }
+        }
+    }
+}

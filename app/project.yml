@@ -1,0 +1,48 @@
+name: OpenCut
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: pt-BR
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  OpenCut:
+    type: application
+    platform: iOS
+    sources: [OpenCut]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.fortmea.OpenCut
+        PRODUCT_NAME: OpenCut
+        MARKETING_VERSION: 0.1.0
+        CURRENT_PROJECT_VERSION: 1
+        INFOPLIST_FILE: OpenCut/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  OpenCutTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [OpenCutTests]
+    dependencies:
+      - target: OpenCut
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.fortmea.OpenCutTests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  OpenCut:
+    build:
+      targets:
+        OpenCut: all
+    test:
+      targets: [OpenCutTests]

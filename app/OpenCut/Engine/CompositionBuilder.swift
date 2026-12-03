@@ -1,0 +1,345 @@
+import AVFoundation
+import CoreImage
+import Foundation
+
+/// The playable form of a project: the same for the preview and the export.
+struct BuiltTimeline {
+    let composition: AVComposition
+    let videoComposition: AVVideoComposition
+    let audioMix: AVAudioMix
+    let duration: Double
+    /// Identifies the tracks and edits; equal structures can share one player item.
+    let structure: TimelineStructure
+}
+
+/// The parts of a project that decide the composition's tracks and edits. When only this stays
+/// the same, the preview swaps the video composition and audio mix instead of the whole item.
+struct TimelineStructure: Equatable {
+    struct Span: Equatable {
+        let file: String
+        let start: Double
+        let sourceStart: Double
+        let sourceDuration: Double
+        let speed: Double
+        let lane: Int
+    }
+
+    var spans: [Span] = []
+    var duration: Double = 0
+
+    init(project: Project) {
+        let starts = Timeline.starts(of: project.clips)
+        for (index, clip) in project.clips.enumerated() where clip.media.kind == .video {
+            spans.append(Span(file: clip.media.fileName, start: starts[index], sourceStart: clip.sourceStart,
+                              sourceDuration: clip.sourceDuration, speed: clip.speed, lane: index % 2))
+        }
+        let lanes = Timeline.overlayLanes(project.overlays).media
+        for item in project.overlays {
+            guard let clip = item.clip, clip.media.kind == .video else { continue }
+            spans.append(Span(file: clip.media.fileName, start: item.start, sourceStart: clip.sourceStart,
+                              sourceDuration: clip.sourceDuration, speed: clip.speed, lane: 10 + (lanes[item.id] ?? 0)))
+        }
+        let audioLanes = Timeline.audioLanes(project.audio)
+        for item in project.audio {
+            spans.append(Span(file: item.media.fileName, start: item.start, sourceStart: item.sourceStart,
+                              sourceDuration: item.sourceDuration, speed: item.speed, lane: 100 + (audioLanes[item.id] ?? 0)))
+        }
+        duration = Timeline.duration(of: project)
+    }
+}
+
+enum BuildError: LocalizedError {
+    case emptyProject
+    case cannotAddTrack
+
+    var errorDescription: String? {
+        switch self {
+        case .emptyProject: "O projeto está vazio."
+        case .cannotAddTrack: "Não foi possível montar a composição."
+        }
+    }
+}
+
+/// Builds an `AVComposition`, a video composition drawn by `Compositor` and an audio mix from a
+/// project value.
+@MainActor
+final class CompositionBuilder {
+    private struct Loaded {
+        let video: AVAssetTrack?
+        let audio: AVAssetTrack?
+        let duration: CMTime
+    }
+
+    private let mediaURL: (String) -> URL
+    private var cache: [URL: Loaded] = [:]
+
+    init(mediaURL: @escaping (String) -> URL) {
+        self.mediaURL = mediaURL
+    }
+
+    private static func time(_ seconds: Double) -> CMTime {
+        CMTime(seconds: max(0, seconds), preferredTimescale: 600)
+    }
+
+    private func load(_ url: URL) async throws -> Loaded {
+        if let cached = cache[url] { return cached }
+        let asset = AVURLAsset(url: url)
+        let video = try await asset.loadTracks(withMediaType: .video).first
+        let audio = try await asset.loadTracks(withMediaType: .audio).first
+        let duration = try await asset.load(.duration)
+        let loaded = Loaded(video: video, audio: audio, duration: duration)
+        cache[url] = loaded
+        return loaded
+    }
+
+    /// Builds the timeline at a render size and frame rate.
+    func build(_ project: Project, renderSize: CGSize, frameRate: Int) async throws -> BuiltTimeline {
+        let total = Timeline.duration(of: project)
+        guard total > 0 else { throw BuildError.emptyProject }
+
+        let composition = AVMutableComposition()
+        var videoTrackIDs: [CMPersistentTrackID] = []
+        var mixParameters: [AVMutableAudioMixInputParameters] = []
+
+        func addTrack(_ type: AVMediaType) throws -> AVMutableCompositionTrack {
+            guard let track = composition.addMutableTrack(withMediaType: type, preferredTrackID: kCMPersistentTrackID_Invalid) else {
+                throw BuildError.cannotAddTrack
+            }
+            if type == .video {
+                videoTrackIDs.append(track.trackID)
+            } else {
+                mixParameters.append(AVMutableAudioMixInputParameters(track: track))
+            }
+            return track
+        }
+
+        func parameters(for track: AVMutableCompositionTrack) -> AVMutableAudioMixInputParameters? {
+            mixParameters.first { $0.trackID == track.trackID }
+        }
+
+        // A blank video under everything, so the compositor draws every moment of the timeline
+        // (photos, texts after the last clip) and the composition lasts exactly `total`.
+        let blank = try await load(BlankVideo.url())
+        if let blankVideo = blank.video {
+            let track = try addTrack(.video)
+            let range = CMTimeRange(start: .zero, duration: blank.duration)
+            try track.insertTimeRange(range, of: blankVideo, at: .zero)
+            track.scaleTimeRange(range, toDuration: Self.time(total))
+        }
+
+        var plan = RenderPlan(background: project.canvas.background)
+
+        // Main track: clips alternate between two tracks so transitions can overlap.
+        var mainVideo: [AVMutableCompositionTrack] = []
+        var mainAudio: [AVMutableCompositionTrack] = []
+        let starts = Timeline.starts(of: project.clips)
+        for (index, clip) in project.clips.enumerated() {
+            let start = starts[index]
+            let transitionIn = index > 0 ? Timeline.transitionDuration(after: index - 1, in: project.clips) : 0
+            let transitionOut = Timeline.transitionDuration(after: index, in: project.clips)
+            let url = mediaURL(clip.media.fileName)
+            var source = PlanSource.image(url)
+            if clip.media.kind == .video {
+                let loaded = try await load(url)
+                if let video = loaded.video {
+                    while mainVideo.count <= index % 2 { mainVideo.append(try addTrack(.video)) }
+                    let track = mainVideo[index % 2]
+                    try place(video, clip: clip, sourceLength: loaded.duration, at: start, into: track)
+                    source = .track(track.trackID, orientation: clip.media.orientation)
+                }
+                if let audio = loaded.audio {
+                    while mainAudio.count <= index % 2 { mainAudio.append(try addTrack(.audio)) }
+                    let track = mainAudio[index % 2]
+                    try place(audio, clip: clip, sourceLength: loaded.duration, at: start, into: track)
+                    if let parameters = parameters(for: track) {
+                        Self.setVolume(parameters, start: start, duration: clip.duration, volume: clip.muted ? 0 : clip.volume,
+                                       fadeIn: max(clip.fadeIn, transitionIn), fadeOut: max(clip.fadeOut, transitionOut))
+                    }
+                }
+            }
+            var transition: ClipTransition?
+            if index > 0, transitionIn > 0, let kind = project.clips[index - 1].transitionOut?.kind {
+                transition = ClipTransition(kind: kind, duration: transitionIn)
+            }
+            plan.main.append(PlanVisual(id: clip.id, start: start, end: start + clip.duration, source: source,
+                                        content: .clip(clip), transitionIn: transition))
+        }
+
+        // Media overlays: one track per lane.
+        let lanes = Timeline.overlayLanes(project.overlays)
+        var overlayVideo: [Int: AVMutableCompositionTrack] = [:]
+        var overlayAudio: [Int: AVMutableCompositionTrack] = [:]
+        let mediaOverlays = project.overlays.filter { $0.clip != nil }
+            .sorted { (lanes.media[$0.id] ?? 0, $0.start) < (lanes.media[$1.id] ?? 0, $1.start) }
+        for item in mediaOverlays {
+            guard let clip = item.clip else { continue }
+            let lane = lanes.media[item.id] ?? 0
+            let url = mediaURL(clip.media.fileName)
+            var source = PlanSource.image(url)
+            if clip.media.kind == .video {
+                let loaded = try await load(url)
+                if let video = loaded.video {
+                    if overlayVideo[lane] == nil { overlayVideo[lane] = try addTrack(.video) }
+                    if let track = overlayVideo[lane] {
+                        try place(video, clip: clip, sourceLength: loaded.duration, at: item.start, into: track)
+                        source = .track(track.trackID, orientation: clip.media.orientation)
+                    }
+                }
+                if let audio = loaded.audio {
+                    if overlayAudio[lane] == nil { overlayAudio[lane] = try addTrack(.audio) }
+                    if let track = overlayAudio[lane] {
+                        try place(audio, clip: clip, sourceLength: loaded.duration, at: item.start, into: track)
+                        if let parameters = parameters(for: track) {
+                            Self.setVolume(parameters, start: item.start, duration: clip.duration, volume: clip.muted ? 0 : clip.volume,
+                                           fadeIn: clip.fadeIn, fadeOut: clip.fadeOut)
+                        }
+                    }
+                }
+            }
+            plan.overlays.append(PlanVisual(id: item.id, start: item.start, end: item.end, source: source,
+                                            content: item.content, transitionIn: nil))
+        }
+        for item in project.overlays where item.text != nil {
+            plan.overlays.append(PlanVisual(id: item.id, start: item.start, end: item.end, source: .text,
+                                            content: item.content, transitionIn: nil))
+        }
+
+        // Audio items: one track per lane.
+        let audioLanes = Timeline.audioLanes(project.audio)
+        var audioTracks: [Int: AVMutableCompositionTrack] = [:]
+        for item in project.audio.sorted(by: { (audioLanes[$0.id] ?? 0, $0.start) < (audioLanes[$1.id] ?? 0, $1.start) }) {
+            let loaded = try await load(mediaURL(item.media.fileName))
+            guard let audio = loaded.audio else { continue }
+            let lane = audioLanes[item.id] ?? 0
+            if audioTracks[lane] == nil { audioTracks[lane] = try addTrack(.audio) }
+            guard let track = audioTracks[lane] else { continue }
+            try place(audio, sourceStart: item.sourceStart, sourceDuration: item.sourceDuration, speed: item.speed,
+                      sourceLength: loaded.duration, at: item.start, into: track)
+            if let parameters = parameters(for: track) {
+                Self.setVolume(parameters, start: item.start, duration: item.duration, volume: item.volume,
+                               fadeIn: item.fadeIn, fadeOut: item.fadeOut)
+            }
+        }
+
+        let videoComposition = AVMutableVideoComposition()
+        videoComposition.customVideoCompositorClass = Compositor.self
+        videoComposition.renderSize = renderSize
+        videoComposition.frameDuration = CMTime(value: 1, timescale: CMTimeScale(max(1, frameRate)))
+        videoComposition.instructions = [
+            RenderInstruction(timeRange: CMTimeRange(start: .zero, duration: composition.duration), trackIDs: videoTrackIDs, plan: plan),
+        ]
+        let audioMix = AVMutableAudioMix()
+        audioMix.inputParameters = mixParameters
+
+        return BuiltTimeline(
+            composition: composition.copy() as? AVComposition ?? composition,
+            videoComposition: videoComposition,
+            audioMix: audioMix,
+            duration: composition.duration.seconds,
+            structure: TimelineStructure(project: project)
+        )
+    }
+
+    private func place(_ source: AVAssetTrack, clip: Clip, sourceLength: CMTime, at start: Double, into track: AVMutableCompositionTrack) throws {
+        try place(source, sourceStart: clip.sourceStart, sourceDuration: clip.sourceDuration, speed: clip.speed,
+                  sourceLength: sourceLength, at: start, into: track)
+    }
+
+    /// Inserts `sourceDuration` seconds of `source` at `start`, stretched by `speed`. Gaps on the
+    /// track are filled with empty time first.
+    private func place(_ source: AVAssetTrack, sourceStart: Double, sourceDuration: Double, speed: Double,
+                       sourceLength: CMTime, at start: Double, into track: AVMutableCompositionTrack) throws {
+        let available = max(0, sourceLength.seconds - sourceStart)
+        let length = min(sourceDuration, available)
+        guard length > 0.01 else { return }
+        let range = CMTimeRange(start: Self.time(sourceStart), duration: Self.time(length))
+        var at = Self.time(start)
+        let end = track.timeRange.duration == .zero ? CMTime.zero : track.timeRange.end
+        if at < end {
+            // Rounding can make neighbours overlap by a few ticks; never insert into the middle.
+            at = end
+        } else if at > end {
+            track.insertEmptyTimeRange(CMTimeRange(start: end, end: at))
+        }
+        try track.insertTimeRange(range, of: source, at: at)
+        if abs(speed - 1) > 0.0001 {
+            track.scaleTimeRange(CMTimeRange(start: at, duration: range.duration), toDuration: Self.time(length / speed))
+        }
+    }
+
+    /// Volume of one segment of an audio track, with fades.
+    private static func setVolume(_ parameters: AVMutableAudioMixInputParameters, start: Double, duration: Double,
+                                  volume: Double, fadeIn: Double, fadeOut: Double) {
+        let volume = Float(max(0, volume))
+        let fadeIn = min(max(0, fadeIn), duration / 2)
+        let fadeOut = min(max(0, fadeOut), duration / 2)
+        if fadeIn > 0.01 {
+            parameters.setVolumeRamp(fromStartVolume: 0, toEndVolume: volume,
+                                     timeRange: CMTimeRange(start: time(start), duration: time(fadeIn)))
+        } else {
+            parameters.setVolume(volume, at: time(start))
+        }
+        if fadeOut > 0.01 {
+            parameters.setVolumeRamp(fromStartVolume: volume, toEndVolume: 0,
+                                     timeRange: CMTimeRange(start: time(start + duration - fadeOut), duration: time(fadeOut)))
+        }
+    }
+}
+
+/// A tiny black video generated once and kept in Caches, stretched under the whole timeline.
+@MainActor
+enum BlankVideo {
+    private static var ready: URL?
+
+    static func url() async throws -> URL {
+        if let ready { return ready }
+        let caches = try FileManager.default.url(for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+        let url = caches.appendingPathComponent("blank-v1.mov")
+        if !FileManager.default.fileExists(atPath: url.path) {
+            try await write(to: url)
+        }
+        ready = url
+        return url
+    }
+
+    private static func write(to url: URL) async throws {
+        let temporary = url.deletingLastPathComponent().appendingPathComponent("blank-\(UUID().uuidString).mov")
+        let writer = try AVAssetWriter(outputURL: temporary, fileType: .mov)
+        let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
+            AVVideoCodecKey: AVVideoCodecType.h264,
+            AVVideoWidthKey: 64,
+            AVVideoHeightKey: 64,
+        ])
+        input.expectsMediaDataInRealTime = false
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
+            kCVPixelBufferPixelFormatTypeKey as String: Int(kCVPixelFormatType_32BGRA),
+            kCVPixelBufferWidthKey as String: 64,
+            kCVPixelBufferHeightKey as String: 64,
+        ])
+        writer.add(input)
+        guard writer.startWriting() else { throw writer.error ?? BuildError.cannotAddTrack }
+        writer.startSession(atSourceTime: .zero)
+        var buffer: CVPixelBuffer?
+        CVPixelBufferCreate(kCFAllocatorDefault, 64, 64, kCVPixelFormatType_32BGRA, nil, &buffer)
+        guard let buffer else { throw BuildError.cannotAddTrack }
+        CVPixelBufferLockBaseAddress(buffer, [])
+        if let base = CVPixelBufferGetBaseAddress(buffer) {
+            memset(base, 0, CVPixelBufferGetDataSize(buffer))
+        }
+        CVPixelBufferUnlockBaseAddress(buffer, [])
+        for frame in 0 ..< 30 {
+            while !input.isReadyForMoreMediaData {
+                try await Task.sleep(for: .milliseconds(5))
+            }
+            adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: 30))
+        }
+        input.markAsFinished()
+        writer.endSession(atSourceTime: CMTime(value: 1, timescale: 1))
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            writer.finishWriting { continuation.resume() }
+        }
+        guard writer.status == .completed else { throw writer.error ?? BuildError.cannotAddTrack }
+        try? FileManager.default.removeItem(at: url)
+        try FileManager.default.moveItem(at: temporary, to: url)
+    }
+}

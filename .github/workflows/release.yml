@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: brew install xcodegen
+      - name: Generate the project
+        run: xcodegen
+      - name: Test
+        run: >
+          xcodebuild test -project OpenCut.xcodeproj -scheme OpenCut -derivedDataPath build -quiet
+          -destination "platform=iOS Simulator,name=$(xcrun simctl list devices available iPhone | grep -m1 -o 'iPhone [^(]*' | sed 's/ *$//')"
+      - name: Build the unsigned OpenCut.ipa
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          xcodebuild build -project OpenCut.xcodeproj -scheme OpenCut -sdk iphoneos -configuration Release -quiet \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            MARKETING_VERSION="$version" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/OpenCut.app Payload/
+          zip -qry OpenCut.ipa Payload
+          if unzip -l OpenCut.ipa | grep -E "_CodeSignature|embedded.mobileprovision|PlugIns/|Extensions/"; then
+            echo "OpenCut.ipa must hold no signature, profile or extension" >&2
+            exit 1
+          fi
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" OpenCut.ipa \
+            --title "OpenCut ${GITHUB_REF_NAME#v}" --generate-notes $prerelease
