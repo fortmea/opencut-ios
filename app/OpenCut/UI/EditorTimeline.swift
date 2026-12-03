@@ -35,8 +35,10 @@ struct EditorTimeline: View {
                         tracks(contentWidth: contentWidth)
                             .padding(.bottom, 10)
                     }
+                    // Room after the end for the "+" button of the main track.
+                    .frame(width: contentWidth + 70, alignment: .leading)
                 }
-                .padding(.horizontal, half)
+                .padding(.leading, half)
                 .frame(width: contentWidth + 2 * half, alignment: .leading)
                 .background(
                     Color.clear

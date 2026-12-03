@@ -337,7 +337,7 @@ enum CanvasBackground: Codable, Sendable, Hashable {
 }
 
 struct CanvasSettings: Codable, Sendable, Hashable {
-    var aspect: AspectRatio = .r9x16
+    var aspect: AspectRatio = .original
     var background: CanvasBackground = .blur(0.5)
 }
 

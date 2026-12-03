@@ -114,7 +114,8 @@ final class CompositionBuilder {
         }
 
         func parameters(for track: AVMutableCompositionTrack) -> AVMutableAudioMixInputParameters? {
-            mixParameters.first { $0.trackID == track.trackID }
+            let id = track.trackID
+            return mixParameters.first { $0.trackID == id }
         }
 
         // A blank video under everything, so the compositor draws every moment of the timeline

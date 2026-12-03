@@ -87,7 +87,8 @@ struct EditOperationsTests {
         clip.keyframes = [Keyframe(time: 0.5, transform: .identity, opacity: 1), Keyframe(time: 1.5, transform: .identity, opacity: 0.5)]
         clip.transitionOut = ClipTransition(kind: .dissolve)
         project.clips = [clip]
-        let second = try #require(project.splitClip(at: 1))
+        let split = project.splitClip(at: 1)
+        let second = try #require(split)
         #expect(project.clips.count == 2)
         #expect(project.clips[0].sourceStart == 1)
         #expect(project.clips[0].sourceDuration == 2)
@@ -168,7 +169,8 @@ struct EditOperationsTests {
         var project = Project(name: "t")
         let clip = Clip(media: video(duration: 6), sourceStart: 1, sourceDuration: 3)
         project.clips = [Clip(media: photo(), sourceDuration: 2), clip]
-        let audioID = try #require(project.extractAudio(fromClip: clip.id))
+        let extracted = project.extractAudio(fromClip: clip.id)
+        let audioID = try #require(extracted)
         let audio = try #require(project.audio.first { $0.id == audioID })
         #expect(audio.start == 2)
         #expect(audio.sourceStart == 1)
@@ -186,7 +188,8 @@ struct EditOperationsTests {
     @Test func splitTextOverlay() throws {
         var project = Project(name: "t")
         let id = project.addOverlay(.text(TextItem(text: "oi", duration: 4)), at: 1)
-        let second = try #require(project.splitOverlay(id, at: 2))
+        let split = project.splitOverlay(id, at: 2)
+        let second = try #require(split)
         #expect(project.overlays.count == 2)
         #expect(project.overlays[0].duration == 1)
         let right = try #require(project.overlays.first { $0.id == second })
@@ -206,7 +209,8 @@ struct EditOperationsTests {
     @Test func splitAudio() throws {
         var project = Project(name: "t")
         let id = project.addAudio(video("m.m4a", duration: 10), role: .music, at: 2)
-        let second = try #require(project.splitAudio(id, at: 5))
+        let split = project.splitAudio(id, at: 5)
+        let second = try #require(split)
         #expect(project.audio[0].sourceDuration == 3)
         let right = try #require(project.audio.first { $0.id == second })
         #expect(right.start == 5)
