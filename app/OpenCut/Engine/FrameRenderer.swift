@@ -6,6 +6,8 @@ import CoreImage
 struct FrameRenderer {
     let size: CGSize
     let caches: RenderCaches
+    /// Imported look files by `ImportedLUT.id`.
+    var luts: [String: URL] = [:]
 
     var canvasRect: CGRect { CGRect(origin: .zero, size: size) }
     /// Scale of pixel-based filter parameters (tuned at 1080 pixels of height).
@@ -145,7 +147,11 @@ struct FrameRenderer {
             image = Masker.apply(mask, to: image)
         }
         if let filter = clip.filter {
-            image = FilterLibrary.apply(filter, to: image)
+            if let name = ImportedLUT.fileName(of: filter.id) {
+                image = applyLUT(file: name, intensity: filter.intensity, to: image)
+            } else {
+                image = FilterLibrary.apply(filter, to: image)
+            }
         }
         if !clip.adjust.isNeutral {
             image = FilterLibrary.apply(clip.adjust, to: image)
@@ -154,6 +160,19 @@ struct FrameRenderer {
             image = FilterLibrary.apply(effect, to: image, time: local)
         }
         return image
+    }
+
+    /// An imported `.cube` look at an intensity; the picture unchanged when the file is missing.
+    private func applyLUT(file: String, intensity: Double, to image: CIImage) -> CIImage {
+        guard let url = luts[file], let cube = caches.lut(url) else { return image }
+        let filtered = image.applyingFilter("CIColorCubeWithColorSpace", parameters: [
+            "inputCubeDimension": cube.size,
+            "inputCubeData": cube.data,
+            "inputColorSpace": CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
+        ]).cropped(to: image.extent)
+        let amount = Motion.clamp(intensity)
+        guard amount < 0.999 else { return filtered }
+        return image.applyingFilter("CIDissolveTransition", parameters: ["inputTargetImage": filtered, "inputTime": amount])
     }
 
     /// Places a picture on the canvas: centred, fitted (or at its own pixel size), then moved,

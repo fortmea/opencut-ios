@@ -218,6 +218,7 @@ final class ProjectStore {
         var used = Set(project.clips.map(\.media.fileName))
         used.formUnion(project.overlays.compactMap(\.clip?.media.fileName))
         used.formUnion(project.audio.map(\.media.fileName))
+        used.formUnion((project.luts ?? []).map(\.id))
         for name in used {
             let source = mediaURL(project: id, fileName: name)
             guard manager.fileExists(atPath: source.path) else { continue }
@@ -265,6 +266,7 @@ final class ProjectStore {
         var used = Set(project.clips.map(\.media.fileName))
         used.formUnion(project.overlays.compactMap(\.clip?.media.fileName))
         used.formUnion(project.audio.map(\.media.fileName))
+        used.formUnion((project.luts ?? []).map(\.id))
         if let entry = clipboard, entry.source == project.id {
             used.formUnion(entry.content.mediaFiles)
         }

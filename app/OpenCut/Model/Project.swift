@@ -387,6 +387,8 @@ struct AudioItem: Codable, Sendable, Hashable, Identifiable {
     var volume: Double = 1
     var fadeIn: Double = 0
     var fadeOut: Double = 0
+    /// Lowers this item (music) under other sound; nil is off.
+    var ducking: AudioDucking?
     /// Beat times in seconds of the source file, once analysed.
     var beats: [Double]?
 
@@ -483,6 +485,8 @@ struct Project: Codable, Sendable, Hashable, Identifiable {
     var export = ExportSettings()
     /// Ruler markers in seconds; nil when there are none (keeps old project files readable).
     var markers: [Double]?
+    /// Looks imported from `.cube` files (stored in the media folder); nil when there are none.
+    var luts: [ImportedLUT]?
 
     init(name: String) {
         self.name = name

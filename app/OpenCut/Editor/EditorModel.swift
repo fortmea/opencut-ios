@@ -358,6 +358,28 @@ final class EditorModel {
         return refs
     }
 
+    /// Reads a `.cube` look, stores a copy in the project and applies it to the selected clip.
+    func importLUT(_ url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        do {
+            let text = try String(contentsOf: url, encoding: .utf8)
+            let table = try CubeLUT.parse(text)
+            let folder = store.mediaFolder(for: project.id)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let fileName = "lut-\(UUID().uuidString).cube"
+            try text.write(to: folder.appendingPathComponent(fileName), atomically: true, encoding: .utf8)
+            let title = table.title.flatMap { $0.isEmpty ? nil : $0 }
+            let lut = ImportedLUT(id: fileName, name: title ?? url.deletingPathExtension().lastPathComponent)
+            edit { project in
+                project.luts = (project.luts ?? []) + [lut]
+            }
+            updateSelectedClip { $0.filter = FilterSetting(id: lut.filterID, intensity: $0.filter?.intensity ?? 1) }
+        } catch {
+            toast = error.localizedDescription
+        }
+    }
+
     static func clip(for media: MediaRef) -> Clip {
         Clip(media: media, sourceDuration: media.kind == .photo ? 3 : media.duration)
     }

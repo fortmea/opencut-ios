@@ -142,6 +142,9 @@ final class CompositionBuilder {
         }
 
         var plan = RenderPlan(background: project.canvas.background)
+        for lut in project.luts ?? [] { plan.luts[lut.id] = mediaURL(lut.id) }
+        // Where other sound plays: what music items duck under.
+        var sound: [(start: Double, end: Double)] = []
 
         // Main track: clips alternate between two tracks so transitions can overlap.
         var mainVideo: [AVMutableCompositionTrack] = []
@@ -167,6 +170,7 @@ final class CompositionBuilder {
                     let track = mainAudio[index % 2]
                     ends[track.trackID] = try place(audio, clip: clip, sourceLength: loaded.duration, at: start, into: track,
                                                     end: ends[track.trackID] ?? .zero, what: "o som do clipe \(index + 1)")
+                    if !clip.muted, clip.volume > 0.01 { sound.append((start, start + clip.duration)) }
                     if let parameters = parameters(for: track) {
                         Self.setVolume(parameters, start: start, duration: clip.duration, volume: clip.muted ? 0 : clip.volume,
                                        fadeIn: max(clip.fadeIn, transitionIn), fadeOut: max(clip.fadeOut, transitionOut))
@@ -207,6 +211,7 @@ final class CompositionBuilder {
                     if let track = overlayAudio[lane] {
                         ends[track.trackID] = try place(audio, clip: clip, sourceLength: loaded.duration, at: item.start, into: track,
                                                         end: ends[track.trackID] ?? .zero, what: "o som de uma sobreposição")
+                        if !clip.muted, clip.volume > 0.01 { sound.append((item.start, item.start + clip.duration)) }
                         if let parameters = parameters(for: track) {
                             Self.setVolume(parameters, start: item.start, duration: clip.duration, volume: clip.muted ? 0 : clip.volume,
                                            fadeIn: clip.fadeIn, fadeOut: clip.fadeOut)
@@ -228,6 +233,7 @@ final class CompositionBuilder {
         // Audio items: one track per lane.
         let audioLanes = Timeline.audioLanes(project.audio)
         var audioTracks: [Int: AVMutableCompositionTrack] = [:]
+        for item in project.audio where item.role != .music && item.volume > 0.01 { sound.append((item.start, item.end)) }
         for item in project.audio.sorted(by: { (audioLanes[$0.id] ?? 0, $0.start) < (audioLanes[$1.id] ?? 0, $1.start) }) {
             let loaded = try await load(mediaURL(item.media.fileName))
             guard let audio = loaded.audio else { continue }
@@ -238,8 +244,14 @@ final class CompositionBuilder {
                                             sourceLength: loaded.duration, at: item.start, into: track,
                                             end: ends[track.trackID] ?? .zero, what: "um áudio")
             if let parameters = parameters(for: track) {
-                Self.setVolume(parameters, start: item.start, duration: item.duration, volume: item.volume,
-                               fadeIn: item.fadeIn, fadeOut: item.fadeOut)
+                if item.role == .music, let ducking = item.ducking {
+                    let duck = Ducking.gainPoints(triggers: sound, itemStart: item.start, itemEnd: item.end, amount: ducking.amount)
+                    Self.setEnvelope(parameters, Ducking.envelope(start: item.start, duration: item.duration, volume: item.volume,
+                                                                  fadeIn: item.fadeIn, fadeOut: item.fadeOut, duck: duck))
+                } else {
+                    Self.setVolume(parameters, start: item.start, duration: item.duration, volume: item.volume,
+                                   fadeIn: item.fadeIn, fadeOut: item.fadeOut)
+                }
             }
         }
 
@@ -309,6 +321,16 @@ final class CompositionBuilder {
             total += part / slice.speed
         }
         return at + Self.time(total)
+    }
+
+    /// Plays an envelope as straight ramps between its points.
+    private static func setEnvelope(_ parameters: AVMutableAudioMixInputParameters, _ points: [EnvelopePoint]) {
+        guard let first = points.first else { return }
+        parameters.setVolume(Float(first.volume), at: time(first.time))
+        for (a, b) in zip(points, points.dropFirst()) where b.time - a.time > 0.001 && abs(b.volume - a.volume) > 0.0001 {
+            parameters.setVolumeRamp(fromStartVolume: Float(a.volume), toEndVolume: Float(b.volume),
+                                     timeRange: CMTimeRange(start: time(a.time), end: time(b.time)))
+        }
     }
 
     /// Volume of one segment of an audio track, with fades.

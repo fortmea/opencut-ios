@@ -20,6 +20,8 @@ O menu **Áudio** da barra de ferramentas adiciona:
 
 Com um áudio selecionado você muda volume e velocidade, aplica **efeitos de voz** e usa **Batidas** para detectar o ritmo; depois, os cortes dos clipes podem ser alinhados às batidas. **Extrair áudio** de um vídeo cria um áudio separado e silencia o clipe.
 
+Em uma **música**, ligue **Abaixar sob a voz** no painel de volume: ela diminui sozinha enquanto há fala ou outro som (clipes com som, narrações, textos para fala, sobreposições) e volta depois. **Quanto abaixar** ajusta a redução.
+
 A primeira gravação pede acesso ao microfone. Se você negou, ative em Ajustes > OpenCut ou importe um arquivo de áudio.
 
 O som toca mesmo com o aparelho no modo silencioso, como em qualquer player de vídeo.

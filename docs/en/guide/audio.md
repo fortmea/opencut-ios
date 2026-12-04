@@ -20,6 +20,8 @@ The **Audio** menu on the tool bar adds:
 
 With an audio item selected you change volume and speed, apply **voice effects** and use **Beats** to detect the rhythm; clip cuts can then be snapped to the beats. **Extract audio** from a video creates a separate audio item and mutes the clip.
 
+On a **music** item, turn on **Lower under voice** in the volume panel: it goes down by itself while other sound plays (clips with sound, voice-overs, text to speech, overlays) and comes back afterwards. **Amount** sets how much it drops.
+
 The first recording asks for microphone access. If you denied it, turn it on in Settings > OpenCut or import an audio file.
 
 Sound plays even with the device on silent, like any video player.
