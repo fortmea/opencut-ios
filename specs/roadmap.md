@@ -74,3 +74,10 @@ proxy queue, project recovery and lenient decoding, caption/voice robustness, th
 reports, flexible timeline height and pinned main track, layer drag feedback, edge auto-scroll, fade handles,
 two-column panels, accessibility, toolbar groups, selection cycling, iPad/landscape layout.
 Not done: device-only checks (`specs/pipeline/2026-12-05/03-dev-*.md`, "device-only").
+Not done: compound clips; device-only checks (`specs/pipeline/2026-12-05/03-dev-*.md`, "device-only").
+
+## Cycle 2026-12-06
+
+- 039 Compound clips (squad G); 040 Interface polish (squad H).
+- 041 Engine polish: ducking trigger (Narração / Todo o som), Seguir objeto by tap with progress, cancel and speed
+  curves, LUT thumbnail, delete and pasted LUT across projects (`specs/041-engine-polish/spec.md`).

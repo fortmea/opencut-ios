@@ -6,6 +6,8 @@ enum LookPreview: Hashable, Sendable {
     case filter(String)
     case effect(String)
     case transition(TransitionKind)
+    /// An imported `.cube` look (its file in the project's media folder).
+    case lut(URL)
 }
 
 /// Small pictures of filters, effects and transitions drawn on a built-in test card, so the tiles
@@ -25,6 +27,13 @@ enum LookThumbnails {
             output = FilterLibrary.apply(FilterSetting(id: id, intensity: 1), to: card(rect, flipped: false))
         case .effect(let id):
             output = FilterLibrary.apply(EffectSetting(id: id), to: card(rect, flipped: false), time: 0.3)
+        case .lut(let url):
+            guard let text = try? String(contentsOf: url, encoding: .utf8), let table = try? CubeLUT.parse(text) else { return nil }
+            output = card(rect, flipped: false).applyingFilter("CIColorCubeWithColorSpace", parameters: [
+                "inputCubeDimension": table.cubeSize,
+                "inputCubeData": table.cubeData(),
+                "inputColorSpace": CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
+            ])
         case .transition(let kind):
             output = Transitions.render(kind, from: card(rect, flipped: false), to: card(rect, flipped: true), progress: 0.5, in: rect)
         }

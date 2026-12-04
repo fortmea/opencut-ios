@@ -4321,26 +4321,6 @@
         }
       }
     },
-    "No menu Áudio você adiciona música de Arquivos, grava uma narração ou transforma texto em fala.\nSelecione um áudio para mudar volume, velocidade, aplicar efeitos de voz ou marcar as batidas, que servem para alinhar os cortes ao ritmo.\nExtrair áudio separa o som de um clipe de vídeo.\nEm uma música, Abaixar sob a voz reduz o volume sempre que há fala ou outro som (clipes com som, narrações, sobreposições); Quanto abaixar ajusta a redução." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The Audio menu adds music from Files, records a voice-over or turns text into speech.\nSelect an audio item to change volume and speed, apply voice effects or mark the beats, which help line cuts up with the rhythm.\nExtract audio separates the sound of a video clip.\nOn a music item, Lower under voice reduces the volume whenever other sound plays (clips with sound, voice-overs, overlays); Amount sets how much it drops."
-          }
-        }
-      }
-    },
-    "Filtros e Efeitos mostram uma miniatura do resultado. Toque num efeito de novo para tirá-lo; vários efeitos podem ser combinados.\nToque no marcador entre dois clipes para escolher uma transição e a duração dela.\nMistura combina uma sobreposição com o que está embaixo, como no modo Multiplicar.\nEm Filtros, Importar .cube adiciona ao projeto um look LUT de 1D ou 3D, que você aplica como qualquer filtro." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filters and Effects show a thumbnail of the result. Tap an effect again to remove it; several effects can be combined.\nTap the marker between two clips to choose a transition and its duration.\nBlend combines an overlay with what is underneath, like Multiply.\nIn Filters, Import .cube adds a 1D or 3D LUT look to the project, which you apply like any filter."
-          }
-        }
-      }
-    },
     "Exportar abre o painel de exportação. Escolha a resolução (480p a 4K) e os quadros por segundo, e toque em Exportar vídeo. Mantenha o app aberto até terminar.\nExportar só o áudio gera um arquivo .m4a.\nO arquivo fica também em Arquivos > No Meu iPhone > OpenCut > Exports, e você pode salvá-lo na galeria ou compartilhar.\nVídeos muito grandes usam uma cópia leve na prévia para ficarem fluidos, mas a exportação usa sempre o original.\nOs atalhos de resolução (Redes sociais, YouTube, Rápido…) ajustam resolução, quadros e codec de uma vez. Exportar GIF gera uma animação de 480 px com até 15 s do início, e Salvar quadro atual cria uma imagem PNG do ponto de reprodução para compartilhar ou salvar na galeria." : {
       "localizations" : {
         "en" : {
@@ -4657,6 +4637,106 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Overlays, texts and stickers sit on layers above the main track. The higher the layer, the closer to the front it is drawn.\nPress and drag a block up or down to change layer, or use the Layer menu (pinned at the right of the tool bar) to move up or down.\nItems that overlap in time never share a layer."
+          }
+        }
+      }
+    },
+    "Abaixar sob" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower under"
+          }
+        }
+      }
+    },
+    "Todo o som" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All sound"
+          }
+        }
+      }
+    },
+    "Toque no objeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the object"
+          }
+        }
+      }
+    },
+    "Excluir look" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete look"
+          }
+        }
+      }
+    },
+    "Toque sobre a imagem do clipe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap on the clip's picture."
+          }
+        }
+      }
+    },
+    "Leve o cursor até o clipe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the playhead onto the clip."
+          }
+        }
+      }
+    },
+    "Cancelado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelled."
+          }
+        }
+      }
+    },
+    "No menu Áudio você adiciona música de Arquivos, grava uma narração ou transforma texto em fala.\nSelecione um áudio para mudar volume, velocidade, aplicar efeitos de voz ou marcar as batidas, que servem para alinhar os cortes ao ritmo.\nExtrair áudio separa o som de um clipe de vídeo.\nEm uma música, Abaixar sob a voz reduz o volume enquanto há fala; Abaixar sob escolhe Narração (narrações e texto para fala) ou Todo o som (também clipes com som e sobreposições); Quanto abaixar ajusta a redução." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Audio menu adds music from Files, records a voice-over or turns text into speech.\nSelect an audio item to change volume and speed, apply voice effects or mark the beats, which help line cuts up with the rhythm.\nExtract audio separates the sound of a video clip.\nOn a music item, Lower under voice reduces the volume while there is speech; Lower under chooses Voice-over (voice-overs and text to speech) or All sound (also clips with sound and overlays); Amount sets how much it drops."
+          }
+        }
+      }
+    },
+    "Filtros e Efeitos mostram uma miniatura do resultado. Toque num efeito de novo para tirá-lo; vários efeitos podem ser combinados.\nToque no marcador entre dois clipes para escolher uma transição e a duração dela.\nMistura combina uma sobreposição com o que está embaixo, como no modo Multiplicar.\nEm Filtros, Importar .cube adiciona ao projeto um look LUT de 1D ou 3D, que você aplica como qualquer filtro. Segure a miniatura de um look importado para excluí-lo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filters and Effects show a thumbnail of the result. Tap an effect again to remove it; several effects can be combined.\nTap the marker between two clips to choose a transition and its duration.\nBlend combines an overlay with what is underneath, like Multiply.\nIn Filters, Import .cube adds a 1D or 3D LUT look to the project, which you apply like any filter. Press and hold an imported look to delete it."
+          }
+        }
+      }
+    },
+    "Com um item selecionado, arraste a imagem para mover, pince para mudar o tamanho e gire com dois dedos. A imagem encaixa no centro e nos ângulos retos.\nToque na imagem para selecionar o item que está embaixo do dedo; tocar de novo no mesmo ponto escolhe o item que está atrás. Toque num lugar vazio para soltar a seleção.\nO losango cria um keyframe na posição do ponto de reprodução, para animar movimento, tamanho e opacidade. No painel Transformar, Suavização muda a curva do trecho que começa no keyframe (Suave, Linear, Acelera, Desacelera, Salto).\nOs gestos só agem enquanto o ponto de reprodução está dentro do item selecionado.\nNo painel Transformar, Seguir objeto pede um toque no objeto que você quer seguir (a partir do ponto de reprodução), mostra o progresso, pode ser cancelado, e cria keyframes que mantêm o objeto no centro do quadro." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With an item selected, drag the picture to move it, pinch to resize and turn it with two fingers. It snaps to the centre and to right angles.\nTap the picture to select the item under your finger; tapping the same spot again picks the item behind it. Tap an empty spot to deselect.\nThe diamond adds a keyframe at the playhead, to animate position, size and opacity.\nGestures only act while the playhead is inside the selected item.\nIn the Transform panel, Follow object asks you to tap the object to follow (from the playhead on), shows progress, can be cancelled, and creates keyframes that keep the object in the middle of the frame."
           }
         }
       }

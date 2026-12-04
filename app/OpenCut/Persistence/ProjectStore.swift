@@ -20,6 +20,8 @@ final class ProjectStore {
     private(set) var summaries: [ProjectSummary] = []
     /// Copied item and the project it came from, shared by every open editor.
     var clipboard: (content: ClipboardContent, source: UUID)?
+    /// The imported looks (name and file) the copied content uses, so a paste into another project can register them.
+    var clipboardLUTs: [ImportedLUT] = []
     private(set) var loadError: String?
     /// Folders in `Projects` that could not be read, so they can be recovered or deleted.
     private(set) var unreadable: [UnreadableProject] = []
@@ -457,6 +459,7 @@ final class ProjectStore {
         used.formUnion((project.luts ?? []).map(\.id))
         if let entry = clipboard, entry.source == project.id {
             used.formUnion(entry.content.mediaFiles)
+            used.formUnion(entry.content.lutIDs)
         }
         let manager = FileManager.default
         let folder = mediaFolder(for: project.id)

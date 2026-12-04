@@ -158,6 +158,8 @@ final class CompositionBuilder {
         for lut in project.luts ?? [] { plan.luts[lut.id] = mediaURL(lut.id) }
         // Where other sound plays: what music items duck under.
         var sound: [(start: Double, end: Double)] = []
+        // Voice-overs and text to speech: what music ducks under by default.
+        var voice: [(start: Double, end: Double)] = []
 
         // Main track: clips alternate between two tracks so transitions can overlap. A compound clip
         // places its own clips the same way, on a pair of tracks of its own, and draws them as a
@@ -268,7 +270,10 @@ final class CompositionBuilder {
         // Audio items: one track per lane.
         let audioLanes = Timeline.audioLanes(project.audio)
         var audioTracks: [Int: AVMutableCompositionTrack] = [:]
-        for item in project.audio where item.role != .music && item.volume > 0.01 { sound.append((item.start, item.end)) }
+        for item in project.audio where item.role != .music && item.volume > 0.01 {
+            sound.append((item.start, item.end))
+            if item.role == .voiceover { voice.append((item.start, item.end)) }
+        }
         for item in project.audio.sorted(by: { (audioLanes[$0.id] ?? 0, $0.start) < (audioLanes[$1.id] ?? 0, $1.start) }) {
             let loaded = try await load(mediaURL(item.media.fileName))
             guard let audio = loaded.audio else { continue }
@@ -280,7 +285,7 @@ final class CompositionBuilder {
                                             end: ends[track.trackID] ?? .zero, what: "um áudio")
             if let parameters = parameters(for: track) {
                 if item.role == .music, let ducking = item.ducking {
-                    let duck = Ducking.gainPoints(triggers: sound, itemStart: item.start, itemEnd: item.end, amount: ducking.amount)
+                    let duck = Ducking.gainPoints(triggers: ducking.trigger.spans(voice: voice, allSound: sound), itemStart: item.start, itemEnd: item.end, amount: ducking.amount)
                     Self.setEnvelope(parameters, Ducking.envelope(start: item.start, duration: item.duration, volume: item.volume,
                                                                   fadeIn: item.fadeIn, fadeOut: item.fadeOut, duck: duck))
                 } else {
