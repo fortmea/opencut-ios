@@ -13,6 +13,12 @@ struct CaptionLine: Sendable, Equatable {
     let text: String
     let start: Double
     let end: Double
+    /// The words of the line, for karaoke; not part of equality.
+    var words: [HeardWord] = []
+
+    static func == (a: CaptionLine, b: CaptionLine) -> Bool {
+        a.text == b.text && a.start == b.start && a.end == b.end
+    }
 }
 
 enum CaptionError: LocalizedError {
@@ -85,7 +91,7 @@ enum Captioner {
         var current: [HeardWord] = []
         func flush() {
             guard let first = current.first, let last = current.last else { return }
-            lines.append(CaptionLine(text: current.map(\.text).joined(separator: " "), start: first.start, end: last.start + last.duration))
+            lines.append(CaptionLine(text: current.map(\.text).joined(separator: " "), start: first.start, end: last.start + last.duration, words: current))
             current.removeAll()
         }
         for word in words where !word.text.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -105,7 +111,7 @@ enum Captioner {
             let minimumEnd = lines[index].start + 0.5
             var end = max(lines[index].end, minimumEnd)
             if index + 1 < lines.count { end = min(end, lines[index + 1].start) }
-            lines[index] = CaptionLine(text: lines[index].text, start: lines[index].start, end: max(end, lines[index].start + 0.1))
+            lines[index] = CaptionLine(text: lines[index].text, start: lines[index].start, end: max(end, lines[index].start + 0.1), words: lines[index].words)
         }
         return lines
     }

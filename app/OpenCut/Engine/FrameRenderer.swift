@@ -80,7 +80,8 @@ struct FrameRenderer {
         case .text(let text):
             let state = Motion.state(of: text, at: local)
             guard state.opacity > 0.001,
-                  let rendered = caches.text(text, canvasHeight: size.height, reveal: state.reveal)
+                  let rendered = caches.text(text, canvasHeight: size.height, reveal: state.reveal,
+                                          highlighted: Karaoke.highlightedCharacters(text, at: local))
             else { return base }
             return place(rendered, state: state, fit: false).composited(over: base)
         }

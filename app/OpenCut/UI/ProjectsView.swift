@@ -65,6 +65,7 @@ struct ProjectsView: View {
                 VStack(alignment: .leading, spacing: 22) {
                     header
                     newProjectButton
+                    templatesRow
                     if let last = store.summaries.max(by: { $0.modified < $1.modified }) {
                         Button { open(last.id) } label: {
                             Label("Continuar: \(last.name)", systemImage: "play.circle.fill")
@@ -239,6 +240,43 @@ struct ProjectsView: View {
         }
     }
 
+    /// Projects saved as templates: tap to start a new project from one, long-press to delete it.
+    @ViewBuilder
+    private var templatesRow: some View {
+        if !store.templates.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Modelos").font(.subheadline.weight(.semibold))
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(store.templates) { template in
+                            Button {
+                                do {
+                                    let project = try store.createFromTemplate(template.id)
+                                    open(project.id)
+                                } catch {
+                                    message = error.localizedDescription
+                                }
+                            } label: {
+                                Label(template.name, systemImage: "doc.on.doc")
+                                    .font(.footnote.weight(.semibold))
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 10)
+                                    .background(Capsule().fill(Theme.raised))
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu {
+                                Button(role: .destructive) { store.deleteTemplate(template.id) } label: {
+                                    Label("Excluir modelo", systemImage: "trash")
+                                }
+                            }
+                            .accessibilityIdentifier("template-\(template.name)")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private var emptyState: some View {
         VStack(spacing: 10) {
             Image(systemName: "film.stack")
@@ -271,6 +309,16 @@ struct ProjectsView: View {
             }
         } label: {
             Label("Duplicar", systemImage: "plus.square.on.square")
+        }
+        Button {
+            do {
+                try store.saveAsTemplate(summary.id)
+                message = String(localized: "Modelo “\(summary.name)” salvo.")
+            } catch {
+                message = error.localizedDescription
+            }
+        } label: {
+            Label("Salvar como modelo", systemImage: "doc.badge.gearshape")
         }
         Button {
             do {

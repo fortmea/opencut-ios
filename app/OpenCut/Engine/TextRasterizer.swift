@@ -47,7 +47,7 @@ enum TextRasterizer {
         layout(item, canvasHeight: canvasHeight).size
     }
 
-    static func image(for item: TextItem, canvasHeight: CGFloat, revealedCharacters: Int) -> CGImage? {
+    static func image(for item: TextItem, canvasHeight: CGFloat, revealedCharacters: Int, highlightedCharacters: Int = 0) -> CGImage? {
         let layout = layout(item, canvasHeight: canvasHeight)
         let width = Int(ceil(layout.size.width))
         let height = Int(ceil(layout.size.height))
@@ -70,10 +70,13 @@ enum TextRasterizer {
         }
 
         var remaining = revealedCharacters
+        var highlightLeft = highlightedCharacters
         for (index, line) in layout.lines.enumerated() {
             guard remaining > 0 else { break }
             let visible = String(line.prefix(remaining))
             remaining -= line.count + 1
+            let highlight = min(max(0, highlightLeft), visible.count)
+            highlightLeft -= line.count + 1
             if visible.isEmpty { continue }
             let x: CGFloat
             let free = layout.size.width - 2 * layout.padding - layout.widths[index]
@@ -97,7 +100,8 @@ enum TextRasterizer {
                 CTLineDraw(strokeLine, context)
                 context.setShadow(offset: .zero, blur: 0, color: nil)
             }
-            let fillLine = makeLine(visible, font: layout.font, style: style, stroke: nil)
+            let fillLine = makeLine(visible, font: layout.font, style: style, stroke: nil,
+                                    highlight: highlight > 0 ? (highlight, item.karaoke ?? .yellow) : nil)
             context.textPosition = CGPoint(x: x, y: baseline)
             CTLineDraw(fillLine, context)
             context.restoreGState()
@@ -128,7 +132,7 @@ enum TextRasterizer {
                       lineHeight: lineHeight, padding: padding, size: CGSize(width: width, height: height))
     }
 
-    private static func makeLine(_ text: String, font: CTFont, style: TextStyle, stroke: RGBA?) -> CTLine {
+    private static func makeLine(_ text: String, font: CTFont, style: TextStyle, stroke: RGBA?, highlight: (count: Int, color: RGBA)? = nil) -> CTLine {
         var attributes: [NSAttributedString.Key: Any] = [
             NSAttributedString.Key(kCTFontAttributeName as String): font,
             NSAttributedString.Key(kCTForegroundColorAttributeName as String): style.color.cgColor,
@@ -138,7 +142,12 @@ enum TextRasterizer {
             attributes[NSAttributedString.Key(kCTStrokeColorAttributeName as String)] = stroke.cgColor
             attributes[NSAttributedString.Key(kCTStrokeWidthAttributeName as String)] = style.strokeWidth * 200
         }
-        let string = NSAttributedString(string: text, attributes: attributes)
+        let string = NSMutableAttributedString(string: text, attributes: attributes)
+        if let highlight, highlight.count > 0 {
+            let length = String(text.prefix(highlight.count)).utf16.count
+            string.addAttribute(NSAttributedString.Key(kCTForegroundColorAttributeName as String), value: highlight.color.cgColor,
+                                range: NSRange(location: 0, length: length))
+        }
         return CTLineCreateWithAttributedString(string as CFAttributedString)
     }
 }

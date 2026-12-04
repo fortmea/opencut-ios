@@ -61,6 +61,8 @@ final class RenderCaches: @unchecked Sendable {
         let style: TextStyle
         let height: Int
         let revealed: Int
+        let highlighted: Int
+        let highlightColor: RGBA?
     }
 
     private let lock = NSLock()
@@ -93,17 +95,18 @@ final class RenderCaches: @unchecked Sendable {
     }
 
     /// Rendered text at a canvas height, with `reveal` of its characters visible.
-    func text(_ item: TextItem, canvasHeight: CGFloat, reveal: Double) -> CIImage? {
+    func text(_ item: TextItem, canvasHeight: CGFloat, reveal: Double, highlighted: Int = 0) -> CIImage? {
         let total = item.text.count
         let revealed = reveal >= 1 ? total : Int((Double(total) * max(0, reveal)).rounded(.down))
-        let key = TextKey(text: item.text, style: item.style, height: Int(canvasHeight.rounded()), revealed: revealed)
+        let key = TextKey(text: item.text, style: item.style, height: Int(canvasHeight.rounded()), revealed: revealed,
+                          highlighted: highlighted, highlightColor: highlighted > 0 ? item.karaoke : nil)
         lock.lock()
         if let cached = texts[key] {
             lock.unlock()
             return cached
         }
         lock.unlock()
-        guard let cgImage = TextRasterizer.image(for: item, canvasHeight: canvasHeight, revealedCharacters: revealed) else { return nil }
+        guard let cgImage = TextRasterizer.image(for: item, canvasHeight: canvasHeight, revealedCharacters: revealed, highlightedCharacters: highlighted) else { return nil }
         let image = CIImage(cgImage: cgImage)
         lock.lock()
         if texts.count > 256 { texts.removeAll() }

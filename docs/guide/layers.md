@@ -30,6 +30,8 @@ Com um item selecionado, **arraste** a imagem para mover, **pince** para mudar o
 
 O **losango** cria um keyframe no ponto de reprodução: mova, redimensione ou mude a opacidade em outro ponto e o item é animado entre eles.
 
+**Seguir objeto** (painel Transformar, em clipes de vídeo) acompanha o objeto principal do vídeo com o reconhecimento de imagem do aparelho e cria keyframes de posição que o mantêm no centro do quadro. O vídeo é ampliado para preencher o quadro, para não aparecerem bordas vazias; funciona bem também como reenquadramento automático de um vídeo horizontal em um quadro vertical. Dá para ajustar os keyframes depois.
+
 Os gestos na imagem só agem sobre o item selecionado **enquanto o cursor está dentro dele**; fora do item, o losango e os gestos ficam desativados.
 
 

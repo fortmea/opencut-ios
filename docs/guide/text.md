@@ -18,5 +18,7 @@ en_url: /en/guide/text/
 
 **Legendas** gera legendas automáticas com o reconhecimento de fala **do próprio aparelho**. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet. Dá para editar cada legenda depois, como qualquer texto.
 
+**Modelos** (no painel de texto) aplicam de uma vez a fonte, as cores e as animações de entrada e saída: Título, Neon, Máquina de escrever, Faixa inferior, Impacto e Saltitante. **Salvar estilo** guarda o visual do texto selecionado como um modelo seu; segure um modelo seu para excluí-lo. As legendas automáticas têm **Destaque palavra por palavra** (estilo karaokê): as palavras mudam de cor no momento em que são faladas. A opção fica no painel de Legendas e, depois, no painel de texto de cada legenda. Se você editar o texto da legenda, o destaque para.
+
 
 </div>

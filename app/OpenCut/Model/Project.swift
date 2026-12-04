@@ -328,6 +328,10 @@ struct TextItem: Codable, Sendable, Hashable, VisualItem {
     var animationIn = ItemAnimation()
     var animationOut = ItemAnimation()
     var keyframes: [Keyframe] = []
+    /// Caption words with their times, for karaoke highlighting; nil for ordinary texts.
+    var words: [TimedWord]?
+    /// Highlight colour of the karaoke effect; nil when it is off.
+    var karaoke: RGBA?
 }
 
 enum OverlayContent: Codable, Sendable, Hashable {
@@ -486,6 +490,16 @@ struct Project: Codable, Sendable, Hashable, Identifiable {
 
     init(name: String) {
         self.name = name
+    }
+
+    /// A copy to start a new project from: new identity and dates, the given name, everything else as is.
+    func copy(named name: String) -> Project {
+        var result = self
+        result.id = UUID()
+        result.name = name
+        result.created = Date()
+        result.modified = Date()
+        return result
     }
 
     var isEmpty: Bool { clips.isEmpty && overlays.isEmpty && audio.isEmpty }
