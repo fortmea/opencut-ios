@@ -7,3 +7,5 @@ app/Payload/
 .DS_Store
 .specify/feature.json
 .envrc
+app/build-*/
+.claude/worktrees/

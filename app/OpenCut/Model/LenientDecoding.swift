@@ -105,6 +105,7 @@ extension Keyframe {
         try f.fill(&self, \.time, "time")
         try f.fill(&self, \.transform, "transform")
         try f.fill(&self, \.opacity, "opacity")
+        try f.fill(&self, \.easing, "easing")
     }
 }
 
@@ -230,6 +231,7 @@ extension Clip {
         try f.fill(&self, \.volume, "volume")
         try f.fill(&self, \.muted, "muted")
         try f.fill(&self, \.fadeIn, "fadeIn")
+        try f.fill(&self, \.isGap, "isGap")
         try f.fill(&self, \.fadeOut, "fadeOut")
         try f.fill(&self, \.crop, "crop")
         try f.fill(&self, \.rotationSteps, "rotationSteps")
@@ -282,6 +284,8 @@ extension TextItem {
         try f.fill(&self, \.animationIn, "animationIn")
         try f.fill(&self, \.animationOut, "animationOut")
         try f.fill(&self, \.keyframes, "keyframes")
+        try f.fill(&self, \.words, "words")
+        try f.fill(&self, \.karaoke, "karaoke")
     }
 }
 
@@ -307,6 +311,7 @@ extension AudioItem {
         try f.fill(&self, \.fadeIn, "fadeIn")
         try f.fill(&self, \.fadeOut, "fadeOut")
         try f.fill(&self, \.beats, "beats")
+        try f.fill(&self, \.ducking, "ducking")
     }
 }
 
@@ -345,6 +350,7 @@ extension Project {
         try f.fill(&self, \.audio, "audio")
         try f.fill(&self, \.export, "export")
         try f.fill(&self, \.markers, "markers")
+        try f.fill(&self, \.luts, "luts")
     }
 }
 
