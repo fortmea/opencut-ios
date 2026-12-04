@@ -63,7 +63,7 @@ class UITestCase: XCTestCase {
         let menu = tool("Camada")
         XCTAssertTrue(menu.waitForExistence(timeout: 3), "layer menu missing")
         menu.tap()
-        let item = app.buttons[title]
+        let item = tool(title)  // by identifier, so it also works in the English run
         XCTAssertTrue(item.waitForExistence(timeout: 3), "\(title) missing")
         item.tap()
     }
