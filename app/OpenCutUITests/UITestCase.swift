@@ -175,16 +175,34 @@ extension UITestCase {
         if panel { XCTAssertTrue(exists("panel-title", timeout: 5), "panel for \(title) did not open") }
     }
 
+    /// Drags the panel sheet up by its title (to the large detent), or scrolls its content when it is
+    /// already large.
+    func pullPanelUp() {
+        let title = el("panel-title")
+        if title.exists, title.frame.minY > 200 {
+            title.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .press(forDuration: 0.1, thenDragTo: screenPoint(app.frame.midX, 120), withVelocity: .slow, thenHoldForDuration: 0.3)
+        } else {
+            screenPoint(16, app.frame.maxY - 120)
+                .press(forDuration: 0.05, thenDragTo: screenPoint(16, app.frame.maxY - 320), withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+    }
+
+    /// Hittable and clear of the home-indicator strip at the bottom edge (a slider drawn there is
+    /// reported hittable, but a finger on it opens the app switcher instead).
+    func sliderReachable(_ slider: XCUIElement) -> Bool {
+        slider.isHittable && slider.frame.maxY < app.frame.maxY - 60
+    }
+
     /// Moves a panel slider to a fraction (0...1) of its range.
     func setSlider(_ title: String, to fraction: CGFloat) {
         let slider = app.sliders["slider-\(title)"]
         XCTAssertTrue(slider.waitForExistence(timeout: 3), "slider \(title) missing")
         // Panels scroll: pull the slider up from below the fold.
         var tries = 0
-        while !slider.isHittable, tries < 4 {
-            // Drag in the left padding of the panel (a drag on the title would move the sheet).
-            let from = screenPoint(16, app.frame.maxY - 120)
-            from.press(forDuration: 0.05, thenDragTo: screenPoint(16, app.frame.maxY - 320), withVelocity: .slow, thenHoldForDuration: 0.2)
+        while !sliderReachable(slider), tries < 4 {
+            pullPanelUp()
             tries += 1
             RunLoop.current.run(until: Date().addingTimeInterval(0.8)) // let the scrolling settle
         }
@@ -195,9 +213,8 @@ extension UITestCase {
     func dragSlider(_ title: String, from start: CGFloat, to end: CGFloat) {
         let slider = app.sliders["slider-\(title)"]
         var tries = 0
-        while !slider.isHittable, tries < 4 {
-            let from = screenPoint(16, app.frame.maxY - 120)
-            from.press(forDuration: 0.05, thenDragTo: screenPoint(16, app.frame.maxY - 320), withVelocity: .slow, thenHoldForDuration: 0.2)
+        while !sliderReachable(slider), tries < 4 {
+            pullPanelUp()
             tries += 1
             RunLoop.current.run(until: Date().addingTimeInterval(0.8))
         }

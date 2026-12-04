@@ -30,5 +30,7 @@ With an item selected, **drag** the picture to move it, **pinch** to resize and 
 
 The **diamond** adds a keyframe at the playhead: move, resize or change the opacity at another point and the item animates between them.
 
+Gestures on the picture only act on the selected item **while the playhead is inside it**; outside the item, the diamond and the gestures are disabled.
+
 
 </div>

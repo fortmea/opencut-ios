@@ -24,7 +24,12 @@ final class EditorModel {
 
     private(set) var project: Project
     var selection: Selection? {
-        didSet { if selection != oldValue, panel != .export, panel != .canvas { panel = nil } }
+        didSet {
+            guard selection != oldValue else { return }
+            // A gesture on the old selection can no longer finish (its handles are gone).
+            endDanglingInteraction()
+            if panel != .export, panel != .canvas { panel = nil }
+        }
     }
     var panel: Panel?
     /// "Select several" mode: taps on timeline items add or remove them from `picked`.
@@ -105,6 +110,15 @@ final class EditorModel {
         interacting = true
         canUndo = true
     }
+
+    /// Ends a gesture or slider drag that never reported its end (cancelled, view removed, app left
+    /// the foreground). No-op when nothing is in progress.
+    func endDanglingInteraction() {
+        guard interacting else { return }
+        endInteraction()
+    }
+
+    var isInteracting: Bool { interacting }
 
     func endInteraction() {
         interacting = false
@@ -750,12 +764,10 @@ final class EditorModel {
     // MARK: Transform and keyframes
 
     /// Seconds since the selected visual item started, at the playhead.
+    /// Nil when the playhead is outside the item (with a 1/60 s tolerance at both edges), so gestures
+    /// and keyframes only act on what is visible.
     var selectedLocalTime: Double? {
-        switch selection {
-        case .clip(let id): project.start(ofClip: id).map { time - $0 }
-        case .overlay(let id): project.overlayIndex(id).map { time - project.overlays[$0].start }
-        default: nil
-        }
+        selection.flatMap { project.localTime(of: $0, at: time) }
     }
 
     /// Transform and opacity of the selected visual item at the playhead, before animations.

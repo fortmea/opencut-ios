@@ -75,6 +75,50 @@ final class TimelineTests: UITestCase {
 
     // MARK: Trimming
 
+    func testTrimAfterAbortedTrimStillWorks() {
+        // XCUITest cannot cancel a drag halfway (a press-drag blocks until it lifts), so the closest
+        // honest scenario is: trim, lose the handles by changing the selection, trim again.
+        select("clip-0")
+        trim("trim-trailing", by: -30)
+        wait("first trim", until: { self.number("clip-0", "dur") < 2.8 })
+        let afterFirst = number("clip-0", "dur")
+        el("deselect").tap()
+        wait("deselected", until: { !self.isSelected("clip-0") })
+        select("clip-0")
+        trim("trim-trailing", by: -30)
+        wait("second trim after the selection changed", until: { self.number("clip-0", "dur") < afterFirst - 0.2 })
+        let afterSecond = number("clip-0", "dur")
+        el("undo").tap()
+        wait("undo did not revert exactly the second trim", until: { abs(self.number("clip-0", "dur") - afterFirst) < 0.05 })
+        XCTAssertLessThan(afterSecond, afterFirst)
+    }
+
+    func testHitTargetsAre44pt() {
+        select("clip-0")
+        for id in ["undo", "redo", "keyframe", "trim-leading", "trim-trailing", "transition-0", "close", "deselect"] {
+            let element = el(id)
+            XCTAssertTrue(element.waitForExistence(timeout: 3), "\(id) missing")
+            XCTAssertGreaterThanOrEqual(element.frame.width, 43.5, "\(id) is \(element.frame.width) pt wide")
+            XCTAssertGreaterThanOrEqual(element.frame.height, 43.5, "\(id) is \(element.frame.height) pt tall")
+        }
+        // Accessibility labels on the icon-only controls.
+        for (id, label) in [("undo", "Desfazer"), ("redo", "Refazer"), ("keyframe", "Quadro-chave"), ("close", "Fechar"),
+                            ("deselect", "Desmarcar"), ("trim-leading", "Ajustar início"), ("trim-trailing", "Ajustar fim"),
+                            ("transition-0", "Transição")] {
+            XCTAssertEqual(el(id).label, label, "label of \(id)")
+        }
+        // The slider reset button appears once a value differs from its neutral value.
+        select("overlay-0")
+        openTool("Transformar")
+        setSlider("Opacidade", to: 0.4)
+        let reset = el("slider-reset")
+        XCTAssertTrue(reset.waitForExistence(timeout: 3), "reset button missing")
+        // The panel sheet is drawn at about 96% of its layout size, so a 44 pt button reports ~42.2 pt.
+        XCTAssertGreaterThanOrEqual(reset.frame.width, 42, "reset frame \(reset.frame)")
+        XCTAssertGreaterThanOrEqual(reset.frame.height, 42, "reset frame \(reset.frame)")
+        XCTAssertEqual(reset.label, "Redefinir")
+    }
+
     func testTrimmingTheTrailingEdgeShortensAClip() {
         select("clip-0")
         let before = number("clip-0", "dur")

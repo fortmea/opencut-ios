@@ -82,9 +82,15 @@ struct ValueSlider: View {
                         value = neutral
                     } label: {
                         Image(systemName: "arrow.uturn.backward.circle")
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .foregroundStyle(.secondary)
+                    .padding(.vertical, -14)
+                    .fixedSize()
+                    .accessibilityLabel("Redefinir")
+                    .accessibilityIdentifier("slider-reset")
                 }
             }
             Slider(value: $value, in: range, onEditingChanged: { editing in

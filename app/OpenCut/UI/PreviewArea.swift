@@ -23,6 +23,9 @@ struct PreviewArea: View {
                         .contentShape(Rectangle())
                         .onTapGesture { location in tap(at: location, canvas: canvas) }
                         .gesture(manipulation(canvas: canvas), isEnabled: model.selectedMotion != nil)
+                        // A gesture that lost its item (selection or playhead moved) never reports its end.
+                        .onChange(of: model.selectedMotion == nil) { _, _ in resetGesture() }
+                        .onChange(of: model.selection) { _, _ in resetGesture() }
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
@@ -143,6 +146,13 @@ struct PreviewArea: View {
         } else {
             model.togglePlay()
         }
+    }
+
+    private func resetGesture() {
+        guard gestureBase != nil else { return }
+        gestureBase = nil
+        guides = (false, false)
+        model.endDanglingInteraction()
     }
 
     private func manipulation(canvas: CGSize) -> some Gesture {

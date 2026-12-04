@@ -164,8 +164,8 @@ struct EditorTimeline: View {
             }
             ForEach(Array(clips.indices.dropLast()), id: \.self) { index in
                 TransitionMarker(model: model, clip: clips[index], index: index)
-                    .offset(x: starts[index + 1] * pps + Timeline.transitionDuration(after: index, in: clips) * pps / 2 - 13,
-                            y: Self.mainHeight / 2 - 13)
+                    .offset(x: starts[index + 1] * pps + Timeline.transitionDuration(after: index, in: clips) * pps / 2 - 22,
+                            y: Self.mainHeight / 2 - 22)
             }
             Button(action: onAddMedia) {
                 Image(systemName: "plus")
@@ -393,30 +393,58 @@ struct TrimHandles: View {
     }
 
     private func handle(_ edge: Edge) -> some View {
-        RoundedRectangle(cornerRadius: 4)
-            .fill(Color.white)
-            .frame(width: 14, height: height)
-            .overlay(Capsule().fill(Color.black.opacity(0.5)).frame(width: 3, height: height * 0.4))
-            .contentShape(Rectangle().inset(by: -6))
+        TrimHandle(edge: edge, height: height, onTrim: onTrim)
+    }
+}
+
+/// One drag handle. Its gesture state belongs to the view, so a drag that is cancelled or whose
+/// handle is removed (selection changed) still reports `.ended` and cannot block the next trim.
+private struct TrimHandle: View {
+    let edge: TrimHandles.Edge
+    let height: CGFloat
+    let onTrim: (TrimHandles.Edge, CGFloat, TrimHandles.Phase) -> Void
+
+    @State private var began = false
+    @GestureState private var dragging = false
+
+    var body: some View {
+        // The accessibility frame (and hit area) is at least 44 x 44 pt; the visual stays 14 wide.
+        Color.clear
+            .frame(width: 44, height: max(height, 44))
+            .overlay {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(Color.white)
+                    .frame(width: 14, height: height)
+                    .overlay(Capsule().fill(Color.black.opacity(0.5)).frame(width: 3, height: height * 0.4))
+            }
+            .contentShape(Rectangle())
+            .accessibilityElement()
+            .accessibilityLabel(edge == .leading ? "Ajustar início" : "Ajustar fim")
             .accessibilityIdentifier(edge == .leading ? "trim-leading" : "trim-trailing")
             .highPriorityGesture(
                 DragGesture(minimumDistance: 0, coordinateSpace: .global)
+                    .updating($dragging) { _, state, _ in state = true }
                     .onChanged { value in
-                        if !TrimHandles.active {
-                            TrimHandles.active = true
+                        if !began {
+                            began = true
                             onTrim(edge, 0, .began)
                         }
                         onTrim(edge, value.translation.width, .changed)
                     }
-                    .onEnded { _ in
-                        TrimHandles.active = false
-                        TrimHandles.origin = nil
-                        onTrim(edge, 0, .ended)
-                    }
+                    .onEnded { _ in finish() }
             )
+            // `dragging` resets by itself when the gesture is cancelled, where `onEnded` is skipped.
+            .onChange(of: dragging) { _, now in if !now { finish() } }
+            .onDisappear { finish() }
+            .frame(width: 14, height: height) // layout size only; the element above overflows it
     }
 
-    @MainActor static var active = false
+    private func finish() {
+        guard began else { return }
+        began = false
+        TrimHandles.origin = nil
+        onTrim(edge, 0, .ended)
+    }
 }
 
 private struct TransitionMarker: View {
@@ -435,8 +463,11 @@ private struct TransitionMarker: View {
                 .frame(width: 26, height: 26)
                 .background(RoundedRectangle(cornerRadius: 6).fill(isSelected ? Theme.accent : Color.white))
                 .foregroundStyle(isSelected ? .white : .black)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("Transição")
         .accessibilityIdentifier("transition-\(index)")
     }
 }

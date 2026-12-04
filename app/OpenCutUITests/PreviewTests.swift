@@ -91,6 +91,39 @@ final class PreviewTests: UITestCase {
         wait("keyframe not removed", until: { self.text("overlay-0", "kf") == "1" })
     }
 
+    func testDragOutsideItemRangeDoesNothing() {
+        select("overlay-0") // spans 1...3 s
+        let undoBefore = el("undo").isEnabled
+        seek(to: 3.6)
+        wait("the preview still reports the item", until: { self.fields("preview")["sel"] == "none" })
+        XCTAssertFalse(el("keyframe").isEnabled, "no keyframes outside the item")
+        let from = preview.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        from.press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 80, dy: 30)))
+        RunLoop.current.run(until: Date().addingTimeInterval(0.5))
+        XCTAssertEqual(el("undo").isEnabled, undoBefore, "the drag added an undo step")
+        // Back inside: the item reports itself and moves again.
+        seek(to: 2)
+        wait("the item is not reported inside its range", until: { self.fields("preview")["sel"] == "item" })
+        XCTAssertEqual(previewState["x"] ?? 1, 0, accuracy: 0.001, "the drag outside moved the item")
+        from.press(forDuration: 0.1, thenDragTo: from.withOffset(CGVector(dx: 60, dy: 20)))
+        wait("not moved inside the range", until: { (self.previewState["x"] ?? 0) > 0.05 })
+    }
+
+    func testTransformOpacitySliderReachableAtLargeDetent() {
+        select("overlay-0")
+        openTool("Transformar")
+        let title = el("panel-title")
+        // Pull the sheet up by its header.
+        let from = title.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        from.press(forDuration: 0.1, thenDragTo: screenPoint(app.frame.midX, 120), withVelocity: .slow, thenHoldForDuration: 0.3)
+        RunLoop.current.run(until: Date().addingTimeInterval(0.8))
+        let slider = app.sliders["slider-Opacidade"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 3))
+        XCTAssertTrue(slider.isHittable, "the opacity slider is below the fold at the large detent")
+        slider.adjust(toNormalizedSliderPosition: 0.5)
+        wait("opacity not changed", until: { (self.previewState["opacity"] ?? 1) < 0.9 })
+    }
+
     func testPlayAndPauseFromTheTransportBar() {
         el("play").tap()
         wait("playhead did not advance", timeout: 6, until: { self.time > 1.8 })

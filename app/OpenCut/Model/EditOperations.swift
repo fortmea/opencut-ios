@@ -29,6 +29,27 @@ extension Project {
         return Timeline.starts(of: clips)[index]
     }
 
+    /// Seconds since the selected main clip or overlay started, at `time`; nil when `time` is outside
+    /// the item (1/60 s tolerance at both edges) or the selection is not a visual item.
+    func localTime(of selection: Selection, at time: Double) -> Double? {
+        let start: Double
+        let duration: Double
+        switch selection {
+        case .clip(let id):
+            guard let index = clipIndex(id), let begin = self.start(ofClip: id) else { return nil }
+            start = begin
+            duration = clips[index].duration
+        case .overlay(let id):
+            guard let index = overlayIndex(id) else { return nil }
+            start = overlays[index].start
+            duration = overlays[index].duration
+        default: return nil
+        }
+        let local = time - start
+        guard local >= -1.0 / 60, local <= duration + 1.0 / 60 else { return nil }
+        return local
+    }
+
     /// Start time on the timeline of whatever is selected (0 for transitions).
     func start(of selection: Selection) -> Double? {
         switch selection {

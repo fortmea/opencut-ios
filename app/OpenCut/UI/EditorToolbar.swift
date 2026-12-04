@@ -16,8 +16,10 @@ struct EditorToolbar: View {
                     Image(systemName: "chevron.down")
                         .font(.headline)
                         .frame(width: 44, height: 56)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Desmarcar")
                 .accessibilityIdentifier("deselect")
                 Divider().frame(height: 36)
             }

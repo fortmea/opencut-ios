@@ -561,7 +561,7 @@ private struct TransformPanel: View {
     var body: some View {
         PanelContainer(title: "Transformar", model: model) {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Arraste, aperte e gire direto na prévia. Com keyframes (◇), cada mudança vale para o ponto do cursor.")
+                Text("Arraste, aperte e gire direto na prévia. Para animar, mova o cursor até o ponto e toque em ◇ antes de abrir este painel.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 ValueSlider(title: "Posição X", value: binding(\.x), range: -1 ... 1, neutral: 0, model: model)

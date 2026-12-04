@@ -900,3 +900,99 @@ struct DataSafetyTests {
         #expect(cache.storeWaveform([0.1], for: "w", cancelled: false))
     }
 }
+
+@MainActor
+@Suite("Interaction correctness")
+struct InteractionTests {
+    private func overlayProject(start: Double, duration: Double = 2) -> (Project, UUID) {
+        var project = Project(name: "t")
+        let item = OverlayItem(start: start, content: .text(TextItem(text: "t", duration: duration)))
+        project.overlays = [item]
+        return (project, item.id)
+    }
+
+    @Test func selectedMotionNilOutsideItemRange() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let (project, id) = overlayProject(start: 5)
+        let model = EditorModel(project: project, store: store, permissions: FakePermissions())
+        model.selection = .overlay(id)
+        // The playhead is at 0, the item starts at 5.
+        #expect(model.selectedLocalTime == nil)
+        #expect(model.selectedMotion == nil)
+        #expect(!model.hasKeyframeAtPlayhead)
+        // Pure mapping: before, after, and the selection kinds that are not visual.
+        #expect(project.localTime(of: .overlay(id), at: 4.9) == nil)
+        #expect(project.localTime(of: .overlay(id), at: 7.1) == nil)
+        #expect(project.localTime(of: .overlay(id), at: 6) == 1)
+        #expect(project.localTime(of: .transition(UUID()), at: 6) == nil)
+        // Gestures and keyframes do nothing outside the item.
+        model.setSelectedMotion(transform: Transform(x: 0.5), opacity: 1)
+        #expect(model.project == project)
+        model.close()
+    }
+
+    @Test func selectedMotionNonNilAtEdges() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let (project, id) = overlayProject(start: 0)
+        let model = EditorModel(project: project, store: store, permissions: FakePermissions())
+        model.selection = .overlay(id)
+        #expect(model.selectedMotion != nil) // playhead 0 is the first edge
+        #expect(project.localTime(of: .overlay(id), at: 2) == 2) // last edge
+        #expect(project.localTime(of: .overlay(id), at: 2.0 + 1.0 / 90) != nil) // inside the tolerance
+        #expect(project.localTime(of: .overlay(id), at: 2.0 + 1.0 / 30) == nil)
+        #expect(project.localTime(of: .overlay(id), at: -1.0 / 90) != nil)
+        // Main clips: second clip starts at 2.
+        var two = Project(name: "t")
+        two.clips = [Clip(media: video("a.mov"), sourceDuration: 2), Clip(media: video("b.mov"), sourceDuration: 2)]
+        #expect(two.localTime(of: .clip(two.clips[1].id), at: 1) == nil)
+        #expect(two.localTime(of: .clip(two.clips[1].id), at: 3) == 1)
+        #expect(two.localTime(of: .clip(two.clips[0].id), at: 2) == 2)
+        model.close()
+    }
+
+    @Test func editAfterUnmatchedBeginInteractionIsUndoable() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        var project = try store.create()
+        project.clips = [Clip(media: video("a.mov"), sourceDuration: 2)]
+        let model = EditorModel(project: project, store: store, permissions: FakePermissions())
+        let id = project.clips[0].id
+        model.selection = .clip(id)
+        // A drag starts, the selection changes under it, the drag never ends.
+        model.beginInteraction()
+        model.edit { $0.name = "durante" }
+        model.selection = nil
+        #expect(!model.isInteracting)
+        // The next edit is a normal undo step, and so is the next gesture.
+        model.edit { $0.name = "depois" }
+        model.undo()
+        #expect(model.project.name == "durante")
+        model.beginInteraction()
+        #expect(model.isInteracting)
+        model.edit { $0.name = "outro" }
+        model.endInteraction()
+        model.undo()
+        #expect(model.project.name == "durante")
+        model.close()
+    }
+
+    @Test func danglingInteractionEndsOnDemandAndIsHarmlessWhenIdle() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let project = try store.create()
+        let model = EditorModel(project: project, store: store, permissions: FakePermissions())
+        // Idle: nothing happens and no undo step is removed.
+        model.edit { $0.name = "a" }
+        model.endDanglingInteraction()
+        #expect(model.canUndo)
+        model.beginInteraction()
+        model.edit { $0.name = "b" }
+        model.endDanglingInteraction() // e.g. the scene left the foreground
+        #expect(!model.isInteracting)
+        model.undo()
+        #expect(model.project.name == "a")
+        model.close()
+    }
+}

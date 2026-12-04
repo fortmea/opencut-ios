@@ -30,5 +30,7 @@ Com um item selecionado, **arraste** a imagem para mover, **pince** para mudar o
 
 O **losango** cria um keyframe no ponto de reprodução: mova, redimensione ou mude a opacidade em outro ponto e o item é animado entre eles.
 
+Os gestos na imagem só agem sobre o item selecionado **enquanto o cursor está dentro dele**; fora do item, o losango e os gestos ficam desativados.
+
 
 </div>

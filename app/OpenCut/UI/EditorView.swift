@@ -42,7 +42,10 @@ struct EditorView: View {
         .background(Theme.background.ignoresSafeArea())
         // The 0.7 s autosave may not have run when the system suspends or kills the app.
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { model.saveNow() }
+            if phase != .active {
+                model.endDanglingInteraction()
+                model.saveNow()
+            }
         }
         .background { shortcuts }
         .dropDestination(for: URL.self) { urls, _ in
@@ -176,8 +179,12 @@ struct EditorView: View {
                     .font(.headline)
                     .frame(width: 36, height: 36)
                     .background(Circle().fill(Theme.raised))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .padding(-4) // 44 pt to hit, 36 pt of layout
+            .accessibilityLabel("Fechar")
             .accessibilityIdentifier("close")
 
             Button {
@@ -248,22 +255,33 @@ struct EditorView: View {
             .disabled(model.project.isEmpty)
             .accessibilityIdentifier("play")
             Spacer()
-            HStack(spacing: 16) {
+            HStack(spacing: 0) {
                 Button(action: model.toggleKeyframe) {
                     Image(systemName: model.hasKeyframeAtPlayhead ? "diamond.fill" : "diamond")
                         .foregroundStyle(model.hasKeyframeAtPlayhead ? Theme.accent : .white)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
                 .disabled(model.selectedLocalTime == nil)
+                .accessibilityLabel("Quadro-chave")
                 .accessibilityIdentifier("keyframe")
-                Button(action: model.undo) { Image(systemName: "arrow.uturn.backward") }
-                    .disabled(!model.canUndo)
-                    .accessibilityIdentifier("undo")
-                Button(action: model.redo) { Image(systemName: "arrow.uturn.forward") }
-                    .disabled(!model.canRedo)
-                    .accessibilityIdentifier("redo")
+                Button(action: model.undo) {
+                    Image(systemName: "arrow.uturn.backward").frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .disabled(!model.canUndo)
+                .accessibilityLabel("Desfazer")
+                .accessibilityIdentifier("undo")
+                Button(action: model.redo) {
+                    Image(systemName: "arrow.uturn.forward").frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .disabled(!model.canRedo)
+                .accessibilityLabel("Refazer")
+                .accessibilityIdentifier("redo")
             }
             .font(.title3)
             .buttonStyle(.plain)
+            // The buttons are 44 pt tall to hit; the row keeps its height.
+            .padding(.vertical, -4)
             .frame(minWidth: 110, alignment: .trailing)
         }
         .padding(.horizontal, 16)
@@ -295,6 +313,7 @@ extension Panel {
     var detents: Set<PresentationDetent> {
         switch self {
         case .text, .export, .adjust, .effects: [.height(340), .large]
+        case .transform, .crop, .blend, .chromaKey, .mask, .volume, .speed: [.height(300), .height(340), .large]
         case .stickers: [.height(340), .medium]
         default: [.height(300), .height(340)]
         }

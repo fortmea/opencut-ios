@@ -201,6 +201,26 @@
         }
       }
     },
+    "Ajustar fim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trim end"
+          }
+        }
+      }
+    },
+    "Ajustar início": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trim start"
+          }
+        }
+      }
+    },
     "Alinhamento": {
       "localizations": {
         "en": {
@@ -351,12 +371,12 @@
         }
       }
     },
-    "Arraste, aperte e gire direto na prévia. Com keyframes (◇), cada mudança vale para o ponto do cursor.": {
+    "Arraste, aperte e gire direto na prévia. Para animar, mova o cursor até o ponto e toque em ◇ antes de abrir este painel.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag, pinch and rotate right in the preview. With keyframes (◇), each change applies to the playhead position."
+            "value": "Drag, pinch and rotate right in the preview. To animate, move the playhead to the point and tap ◇ before opening this panel."
           }
         }
       }
@@ -561,12 +581,12 @@
         }
       }
     },
-    "Com um item selecionado, arraste a imagem para mover, pince para mudar o tamanho e gire com dois dedos. A imagem encaixa no centro e nos ângulos retos.\nToque na imagem para selecionar o item que está embaixo do dedo. Toque num lugar vazio para soltar a seleção.\nO losango cria um keyframe na posição do ponto de reprodução, para animar movimento, tamanho e opacidade.": {
+    "Com um item selecionado, arraste a imagem para mover, pince para mudar o tamanho e gire com dois dedos. A imagem encaixa no centro e nos ângulos retos.\nToque na imagem para selecionar o item que está embaixo do dedo. Toque num lugar vazio para soltar a seleção.\nO losango cria um keyframe na posição do ponto de reprodução, para animar movimento, tamanho e opacidade.\nOs gestos só agem enquanto o ponto de reprodução está dentro do item selecionado.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With an item selected, drag the picture to move it, pinch to resize and turn it with two fingers. It snaps to the centre and to right angles.\nTap the picture to select the item under your finger. Tap an empty spot to deselect.\nThe diamond adds a keyframe at the playhead, to animate position, size and opacity."
+            "value": "With an item selected, drag the picture to move it, pinch to resize and turn it with two fingers. It snaps to the centre and to right angles.\nTap the picture to select the item under your finger. Tap an empty spot to deselect.\nThe diamond adds a keyframe at the playhead, to animate position, size and opacity.\nGestures only act while the playhead is inside the selected item."
           }
         }
       }
@@ -871,6 +891,16 @@
         }
       }
     },
+    "Desfazer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
     "Desfoque": {
       "localizations": {
         "en": {
@@ -947,6 +977,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Swipe to move the playhead, pinch to zoom and tap a block to edit it."
+          }
+        }
+      }
+    },
+    "Desmarcar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deselect"
           }
         }
       }
@@ -1407,6 +1447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speech"
+          }
+        }
+      }
+    },
+    "Fechar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         }
       }
@@ -2601,6 +2651,16 @@
         }
       }
     },
+    "Quadro-chave": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyframe"
+          }
+        }
+      }
+    },
     "Quadros por segundo": {
       "localizations": {
         "en": {
@@ -2697,6 +2757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reduce noise"
+          }
+        }
+      }
+    },
+    "Refazer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redo"
           }
         }
       }
