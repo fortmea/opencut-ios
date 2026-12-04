@@ -101,6 +101,16 @@
         }
       }
     },
+    "A mídia copiada não existe mais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copied media no longer exists."
+          }
+        }
+      }
+    },
     "A voz é gerada no aparelho, sem rede.": {
       "localizations": {
         "en": {
@@ -1921,6 +1931,16 @@
         }
       }
     },
+    "Microfone sem permissão. Ative em Ajustes ou importe um arquivo de áudio.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microphone access is off. Turn it on in Settings or import an audio file."
+          }
+        }
+      }
+    },
     "Mistura": {
       "localizations": {
         "en": {
@@ -2627,6 +2647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Highlights"
+          }
+        }
+      }
+    },
+    "Reconhecimento de fala sem permissão. Ative em Ajustes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition access is off. Turn it on in Settings."
           }
         }
       }

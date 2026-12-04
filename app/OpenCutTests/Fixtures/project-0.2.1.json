@@ -1,0 +1,389 @@
+{
+    "audio": [
+        {
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "id": "A30D526D-4E62-4892-ACEE-F1141529C5D3",
+            "media": {
+                "displayName": "",
+                "duration": 9,
+                "fileName": "m.m4a",
+                "hasAudio": true,
+                "height": 0,
+                "kind": "audio",
+                "orientation": 1,
+                "width": 0
+            },
+            "role": "music",
+            "sourceDuration": 9,
+            "sourceStart": 0,
+            "speed": 1,
+            "start": 0,
+            "volume": 1
+        }
+    ],
+    "canvas": {
+        "aspect": "original",
+        "background": {
+            "blur": {
+                "_0": 0.5
+            }
+        }
+    },
+    "clips": [
+        {
+            "adjust": {
+                "brightness": 0,
+                "contrast": 0,
+                "exposure": 0,
+                "fade": 0,
+                "highlights": 0,
+                "saturation": 0,
+                "shadows": 0,
+                "sharpen": 0,
+                "tint": 0,
+                "vibrance": 0,
+                "vignette": 0,
+                "warmth": 0
+            },
+            "animationIn": {
+                "duration": 0.5,
+                "kind": "none"
+            },
+            "animationOut": {
+                "duration": 0.5,
+                "kind": "none"
+            },
+            "blend": "normal",
+            "crop": {
+                "height": 1,
+                "width": 1,
+                "x": 0,
+                "y": 0
+            },
+            "effects": [
+                {
+                    "amount": 0.3,
+                    "id": "blur"
+                }
+            ],
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "filter": {
+                "id": "vivid",
+                "intensity": 0.8
+            },
+            "flipH": false,
+            "flipV": false,
+            "id": "E45B8A4B-700F-4A6E-9DE6-A617612547B0",
+            "keyframes": [
+                {
+                    "id": "F4F3776C-23BC-446B-BE28-06AC6CF3958A",
+                    "opacity": 1,
+                    "time": 0,
+                    "transform": {
+                        "rotation": 0,
+                        "scale": 1,
+                        "x": 0,
+                        "y": 0
+                    }
+                },
+                {
+                    "id": "BF1ABFCC-B6B8-48F2-B5D3-45C419399391",
+                    "opacity": 0.5,
+                    "time": 1,
+                    "transform": {
+                        "rotation": 0,
+                        "scale": 1,
+                        "x": 0,
+                        "y": 0
+                    }
+                }
+            ],
+            "media": {
+                "displayName": "",
+                "duration": 6,
+                "fileName": "a.mov",
+                "hasAudio": true,
+                "height": 1080,
+                "kind": "video",
+                "orientation": 1,
+                "width": 1920
+            },
+            "muted": false,
+            "opacity": 1,
+            "removeBackground": false,
+            "rotationSteps": 0,
+            "sourceDuration": 3,
+            "sourceStart": 0,
+            "speed": 1.5,
+            "transform": {
+                "rotation": 0,
+                "scale": 1,
+                "x": 0,
+                "y": 0
+            },
+            "transitionOut": {
+                "duration": 0.5,
+                "kind": "dissolve"
+            },
+            "volume": 1
+        },
+        {
+            "adjust": {
+                "brightness": 0,
+                "contrast": 0,
+                "exposure": 0,
+                "fade": 0,
+                "highlights": 0,
+                "saturation": 0,
+                "shadows": 0,
+                "sharpen": 0,
+                "tint": 0,
+                "vibrance": 0,
+                "vignette": 0,
+                "warmth": 0
+            },
+            "animationIn": {
+                "duration": 0.5,
+                "kind": "none"
+            },
+            "animationOut": {
+                "duration": 0.5,
+                "kind": "none"
+            },
+            "blend": "normal",
+            "crop": {
+                "height": 1,
+                "width": 1,
+                "x": 0,
+                "y": 0
+            },
+            "effects": [],
+            "fadeIn": 0,
+            "fadeOut": 0,
+            "flipH": false,
+            "flipV": false,
+            "id": "5AB631E0-0949-41C1-A2EC-C4D480339C1C",
+            "keyframes": [],
+            "media": {
+                "displayName": "",
+                "duration": 0,
+                "fileName": "p.jpg",
+                "hasAudio": false,
+                "height": 1500,
+                "kind": "photo",
+                "orientation": 1,
+                "width": 1000
+            },
+            "muted": false,
+            "opacity": 1,
+            "removeBackground": false,
+            "rotationSteps": 1,
+            "sourceDuration": 2,
+            "sourceStart": 0,
+            "speed": 1,
+            "transform": {
+                "rotation": 0,
+                "scale": 1,
+                "x": 0,
+                "y": 0
+            },
+            "volume": 1
+        },
+        {
+            "adjust": {
+                "brightness": 0,
+                "contrast": 0,
+                "exposure": 0,
+                "fade": 0,
+                "highlights": 0,
+                "saturation": 0,
+                "shadows": 0,
+                "sharpen": 0,
+                "tint": 0,
+                "vibrance": 0,
+                "vignette": 0,
+                "warmth": 0
+            },
+            "animationIn": {
+                "duration": 0.5,
+                "kind": "none"
+            },
+            "animationOut": {
+                "duration": 0.5,
+                "kind": "none"
+            },
+            "blend": "normal",
+            "crop": {
+                "height": 1,
+                "width": 1,
+                "x": 0,
+                "y": 0
+            },
+            "effects": [],
+            "fadeIn": 0.3,
+            "fadeOut": 0,
+            "flipH": false,
+            "flipV": false,
+            "id": "77E795EA-0536-4009-9871-7E020E6A6B8A",
+            "keyframes": [],
+            "media": {
+                "displayName": "",
+                "duration": 6,
+                "fileName": "a.mov",
+                "hasAudio": true,
+                "height": 1080,
+                "kind": "video",
+                "orientation": 1,
+                "width": 1920
+            },
+            "muted": false,
+            "opacity": 1,
+            "removeBackground": false,
+            "rotationSteps": 0,
+            "sourceDuration": 2,
+            "sourceStart": 1,
+            "speed": 1,
+            "transform": {
+                "rotation": 0,
+                "scale": 1,
+                "x": 0,
+                "y": 0
+            },
+            "volume": 0.5
+        }
+    ],
+    "created": "2026-05-28T20:26:40Z",
+    "export": {
+        "codec": "h264",
+        "frameRate": 30,
+        "resolution": 1080
+    },
+    "id": "11111111-2222-3333-4444-555555555555",
+    "markers": [
+        1.5,
+        3
+    ],
+    "modified": "2026-05-28T20:28:20Z",
+    "name": "Fixture 0.2.1",
+    "overlays": [
+        {
+            "content": {
+                "clip": {
+                    "_0": {
+                        "adjust": {
+                            "brightness": 0,
+                            "contrast": 0,
+                            "exposure": 0,
+                            "fade": 0,
+                            "highlights": 0,
+                            "saturation": 0,
+                            "shadows": 0,
+                            "sharpen": 0,
+                            "tint": 0,
+                            "vibrance": 0,
+                            "vignette": 0,
+                            "warmth": 0
+                        },
+                        "animationIn": {
+                            "duration": 0.5,
+                            "kind": "none"
+                        },
+                        "animationOut": {
+                            "duration": 0.5,
+                            "kind": "none"
+                        },
+                        "blend": "normal",
+                        "crop": {
+                            "height": 1,
+                            "width": 1,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "effects": [],
+                        "fadeIn": 0,
+                        "fadeOut": 0,
+                        "flipH": false,
+                        "flipV": false,
+                        "id": "DC40AC92-406E-4100-B4FE-DD28867C9F58",
+                        "keyframes": [],
+                        "media": {
+                            "displayName": "",
+                            "duration": 6,
+                            "fileName": "a.mov",
+                            "hasAudio": true,
+                            "height": 1080,
+                            "kind": "video",
+                            "orientation": 1,
+                            "width": 1920
+                        },
+                        "muted": false,
+                        "opacity": 1,
+                        "removeBackground": false,
+                        "rotationSteps": 0,
+                        "sourceDuration": 2,
+                        "sourceStart": 0,
+                        "speed": 1,
+                        "transform": {
+                            "rotation": 0,
+                            "scale": 1,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "volume": 1
+                    }
+                }
+            },
+            "id": "DC40AC92-406E-4100-B4FE-DD28867C9F58",
+            "layer": 0,
+            "start": 1
+        },
+        {
+            "content": {
+                "text": {
+                    "_0": {
+                        "animationIn": {
+                            "duration": 0.5,
+                            "kind": "none"
+                        },
+                        "animationOut": {
+                            "duration": 0.5,
+                            "kind": "none"
+                        },
+                        "duration": 2,
+                        "isCaption": false,
+                        "isSticker": false,
+                        "keyframes": [],
+                        "opacity": 1,
+                        "style": {
+                            "alignment": "center",
+                            "color": {
+                                "a": 1,
+                                "b": 1,
+                                "g": 1,
+                                "r": 1
+                            },
+                            "fontName": "HelveticaNeue-Bold",
+                            "letterSpacing": 0,
+                            "shadow": false,
+                            "size": 0.055,
+                            "strokeWidth": 0.12
+                        },
+                        "text": "Ol\u00e1",
+                        "transform": {
+                            "rotation": 0,
+                            "scale": 1,
+                            "x": 0,
+                            "y": 0
+                        }
+                    }
+                }
+            },
+            "id": "73CB2635-8A05-4043-8D93-ABE20970BDCC",
+            "layer": 1,
+            "start": 0.5
+        }
+    ],
+    "version": 1
+}

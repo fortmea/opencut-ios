@@ -20,6 +20,7 @@ final class EditorModel {
     let preview: PreviewPlayer
     let exporter: Exporter
     let recorder = VoiceRecorder()
+    let permissions: any PermissionProvider
 
     private(set) var project: Project
     var selection: Selection? {
@@ -45,9 +46,10 @@ final class EditorModel {
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private var recordingStart: Double = 0
 
-    init(project: Project, store: ProjectStore) {
+    init(project: Project, store: ProjectStore, permissions: any PermissionProvider = LivePermissions()) {
         self.project = project
         self.store = store
+        self.permissions = permissions
         let folder = store.mediaFolder(for: project.id)
         let resolver: (String) -> URL = { name in folder.appendingPathComponent(name) }
         // The preview reads lighter proxies of large videos; exports read the originals.
@@ -414,8 +416,13 @@ final class EditorModel {
     /// Pastes the clipboard at the playhead, copying its media when it came from another project.
     func paste() {
         guard let entry = store.clipboard else { return }
+        let from = store.mediaFolder(for: entry.source)
+        let manager = FileManager.default
+        guard entry.content.mediaFiles.allSatisfy({ manager.fileExists(atPath: from.appendingPathComponent($0).path) }) else {
+            toast = "A mídia copiada não existe mais."
+            return
+        }
         if entry.source != project.id {
-            let from = store.mediaFolder(for: entry.source)
             let to = store.mediaFolder(for: project.id)
             do {
                 try FileManager.default.createDirectory(at: to, withIntermediateDirectories: true)
@@ -587,9 +594,19 @@ final class EditorModel {
         guard !project.isEmpty else { return }
         busy = "Gerando legendas no dispositivo…"
         defer { busy = nil }
-        guard await Captioner.authorize() else {
-            toast = CaptionError.denied.localizedDescription
+        switch permissions.speechStatus() {
+        case .denied:
+            toast = "Reconhecimento de fala sem permissão. Ative em Ajustes."
             return
+        case .undetermined:
+            // The system prompt can end the process on some hosts: keep the work first.
+            saveNow()
+            guard await permissions.requestSpeech() else {
+                toast = "Reconhecimento de fala sem permissão. Ative em Ajustes."
+                return
+            }
+        case .granted:
+            break
         }
         do {
             let folder = store.mediaFolder(for: project.id)
@@ -704,9 +721,18 @@ final class EditorModel {
             edit { id = $0.addAudio(ref, role: .voiceover, at: at) }
             if let id { selection = .audio(id) }
         } else {
-            guard await recorder.requestPermission() else {
-                toast = "Sem permissão para o microfone. Ative em Ajustes > OpenCut."
+            switch permissions.microphoneStatus() {
+            case .denied:
+                toast = "Microfone sem permissão. Ative em Ajustes ou importe um arquivo de áudio."
                 return
+            case .undetermined:
+                saveNow()
+                guard await permissions.requestMicrophone() else {
+                    toast = "Microfone sem permissão. Ative em Ajustes ou importe um arquivo de áudio."
+                    return
+                }
+            case .granted:
+                break
             }
             do {
                 recordingStart = time

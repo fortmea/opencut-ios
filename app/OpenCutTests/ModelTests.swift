@@ -639,3 +639,249 @@ struct ClipboardTests {
         #expect(target.audio.first?.id != audioID)
     }
 }
+
+
+// MARK: - Data safety
+
+/// A permission provider that never shows a prompt and records what was asked.
+@MainActor
+final class FakePermissions: PermissionProvider {
+    var microphone: PermissionStatus
+    var speech: PermissionStatus
+    var grants = false
+    private(set) var prompts = 0
+    var onPrompt: (() -> Void)?
+
+    init(microphone: PermissionStatus = .granted, speech: PermissionStatus = .granted) {
+        self.microphone = microphone
+        self.speech = speech
+    }
+
+    func microphoneStatus() -> PermissionStatus { microphone }
+    func requestMicrophone() async -> Bool { prompts += 1; onPrompt?(); return grants }
+    func speechStatus() -> PermissionStatus { speech }
+    func requestSpeech() async -> Bool { prompts += 1; onPrompt?(); return grants }
+}
+
+private final class BundleAnchor {}
+
+@MainActor
+private func makeStore() -> (store: ProjectStore, base: URL) {
+    let base = FileManager.default.temporaryDirectory.appendingPathComponent("safety-\(UUID().uuidString)")
+    return (ProjectStore(documents: base), base)
+}
+
+@MainActor
+private func writeMedia(_ store: ProjectStore, _ project: Project, _ name: String) throws {
+    let folder = store.mediaFolder(for: project.id)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    try Data("x".utf8).write(to: folder.appendingPathComponent(name))
+}
+
+@Suite("Data safety")
+@MainActor
+struct DataSafetyTests {
+    private func exists(_ store: ProjectStore, _ project: Project, _ path: String) -> Bool {
+        FileManager.default.fileExists(atPath: store.mediaFolder(for: project.id).appendingPathComponent(path).path)
+    }
+
+    @Test func removeUnusedMediaKeepsClipboardMedia() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        var project = try store.create()
+        let cut = Clip(media: video("cut.mov"), sourceDuration: 2)
+        project.clips = [Clip(media: video("a.mov"), sourceDuration: 2)]
+        try writeMedia(store, project, "a.mov")
+        try writeMedia(store, project, "cut.mov")
+        try writeMedia(store, project, "y.mov")
+        store.clipboard = (.clip(cut), project.id)
+        store.removeUnusedMedia(of: project)
+        #expect(exists(store, project, "a.mov"))
+        #expect(exists(store, project, "cut.mov"))
+        #expect(!exists(store, project, "y.mov"))
+        // Media copied from another project is not this project's to keep.
+        store.clipboard = (.clip(cut), UUID())
+        store.removeUnusedMedia(of: project)
+        #expect(!exists(store, project, "cut.mov"))
+    }
+
+    @Test func removeUnusedMediaKeepsProxiesFolder() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        var project = try store.create()
+        project.clips = [Clip(media: video("a.mov"), sourceDuration: 2)]
+        try writeMedia(store, project, "a.mov")
+        try writeMedia(store, project, "y.mov")
+        let proxies = MediaProxy.folder(in: store.mediaURL(project: project.id, fileName: "a.mov"))
+        try FileManager.default.createDirectory(at: proxies, withIntermediateDirectories: true)
+        try Data("p".utf8).write(to: proxies.appendingPathComponent("a.mp4"))
+        store.removeUnusedMedia(of: project)
+        #expect(exists(store, project, "Proxies"))
+        #expect(exists(store, project, "Proxies/a.mp4"))
+        #expect(!exists(store, project, "y.mov"))
+    }
+
+    @Test func removeUnusedMediaDeletesProxyOfRemovedFile() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        var project = try store.create()
+        project.clips = [Clip(media: video("a.mov"), sourceDuration: 2)]
+        try writeMedia(store, project, "a.mov")
+        try writeMedia(store, project, "y.mov")
+        let proxies = MediaProxy.folder(in: store.mediaURL(project: project.id, fileName: "a.mov"))
+        try FileManager.default.createDirectory(at: proxies, withIntermediateDirectories: true)
+        try Data("p".utf8).write(to: proxies.appendingPathComponent("a.mp4"))
+        try Data("p".utf8).write(to: proxies.appendingPathComponent("y.mp4"))
+        try Data("p".utf8).write(to: proxies.appendingPathComponent("gone.mp4"))
+        store.removeUnusedMedia(of: project)
+        #expect(exists(store, project, "Proxies/a.mp4"))
+        #expect(!exists(store, project, "Proxies/y.mp4"))
+        #expect(!exists(store, project, "Proxies/gone.mp4"))
+    }
+
+    @Test func pasteWithMissingMediaToastsAndDoesNothing() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        var project = try store.create()
+        project.clips = [Clip(media: video("a.mov"), sourceDuration: 2)]
+        try store.save(project)
+        let model = EditorModel(project: project, store: store, permissions: FakePermissions())
+        let missing = Clip(media: video("missing.mov"), sourceDuration: 2)
+        // Same project: the file must exist too.
+        store.clipboard = (.clip(missing), project.id)
+        model.paste()
+        #expect(model.toast != nil)
+        #expect(model.project.clips.count == 1)
+        // Another project.
+        model.toast = nil
+        store.clipboard = (.clip(missing), UUID())
+        model.paste()
+        #expect(model.toast != nil)
+        #expect(model.project.clips.count == 1)
+        // And it works when the file is there.
+        model.toast = nil
+        try writeMedia(store, project, "missing.mov")
+        store.clipboard = (.clip(missing), project.id)
+        model.paste()
+        #expect(model.project.clips.count == 2)
+        model.close()
+    }
+
+    @Test func saveNowPersistsLastEditImmediately() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let project = try store.create()
+        let model = EditorModel(project: project, store: store, permissions: FakePermissions())
+        model.edit { $0.name = "Última edição" }
+        model.saveNow()
+        let reopened = ProjectStore(documents: base)
+        #expect(try reopened.load(project.id).name == "Última edição")
+        model.close()
+    }
+
+    @Test func voiceDeniedNeverPrompts() async throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let project = try store.create()
+        let fake = FakePermissions(microphone: .denied)
+        let model = EditorModel(project: project, store: store, permissions: fake)
+        await model.toggleRecording()
+        #expect(fake.prompts == 0)
+        #expect(model.toast?.contains("Microfone") == true)
+        #expect(!model.recorder.isRecording)
+        model.close()
+    }
+
+    @Test func voiceUndeterminedSavesBeforePrompt() async throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let project = try store.create()
+        let fake = FakePermissions(microphone: .undetermined)
+        let model = EditorModel(project: project, store: store, permissions: fake)
+        model.edit { $0.name = "Antes do microfone" }
+        var savedAtPrompt: String?
+        fake.onPrompt = { savedAtPrompt = try? store.load(project.id).name }
+        await model.toggleRecording()
+        #expect(fake.prompts == 1)
+        #expect(savedAtPrompt == "Antes do microfone")
+        #expect(model.toast != nil) // the fake refuses
+        model.close()
+    }
+
+    @Test func captionUndeterminedSavesBeforePrompt() async throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        var project = try store.create()
+        project.clips = [Clip(media: video("a.mov"), sourceDuration: 2)]
+        try store.save(project)
+        let fake = FakePermissions(speech: .undetermined)
+        let model = EditorModel(project: project, store: store, permissions: fake)
+        model.edit { $0.name = "Antes da fala" }
+        var savedAtPrompt: String?
+        fake.onPrompt = { savedAtPrompt = try? store.load(project.id).name }
+        await model.generateCaptions(language: "pt-BR")
+        #expect(fake.prompts == 1)
+        #expect(savedAtPrompt == "Antes da fala")
+        #expect(model.toast != nil)
+        // Denied: never prompts.
+        fake.speech = .denied
+        await model.generateCaptions(language: "pt-BR")
+        #expect(fake.prompts == 1)
+        model.close()
+    }
+
+    @Test func truncatedProjectFallsBackToBackup() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        var project = try store.create()
+        project.name = "Um"
+        try store.save(project)
+        project.name = "Dois"
+        try store.save(project)
+        let main = store.folder(for: project.id).appendingPathComponent("project.json")
+        #expect(FileManager.default.fileExists(atPath: main.path + ".bak"))
+        let whole = try Data(contentsOf: main)
+        try whole.prefix(whole.count / 2).write(to: main)
+        let reopened = ProjectStore(documents: base)
+        #expect(reopened.loadError == nil)
+        #expect(reopened.summaries.count == 1)
+        #expect(try reopened.load(project.id).name == "Um")
+        // The main file was restored, so the next load reads it directly.
+        #expect(try ProjectStore.decode(Data(contentsOf: main)).name == "Um")
+        // Without a backup a damaged file is still an error.
+        try Data("{".utf8).write(to: main)
+        try FileManager.default.removeItem(atPath: main.path + ".bak")
+        #expect(throws: (any Error).self) { try reopened.load(project.id) }
+    }
+
+    @Test func version99ProjectIsRefusedAndNotOverwritten() throws {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        var project = try store.create()
+        project.name = "Futuro"
+        try store.save(project)
+        let main = store.folder(for: project.id).appendingPathComponent("project.json")
+        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: main)) as? [String: Any])
+        json["version"] = 99
+        json["novidade"] = ["x": 1]
+        let future = try JSONSerialization.data(withJSONObject: json)
+        try future.write(to: main)
+        #expect(throws: PackageError.self) { try store.load(project.id) }
+        #expect(throws: PackageError.self) { try store.save(project) }
+        #expect(try Data(contentsOf: main) == future)
+        let reopened = ProjectStore(documents: base)
+        #expect(reopened.loadError != nil)
+    }
+
+    @Test func fixture021StillDecodes() throws {
+        let url = try #require(Bundle(for: BundleAnchor.self).url(forResource: "project-0.2.1", withExtension: "json"))
+        let project = try ProjectStore.decodeChecked(Data(contentsOf: url))
+        #expect(project.name == "Fixture 0.2.1")
+        #expect(project.clips.count == 3)
+        #expect(project.clips[0].keyframes.count == 2)
+        #expect(project.clips[0].transitionOut != nil)
+        #expect(project.overlays.count == 2)
+        #expect(project.audio.count == 1)
+        #expect(project.markers == [1.5, 3])
+    }
+}

@@ -48,6 +48,11 @@ final class ProjectStore {
         folder(for: id).appendingPathComponent("project.json")
     }
 
+    /// The previous good `project.json`, kept by `save` and used when the main file is damaged.
+    private func backupURL(for id: UUID) -> URL {
+        folder(for: id).appendingPathComponent("project.json.bak")
+    }
+
     // MARK: Coding
 
     static let encoder: JSONEncoder = {
@@ -71,6 +76,34 @@ final class ProjectStore {
         try decoder.decode(Project.self, from: data)
     }
 
+    /// Decodes a project file, refusing files made by a newer version (their content may not
+    /// survive being read and written by this one).
+    static func decodeChecked(_ data: Data) throws -> Project {
+        if isNewer(data) { throw PackageError.newerVersion }
+        return try decode(data)
+    }
+
+    static func isNewer(_ data: Data) -> Bool {
+        ((try? decoder.decode(VersionProbe.self, from: data))?.version ?? 0) > Project.currentVersion
+    }
+
+    /// Reads the project in `folder`: `project.json`, or `project.json.bak` when the main file is
+    /// missing, truncated or does not decode. A file from a newer version is never replaced by the backup.
+    static func readProject(in folder: URL) throws -> (project: Project, fromBackup: Bool) {
+        let main = folder.appendingPathComponent("project.json")
+        let backup = folder.appendingPathComponent("project.json.bak")
+        let firstError: Error
+        do {
+            return (try decodeChecked(Data(contentsOf: main)), false)
+        } catch PackageError.newerVersion {
+            throw PackageError.newerVersion
+        } catch {
+            firstError = error
+        }
+        guard let data = try? Data(contentsOf: backup), let project = try? decodeChecked(data) else { throw firstError }
+        return (project, true)
+    }
+
     // MARK: Listing
 
     func reload() {
@@ -81,8 +114,9 @@ final class ProjectStore {
         var failures = 0
         for folder in folders {
             let url = folder.appendingPathComponent("project.json")
-            guard let data = try? Data(contentsOf: url) else { continue }
-            guard let project = try? Self.decode(data) else {
+            let backup = folder.appendingPathComponent("project.json.bak")
+            guard manager.fileExists(atPath: url.path) || manager.fileExists(atPath: backup.path) else { continue }
+            guard let (project, _) = try? Self.readProject(in: folder) else {
                 failures += 1
                 continue
             }
@@ -100,13 +134,27 @@ final class ProjectStore {
 
     // MARK: Changes
 
+    /// Loads a project, restoring `project.json` from the backup when the main file is damaged.
     func load(_ id: UUID) throws -> Project {
-        try Self.decode(Data(contentsOf: fileURL(for: id)))
+        let (project, fromBackup) = try Self.readProject(in: folder(for: id))
+        if fromBackup { try? Self.encode(project).write(to: fileURL(for: id), options: .atomic) }
+        return project
     }
 
     func save(_ project: Project) throws {
-        try FileManager.default.createDirectory(at: folder(for: project.id), withIntermediateDirectories: true)
-        try Self.encode(project).write(to: fileURL(for: project.id), options: .atomic)
+        let manager = FileManager.default
+        try manager.createDirectory(at: folder(for: project.id), withIntermediateDirectories: true)
+        let url = fileURL(for: project.id)
+        if let existing = try? Data(contentsOf: url) {
+            // Never overwrite a file this version cannot read faithfully; keep the last good one as backup.
+            if Self.isNewer(existing) { throw PackageError.newerVersion }
+            if (try? Self.decode(existing)) != nil {
+                let backup = backupURL(for: project.id)
+                try? manager.removeItem(at: backup)
+                try? manager.copyItem(at: url, to: backup)
+            }
+        }
+        try Self.encode(project).write(to: url, options: .atomic)
         let summary = Self.summary(of: project)
         if let index = summaries.firstIndex(where: { $0.id == project.id }) {
             summaries[index] = summary
@@ -210,18 +258,37 @@ final class ProjectStore {
         return project
     }
 
-    /// Media files no longer used by the project, removed to free space.
+    /// Media files no longer used by the project, removed to free space. Files the clipboard still
+    /// needs (copied or cut from this project) and the `Proxies` folder are kept; proxies of removed
+    /// files are deleted with them.
     func removeUnusedMedia(of project: Project) {
         var used = Set(project.clips.map(\.media.fileName))
         used.formUnion(project.overlays.compactMap(\.clip?.media.fileName))
         used.formUnion(project.audio.map(\.media.fileName))
+        if let entry = clipboard, entry.source == project.id {
+            used.formUnion(entry.content.mediaFiles)
+        }
+        let manager = FileManager.default
         let folder = mediaFolder(for: project.id)
-        let files = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
-        for file in files where !used.contains(file) {
-            try? FileManager.default.removeItem(at: folder.appendingPathComponent(file))
+        let proxies = MediaProxy.folder(in: folder.appendingPathComponent("x"))
+        let files = (try? manager.contentsOfDirectory(atPath: folder.path)) ?? []
+        for file in files where !used.contains(file) && file != proxies.lastPathComponent {
+            let url = folder.appendingPathComponent(file)
+            try? manager.removeItem(at: url)
+            try? manager.removeItem(at: MediaProxy.proxyURL(for: url))
+        }
+        // Proxies whose original is gone (an earlier session removed it).
+        let names = Set((try? manager.contentsOfDirectory(atPath: folder.path)) ?? [])
+        let originals = Set(names.map { ($0 as NSString).deletingPathExtension })
+        for proxy in (try? manager.contentsOfDirectory(atPath: proxies.path)) ?? [] {
+            if !originals.contains((proxy as NSString).deletingPathExtension) {
+                try? manager.removeItem(at: proxies.appendingPathComponent(proxy))
+            }
         }
     }
 }
+
+private struct VersionProbe: Decodable { var version: Int? }
 
 enum PackageError: LocalizedError {
     case notAProject, newerVersion

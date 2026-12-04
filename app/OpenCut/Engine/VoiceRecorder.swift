@@ -12,10 +12,6 @@ final class VoiceRecorder {
     @ObservationIgnored private var meterTask: Task<Void, Never>?
     @ObservationIgnored private var url: URL?
 
-    func requestPermission() async -> Bool {
-        await AVAudioApplication.requestRecordPermission()
-    }
-
     func start() throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])

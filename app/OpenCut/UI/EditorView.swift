@@ -18,6 +18,7 @@ enum FileImport: Equatable, Identifiable {
 struct EditorView: View {
     @Bindable var model: EditorModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var pickPurpose: PickPurpose?
     @State private var activePurpose: PickPurpose = .mainTrack
@@ -39,6 +40,10 @@ struct EditorView: View {
             EditorToolbar(model: model, pick: { open($0) }, importFiles: { open(.media) }, importMusic: { open(.music) })
         }
         .background(Theme.background.ignoresSafeArea())
+        // The 0.7 s autosave may not have run when the system suspends or kills the app.
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { model.saveNow() }
+        }
         .background { shortcuts }
         .dropDestination(for: URL.self) { urls, _ in
             // Files dragged in from Files or another app (iPad) go to the main track.
