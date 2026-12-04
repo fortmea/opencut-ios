@@ -1,1 +1,3 @@
 - 2026-12-05 Charter set: 6 parallel squads over the 27-item backlog; ripple as separate action; compound clips and device batch out.
+- 2026-12-05 All six squads delivered; merged A, B, C, F, D, E. QA found 5 integration defects, fixed. Ripple stays a separate action.
+- 2026-12-05 Not delivered: compound clips (no design), device-only batch (item 27), Segmenter downscale (device validation first).
