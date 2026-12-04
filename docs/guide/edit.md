@@ -30,6 +30,8 @@ Com um clipe selecionado, a barra de ferramentas mostra tudo o que dá para faze
 | Extrair áudio | Separa o som do vídeo |
 | Substituir | Troca a mídia mantendo o lugar e os ajustes |
 | Copiar, Duplicar, Excluir | Funcionam em qualquer item |
+| Excluir e fechar espaço | Só na trilha principal: apaga o clipe e puxa para trás tudo o que vem depois (clipes, sobreposições, textos, áudio e marcadores). **Excluir** simples deixa o espaço como está |
+| Inserir vazio | Põe um trecho vazio de 1 s na trilha principal, no ponto de reprodução; ele mostra o fundo da tela, pode ser aparado e dividido como um clipe |
 
 <img class="shot" src="{{ '/assets/shots/panel-speed-pt.png' | relative_url }}" alt="panel-speed">
 

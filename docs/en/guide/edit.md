@@ -30,6 +30,8 @@ With a clip selected, the tool bar shows everything you can do with it.
 | Extract audio | Separates the sound from the video |
 | Replace | Swaps the media keeping its place and settings |
 | Copy, Duplicate, Delete | Work on any item |
+| Delete and close gap (ripple delete) | Main track only: removes the clip and pulls everything after it earlier (clips, overlays, texts, audio and markers). Plain **Delete** leaves the space as it is |
+| Insert gap | Adds a 1 s empty stretch to the main track at the playhead; it shows the canvas background and can be trimmed and split like a clip |
 
 <img class="shot" src="{{ '/assets/shots/panel-speed-en.png' | relative_url }}" alt="panel-speed">
 

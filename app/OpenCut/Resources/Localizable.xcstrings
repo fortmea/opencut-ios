@@ -1,3766 +1,3856 @@
 {
-  "sourceLanguage": "pt-BR",
-  "strings": {
-    " (cópia)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " (copy)"
+  "sourceLanguage" : "pt-BR",
+  "strings" : {
+    " (cópia)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " (copy)"
           }
         }
       }
     },
-    "%@ · %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · %lld"
+    "%@ · %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %lld"
           }
         }
       }
     },
-    "%lld arquivo(s) de mídia não foram encontrados e ficaram fora do pacote.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld media file(s) were not found and are left out of the package."
+    "%lld arquivo(s) de mídia não foram encontrados e ficaram fora do pacote." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld media file(s) were not found and are left out of the package."
           }
         }
       }
     },
-    "%lld arquivo(s) não puderam ser importados.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld file(s) could not be imported."
+    "%lld arquivo(s) não puderam ser importados." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld file(s) could not be imported."
           }
         }
       }
     },
-    "%lld batidas marcadas.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld beats marked."
+    "%lld batidas marcadas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld beats marked."
           }
         }
       }
     },
-    "%lld batidas na faixa. Elas aparecem como marcas no áudio.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld beats in the track. They show as marks on the audio."
+    "%lld batidas na faixa. Elas aparecem como marcas no áudio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld beats in the track. They show as marks on the audio."
           }
         }
       }
     },
-    "%lld corte(s) alinhados às batidas.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld cut(s) aligned to the beats."
+    "%lld corte(s) alinhados às batidas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld cut(s) aligned to the beats."
           }
         }
       }
     },
-    "%lld legendas criadas.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld captions created."
+    "%lld legendas criadas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld captions created."
           }
         }
       }
     },
-    "%lld projeto(s) não puderam ser lidos.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld project(s) could not be read."
+    "%lld projeto(s) não puderam ser lidos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld project(s) could not be read."
           }
         }
       }
     },
-    "%lld selecionado(s)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld selected"
+    "%lld selecionado(s)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld selected"
           }
         }
       }
     },
-    "A curva muda a velocidade ao longo do clipe; a velocidade acima é a média e a duração não muda.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The curve changes the speed along the clip; the speed above is the average and the length does not change."
+    "A curva muda a velocidade ao longo do clipe; a velocidade acima é a média e a duração não muda." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The curve changes the speed along the clip; the speed above is the average and the length does not change."
           }
         }
       }
     },
-    "A gravação começa no cursor e a linha do tempo toca junto. Use fones para não captar o som do vídeo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recording starts at the playhead while the timeline plays. Use headphones so the video's sound is not picked up."
+    "A gravação começa no cursor e a linha do tempo toca junto. Use fones para não captar o som do vídeo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording starts at the playhead while the timeline plays. Use headphones so the video's sound is not picked up."
           }
         }
       }
     },
-    "A mídia copiada não existe mais.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The copied media no longer exists."
+    "A mídia copiada não existe mais." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The copied media no longer exists."
           }
         }
       }
     },
-    "A pasta do projeto e as mídias dela serão apagadas. Isso não pode ser desfeito.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The project folder and its media will be deleted. This cannot be undone."
+    "A pasta do projeto e as mídias dela serão apagadas. Isso não pode ser desfeito." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project folder and its media will be deleted. This cannot be undone."
           }
         }
       }
     },
-    "A voz é gerada no aparelho, sem rede.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The voice is generated on the device, with no network."
+    "A voz é gerada no aparelho, sem rede." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The voice is generated on the device, with no network."
           }
         }
       }
     },
-    "Acelera": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Speed up"
+    "Acelera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed up"
           }
         }
       }
     },
-    "Adicionar keyframe": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add keyframe"
+    "Adicionar keyframe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add keyframe"
           }
         }
       }
     },
-    "Adicionar no cursor": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add at playhead"
+    "Adicionar no cursor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add at playhead"
           }
         }
       }
     },
-    "Adicione vídeos ou fotos pela linha do tempo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add videos or photos from the timeline"
+    "Adicione vídeos ou fotos pela linha do tempo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add videos or photos from the timeline"
           }
         }
       }
     },
-    "Afastar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoom out"
+    "Afastar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom out"
           }
         }
       }
     },
-    "Agudo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "High"
+    "Agudo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High"
           }
         }
       }
     },
-    "Ajuda": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Help"
+    "Ajuda" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help"
           }
         }
       }
     },
-    "Ajustar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adjust"
+    "Ajustar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjust"
           }
         }
       }
     },
-    "Ajustar fim": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trim end"
+    "Ajustar fim" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trim end"
           }
         }
       }
     },
-    "Ajustar início": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trim start"
+    "Ajustar início" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trim start"
           }
         }
       }
     },
-    "Alinhamento": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alignment"
+    "Alinhamento" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alignment"
           }
         }
       }
     },
-    "Altura": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Height"
+    "Altura" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Height"
           }
         }
       }
     },
-    "Amarelo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yellow"
+    "Amarelo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yellow"
           }
         }
       }
     },
-    "Analisando o movimento…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Analysing the motion…"
+    "Analisando o movimento…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysing the motion…"
           }
         }
       }
     },
-    "Animação": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Animation"
+    "Animação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animation"
           }
         }
       }
     },
-    "Apagar legendas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete captions"
+    "Apagar legendas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete captions"
           }
         }
       }
     },
-    "Apagar marcas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear marks"
+    "Apagar marcas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear marks"
           }
         }
       }
     },
-    "Aparecer gradualmente": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fade in"
+    "Aparecer gradualmente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fade in"
           }
         }
       }
     },
-    "Aplicando efeito de áudio…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applying audio effect…"
+    "Aplicando efeito de áudio…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applying audio effect…"
           }
         }
       }
     },
-    "Aplicar a todas as junções": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apply to all joins"
+    "Aplicar a todas as junções" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply to all joins"
           }
         }
       }
     },
-    "Aplicar a todos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apply to all"
+    "Aplicar a todos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply to all"
           }
         }
       }
     },
-    "Aplicar a todos os clipes": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apply to all clips"
+    "Aplicar a todos os clipes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply to all clips"
           }
         }
       }
     },
-    "Aproximar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zoom in"
+    "Aproximar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom in"
           }
         }
       }
     },
-    "Arquivos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Files"
+    "Arquivos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files"
           }
         }
       }
     },
-    "Arraste um bloco para cima ou para baixo para mudar de camada. Mova, pince e gire direto na imagem.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drag a block up or down to change layer. Move, pinch and rotate right on the picture."
+    "Arraste um bloco para cima ou para baixo para mudar de camada. Mova, pince e gire direto na imagem." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag a block up or down to change layer. Move, pinch and rotate right on the picture."
           }
         }
       }
     },
-    "Arraste, aperte e gire direto na prévia. Para animar, mova o cursor até o ponto e toque em ◇ antes de abrir este painel.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drag, pinch and rotate right in the preview. To animate, move the playhead to the point and tap ◇ before opening this panel."
+    "Arraste, aperte e gire direto na prévia. Para animar, mova o cursor até o ponto e toque em ◇ antes de abrir este painel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag, pinch and rotate right in the preview. To animate, move the playhead to the point and tap ◇ before opening this panel."
           }
         }
       }
     },
-    "Atalhos e iPad": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shortcuts and iPad"
+    "Atalhos e iPad" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcuts and iPad"
           }
         }
       }
     },
-    "Bala": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bullet"
+    "Bala" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bullet"
           }
         }
       }
     },
-    "Barras": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bars"
+    "Barras" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bars"
           }
         }
       }
     },
-    "Batidas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beats"
+    "Batidas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beats"
           }
         }
       }
     },
-    "Branco": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "White"
+    "Branco" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White"
           }
         }
       }
     },
-    "Brilho": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brightness"
+    "Brilho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brightness"
           }
         }
       }
     },
-    "Brilho (neon)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glow (neon)"
+    "Brilho (neon)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glow (neon)"
           }
         }
       }
     },
-    "Caderno": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notebook"
+    "Caderno" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notebook"
           }
         }
       }
     },
-    "Caixa": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Box"
+    "Caixa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Box"
           }
         }
       }
     },
-    "Caleidoscópio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaleidoscope"
+    "Caleidoscópio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaleidoscope"
           }
         }
       }
     },
-    "Camada abaixo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layer down"
+    "Camada abaixo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layer down"
           }
         }
       }
     },
-    "Camada acima": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layer up"
+    "Camada acima" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layer up"
           }
         }
       }
     },
-    "Camadas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layers"
+    "Camadas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layers"
           }
         }
       }
     },
-    "Camadas e imagem": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layers and picture"
+    "Camadas e imagem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layers and picture"
           }
         }
       }
     },
-    "Cancelar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancel"
+    "Cancelar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
           }
         }
       }
     },
-    "Cinema": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cinema"
+    "Cinema" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinema"
           }
         }
       }
     },
-    "Clarear": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lighten"
+    "Clarear" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lighten"
           }
         }
       }
     },
-    "Clipe invertido (sem som).": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clip reversed (no sound)."
+    "Clipe invertido (sem som)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clip reversed (no sound)."
           }
         }
       }
     },
-    "Colar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste"
+    "Colar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste"
           }
         }
       }
     },
-    "Com teclado: Espaço toca e pausa; ⌘Z e ⇧⌘Z desfazem e refazem; ⌘C, ⌘X e ⌘V copiam, recortam e colam; ⌘D duplica; ⌘B divide; ⌘M põe um marcador; Delete exclui; as setas andam um quadro e ⌘ com as setas pulam entre marcadores.\nArraste vídeos, fotos ou áudios do app Arquivos para o editor para adicioná-los à trilha principal.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With a keyboard: Space plays and pauses; ⌘Z and ⇧⌘Z undo and redo; ⌘C, ⌘X and ⌘V copy, cut and paste; ⌘D duplicates; ⌘B splits; ⌘M adds a marker; Delete removes; the arrow keys step one frame and ⌘ with the arrows jumps between markers.\nDrag videos, photos or audio from the Files app onto the editor to add them to the main track."
+    "Com teclado: Espaço toca e pausa; ⌘Z e ⇧⌘Z desfazem e refazem; ⌘C, ⌘X e ⌘V copiam, recortam e colam; ⌘D duplica; ⌘B divide; ⌘M põe um marcador; Delete exclui; as setas andam um quadro e ⌘ com as setas pulam entre marcadores.\nArraste vídeos, fotos ou áudios do app Arquivos para o editor para adicioná-los à trilha principal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With a keyboard: Space plays and pauses; ⌘Z and ⇧⌘Z undo and redo; ⌘C, ⌘X and ⌘V copy, cut and paste; ⌘D duplicates; ⌘B splits; ⌘M adds a marker; Delete removes; the arrow keys step one frame and ⌘ with the arrows jumps between markers.\nDrag videos, photos or audio from the Files app onto the editor to add them to the main track."
           }
         }
       }
     },
-    "Com um item selecionado, arraste a imagem para mover, pince para mudar o tamanho e gire com dois dedos. A imagem encaixa no centro e nos ângulos retos.\nToque na imagem para selecionar o item que está embaixo do dedo. Toque num lugar vazio para soltar a seleção.\nO losango cria um keyframe na posição do ponto de reprodução, para animar movimento, tamanho e opacidade.\nOs gestos só agem enquanto o ponto de reprodução está dentro do item selecionado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With an item selected, drag the picture to move it, pinch to resize and turn it with two fingers. It snaps to the centre and to right angles.\nTap the picture to select the item under your finger. Tap an empty spot to deselect.\nThe diamond adds a keyframe at the playhead, to animate position, size and opacity.\nGestures only act while the playhead is inside the selected item."
+    "Com um item selecionado, arraste a imagem para mover, pince para mudar o tamanho e gire com dois dedos. A imagem encaixa no centro e nos ângulos retos.\nToque na imagem para selecionar o item que está embaixo do dedo. Toque num lugar vazio para soltar a seleção.\nO losango cria um keyframe na posição do ponto de reprodução, para animar movimento, tamanho e opacidade.\nOs gestos só agem enquanto o ponto de reprodução está dentro do item selecionado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With an item selected, drag the picture to move it, pinch to resize and turn it with two fingers. It snaps to the centre and to right angles.\nTap the picture to select the item under your finger. Tap an empty spot to deselect.\nThe diamond adds a keyframe at the playhead, to animate position, size and opacity.\nGestures only act while the playhead is inside the selected item."
           }
         }
       }
     },
-    "Começar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get started"
+    "Começar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get started"
           }
         }
       }
     },
-    "Compartilhar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share"
+    "Compartilhar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
           }
         }
       }
     },
-    "Concluir": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
+    "Concluir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
           }
         }
       }
     },
-    "Condensada": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Condensed"
+    "Condensada" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condensed"
           }
         }
       }
     },
-    "Congelado": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frozen"
+    "Congelado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frozen"
           }
         }
       }
     },
-    "Congelando quadro…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freezing frame…"
+    "Congelando quadro…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freezing frame…"
           }
         }
       }
     },
-    "Congelar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freeze"
+    "Congelar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freeze"
           }
         }
       }
     },
-    "Continuar: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continue: %@"
+    "Continuar: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue: %@"
           }
         }
       }
     },
-    "Contorno": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outline"
+    "Contorno" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outline"
           }
         }
       }
     },
-    "Contornos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edges"
+    "Contornos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edges"
           }
         }
       }
     },
-    "Contraste": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contrast"
+    "Contraste" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrast"
           }
         }
       }
     },
-    "Copiado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copied."
+    "Copiado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied."
           }
         }
       }
     },
-    "Copiadora": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy machine"
+    "Copiadora" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy machine"
           }
         }
       }
     },
-    "Copiar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy"
+    "Copiar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy"
           }
         }
       }
     },
-    "Copiar visual": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy look"
+    "Copiar visual" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy look"
           }
         }
       }
     },
-    "Cor": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Colour"
+    "Cor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colour"
           }
         }
       }
     },
-    "Cor a remover": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Colour to remove"
+    "Cor a remover" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colour to remove"
           }
         }
       }
     },
-    "Cortar e ajustar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cut and adjust"
+    "Cortar e ajustar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut and adjust"
           }
         }
       }
     },
-    "Cortar fim": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trim end at playhead"
+    "Cortar fim" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trim end at playhead"
           }
         }
       }
     },
-    "Cortar início": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trim start to playhead"
+    "Cortar início" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trim start to playhead"
           }
         }
       }
     },
-    "Criado por uma versão mais nova do OpenCut. Atualize o app para abri-lo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Made by a newer version of OpenCut. Update the app to open it."
+    "Criado por uma versão mais nova do OpenCut. Atualize o app para abri-lo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made by a newer version of OpenCut. Update the app to open it."
           }
         }
       }
     },
-    "Cristal": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crystal"
+    "Cristal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crystal"
           }
         }
       }
     },
-    "Cromo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chrome"
+    "Cromo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chrome"
           }
         }
       }
     },
-    "Cursiva": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Script"
+    "Cursiva" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script"
           }
         }
       }
     },
-    "Cursor fora do item.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Playhead is outside the item."
+    "Cursor fora do item." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playhead is outside the item."
           }
         }
       }
     },
-    "Curvas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Curves"
+    "Curvas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curves"
           }
         }
       }
     },
-    "Círculo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Circle"
+    "Círculo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circle"
           }
         }
       }
     },
-    "Círculos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Circles"
+    "Círculos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circles"
           }
         }
       }
     },
-    "Da direita": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From the right"
+    "Da direita" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the right"
           }
         }
       }
     },
-    "Da esquerda": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From the left"
+    "Da esquerda" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the left"
           }
         }
       }
     },
-    "De baixo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From below"
+    "De baixo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From below"
           }
         }
       }
     },
-    "De cima": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From above"
+    "De cima" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From above"
           }
         }
       }
     },
-    "Desacelera": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slow down"
+    "Desacelera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slow down"
           }
         }
       }
     },
-    "Desbotado": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faded"
+    "Desbotado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faded"
           }
         }
       }
     },
-    "Desfazer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Undo"
+    "Desfazer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo"
           }
         }
       }
     },
-    "Desfoque": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blur"
+    "Desfoque" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blur"
           }
         }
       }
     },
-    "Desfoque do próprio vídeo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blur of the video itself"
+    "Desfoque do próprio vídeo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blur of the video itself"
           }
         }
       }
     },
-    "Deslizar ←": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slide ←"
+    "Deslizar ←" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide ←"
           }
         }
       }
     },
-    "Deslizar ↑": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slide ↑"
+    "Deslizar ↑" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide ↑"
           }
         }
       }
     },
-    "Deslizar →": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slide →"
+    "Deslizar →" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide →"
           }
         }
       }
     },
-    "Deslizar ↓": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slide ↓"
+    "Deslizar ↓" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slide ↓"
           }
         }
       }
     },
-    "Deslize a linha do tempo para mover o ponto de reprodução, que fica sempre no centro. Pince para dar zoom.\nToque num bloco para selecioná-lo; toque de novo para soltar. Arraste as bordas de um bloco selecionado para aparar.\nSegure e arraste um bloco para movê-lo no tempo ou reordenar os clipes da trilha principal.\nO botão Marcador põe uma bandeira na régua; use os botões de marcador anterior e próximo para pular entre elas.\nAo mover ou aparar blocos, as bordas são atraídas (ímã) para o ponto de reprodução, marcadores e bordas de outros itens; desligue em Ímã.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swipe the timeline to move the playhead, which always stays in the centre. Pinch to zoom.\nTap a block to select it; tap again to deselect. Drag the edges of a selected block to trim.\nPress and drag a block to move it in time or to reorder the clips of the main track.\nThe Marker button puts a flag on the ruler; use the previous and next marker buttons to jump between them.\nWhen you move or trim blocks, their edges snap to the playhead, markers and the edges of other items; turn it off with Snap."
+    "Deslize a linha do tempo para mover o ponto de reprodução, que fica sempre no centro. Pince para dar zoom.\nToque num bloco para selecioná-lo; toque de novo para soltar. Arraste as bordas de um bloco selecionado para aparar.\nSegure e arraste um bloco para movê-lo no tempo ou reordenar os clipes da trilha principal.\nO botão Marcador põe uma bandeira na régua; use os botões de marcador anterior e próximo para pular entre elas.\nAo mover ou aparar blocos, as bordas são atraídas (ímã) para o ponto de reprodução, marcadores e bordas de outros itens; desligue em Ímã." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe the timeline to move the playhead, which always stays in the centre. Pinch to zoom.\nTap a block to select it; tap again to deselect. Drag the edges of a selected block to trim.\nPress and drag a block to move it in time or to reorder the clips of the main track.\nThe Marker button puts a flag on the ruler; use the previous and next marker buttons to jump between them.\nWhen you move or trim blocks, their edges snap to the playhead, markers and the edges of other items; turn it off with Snap."
           }
         }
       }
     },
-    "Deslize para mover o ponto de reprodução, pince para dar zoom e toque num bloco para editá-lo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swipe to move the playhead, pinch to zoom and tap a block to edit it."
+    "Deslize para mover o ponto de reprodução, pince para dar zoom e toque num bloco para editá-lo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe to move the playhead, pinch to zoom and tap a block to edit it."
           }
         }
       }
     },
-    "Desmarcar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deselect"
+    "Desmarcar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect"
           }
         }
       }
     },
-    "Diferença": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Difference"
+    "Diferença" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Difference"
           }
         }
       }
     },
-    "Digitar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typewriter"
+    "Digitar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typewriter"
           }
         }
       }
     },
-    "Digite o texto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Type the text"
+    "Digite o texto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type the text"
           }
         }
       }
     },
-    "Dissolver": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dissolve"
+    "Dissolver" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dissolve"
           }
         }
       }
     },
-    "Dividir": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Split"
+    "Dividir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split"
           }
         }
       }
     },
-    "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez.\nCortar início e Cortar fim apagam o que vem antes ou depois do ponto de reprodução (⌘[ e ⌘]); valem também para sobreposições, textos e áudio.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Split cuts the clip at the playhead. Duplicate, Copy, Paste and Delete work on any item; copy and paste also work between projects.\nSpeed goes from 0.1x to 10x and has curves such as Hero and Jump. Volume, Animation, Filters, Adjust, Effects, Crop, Mask, Chroma key and Remove background are on the tool bar.\nStabilise, Freeze and Reverse take a few seconds on long clips.\nSelect opens multi-select, to apply one action to several clips at once.\nTrim start and Trim end remove what comes before or after the playhead (⌘[ and ⌘]); they also work on overlays, texts and audio."
+    "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez.\nCortar início e Cortar fim apagam o que vem antes ou depois do ponto de reprodução (⌘[ e ⌘]); valem também para sobreposições, textos e áudio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split cuts the clip at the playhead. Duplicate, Copy, Paste and Delete work on any item; copy and paste also work between projects.\nSpeed goes from 0.1x to 10x and has curves such as Hero and Jump. Volume, Animation, Filters, Adjust, Effects, Crop, Mask, Chroma key and Remove background are on the tool bar.\nStabilise, Freeze and Reverse take a few seconds on long clips.\nSelect opens multi-select, to apply one action to several clips at once.\nTrim start and Trim end remove what comes before or after the playhead (⌘[ and ⌘]); they also work on overlays, texts and audio."
           }
         }
       }
     },
-    "Dourado": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gold"
+    "Dourado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gold"
           }
         }
       }
     },
-    "Dramático": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dramatic"
+    "Dramático" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dramatic"
           }
         }
       }
     },
-    "Duplicar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Duplicate"
+    "Duplicar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate"
           }
         }
       }
     },
-    "Duração": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Duration"
+    "Duração" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duration"
           }
         }
       }
     },
-    "Eco": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Echo"
+    "Eco" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Echo"
           }
         }
       }
     },
-    "Editar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit"
+    "Editar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
           }
         }
       }
     },
-    "Edição 100% no seu dispositivo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On-device editing"
+    "Edição 100% no seu dispositivo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On-device editing"
           }
         }
       }
     },
-    "Efeitos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Effects"
+    "Efeitos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effects"
           }
         }
       }
     },
-    "Encaixar ajusta o fim de cada clipe da faixa principal para a batida mais próxima; o último clipe não muda.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Snap moves the end of each main-track clip to the nearest beat; the last clip does not change."
+    "Encaixar ajusta o fim de cada clipe da faixa principal para a batida mais próxima; o último clipe não muda." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snap moves the end of each main-track clip to the nearest beat; the last clip does not change."
           }
         }
       }
     },
-    "Encaixar cortes nas batidas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Snap cuts to the beats"
+    "Encaixar cortes nas batidas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snap cuts to the beats"
           }
         }
       }
     },
-    "Entrada": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In"
+    "Entrada" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In"
           }
         }
       }
     },
-    "Escala": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scale"
+    "Escala" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scale"
           }
         }
       }
     },
-    "Escolha a resolução, exporte em MP4 e salve na galeria ou compartilhe. Há mais dicas no botão de ajuda.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose the resolution, export to MP4 and save to your library or share it. More tips are behind the help button."
+    "Escolha a resolução, exporte em MP4 e salve na galeria ou compartilhe. Há mais dicas no botão de ajuda." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the resolution, export to MP4 and save to your library or share it. More tips are behind the help button."
           }
         }
       }
     },
-    "Escolha vídeos e fotos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose videos and photos"
+    "Escolha vídeos e fotos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose videos and photos"
           }
         }
       }
     },
-    "Escreva o texto a ser falado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Write the text to be spoken."
+    "Escreva o texto a ser falado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write the text to be spoken."
           }
         }
       }
     },
-    "Escurecer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Darken"
+    "Escurecer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darken"
           }
         }
       }
     },
-    "Escuro": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dark"
+    "Escuro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark"
           }
         }
       }
     },
-    "Esmaecer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fade"
+    "Esmaecer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fade"
           }
         }
       }
     },
-    "Espaçamento": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spacing"
+    "Espaçamento" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spacing"
           }
         }
       }
     },
-    "Espelhar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mirror"
+    "Espelhar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mirror"
           }
         }
       }
     },
-    "Espelho": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mirror"
+    "Espelho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mirror"
           }
         }
       }
     },
-    "Espessura do contorno": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outline width"
+    "Espessura do contorno" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outline width"
           }
         }
       }
     },
-    "Esquerda": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Left"
+    "Esquerda" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left"
           }
         }
       }
     },
-    "Estabilizar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stabilise"
+    "Estabilizar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stabilise"
           }
         }
       }
     },
-    "Este clipe não tem áudio.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This clip has no audio."
+    "Este clipe não tem áudio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This clip has no audio."
           }
         }
       }
     },
-    "Este dispositivo não exporta nesse formato.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This device cannot export in this format."
+    "Este dispositivo não exporta nesse formato." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device cannot export in this format."
           }
         }
       }
     },
-    "Este item não é um projeto do OpenCut.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This item is not an OpenCut project."
+    "Este item não é um projeto do OpenCut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This item is not an OpenCut project."
           }
         }
       }
     },
-    "Este projeto foi criado por uma versão mais nova do OpenCut.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This project was made by a newer version of OpenCut."
+    "Este projeto foi criado por uma versão mais nova do OpenCut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This project was made by a newer version of OpenCut."
           }
         }
       }
     },
-    "Excluir": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete"
+    "Excluir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
           }
         }
       }
     },
-    "Excluir este projeto danificado?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete this damaged project?"
+    "Excluir este projeto danificado?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this damaged project?"
           }
         }
       }
     },
-    "Excluir este projeto?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete this project?"
+    "Excluir este projeto?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this project?"
           }
         }
       }
     },
-    "Exportar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export"
+    "Exportar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export"
           }
         }
       }
     },
-    "Exportar abre o painel de exportação. Escolha a resolução (480p a 4K) e os quadros por segundo, e toque em Exportar vídeo. Mantenha o app aberto até terminar.\nExportar só o áudio gera um arquivo .m4a.\nO arquivo fica também em Arquivos > No Meu iPhone > OpenCut > Exports, e você pode salvá-lo na galeria ou compartilhar.\nVídeos muito grandes usam uma cópia leve na prévia para ficarem fluidos, mas a exportação usa sempre o original.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export opens the export panel. Choose the resolution (480p to 4K) and frames per second, and tap Export video. Keep the app open until it finishes.\nExport audio only creates an .m4a file.\nThe file is also in Files > On My iPhone > OpenCut > Exports, and you can save it to your library or share it.\nVery large videos use a light copy in the preview to stay smooth, but the export always uses the original."
+    "Exportar abre o painel de exportação. Escolha a resolução (480p a 4K) e os quadros por segundo, e toque em Exportar vídeo. Mantenha o app aberto até terminar.\nExportar só o áudio gera um arquivo .m4a.\nO arquivo fica também em Arquivos > No Meu iPhone > OpenCut > Exports, e você pode salvá-lo na galeria ou compartilhar.\nVídeos muito grandes usam uma cópia leve na prévia para ficarem fluidos, mas a exportação usa sempre o original." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export opens the export panel. Choose the resolution (480p to 4K) and frames per second, and tap Export video. Keep the app open until it finishes.\nExport audio only creates an .m4a file.\nThe file is also in Files > On My iPhone > OpenCut > Exports, and you can save it to your library or share it.\nVery large videos use a light copy in the preview to stay smooth, but the export always uses the original."
           }
         }
       }
     },
-    "Exportar de novo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export again"
+    "Exportar de novo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export again"
           }
         }
       }
     },
-    "Exportar projeto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export project"
+    "Exportar projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export project"
           }
         }
       }
     },
-    "Exportar só o áudio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export audio only"
+    "Exportar só o áudio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export audio only"
           }
         }
       }
     },
-    "Exportar vídeo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export video"
+    "Exportar vídeo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export video"
           }
         }
       }
     },
-    "Exporte e compartilhe": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export and share"
+    "Exporte e compartilhe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export and share"
           }
         }
       }
     },
-    "Exposição": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exposure"
+    "Exposição" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exposure"
           }
         }
       }
     },
-    "Extrair áudio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extract audio"
+    "Extrair áudio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extract audio"
           }
         }
       }
     },
-    "Fala": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Speech"
+    "Fala" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speech"
           }
         }
       }
     },
-    "Fechar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Close"
+    "Fechar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
           }
         }
       }
     },
-    "Filtros": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filters"
+    "Filtros" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filters"
           }
         }
       }
     },
-    "Filtros e Efeitos mostram uma miniatura do resultado. Toque num efeito de novo para tirá-lo; vários efeitos podem ser combinados.\nToque no marcador entre dois clipes para escolher uma transição e a duração dela.\nMistura combina uma sobreposição com o que está embaixo, como no modo Multiplicar.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filters and Effects show a thumbnail of the result. Tap an effect again to remove it; several effects can be combined.\nTap the marker between two clips to choose a transition and its duration.\nBlend combines an overlay with what is underneath, like Multiply."
+    "Filtros e Efeitos mostram uma miniatura do resultado. Toque num efeito de novo para tirá-lo; vários efeitos podem ser combinados.\nToque no marcador entre dois clipes para escolher uma transição e a duração dela.\nMistura combina uma sobreposição com o que está embaixo, como no modo Multiplicar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filters and Effects show a thumbnail of the result. Tap an effect again to remove it; several effects can be combined.\nTap the marker between two clips to choose a transition and its duration.\nBlend combines an overlay with what is underneath, like Multiply."
           }
         }
       }
     },
-    "Filtros, efeitos e transições": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filters, effects and transitions"
+    "Filtros, efeitos e transições" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filters, effects and transitions"
           }
         }
       }
     },
-    "Fonte": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Font"
+    "Fonte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Font"
           }
         }
       }
     },
-    "Formato": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Format"
+    "Formato" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format"
           }
         }
       }
     },
-    "Formato não suportado: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unsupported format: %@"
+    "Formato não suportado: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unsupported format: %@"
           }
         }
       }
     },
-    "Frio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cold"
+    "Frio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cold"
           }
         }
       }
     },
-    "Funciona melhor em sobreposições com fundo verde ou azul liso.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Works best on overlays with a plain green or blue background."
+    "Funciona melhor em sobreposições com fundo verde ou azul liso." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Works best on overlays with a plain green or blue background."
           }
         }
       }
     },
-    "Fundo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Background"
+    "Fundo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background"
           }
         }
       }
     },
-    "Gerando fala no dispositivo…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Generating speech on the device…"
+    "Gerando fala no dispositivo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generating speech on the device…"
           }
         }
       }
     },
-    "Gerando legendas no dispositivo…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Generating captions on the device…"
+    "Gerando legendas no dispositivo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generating captions on the device…"
           }
         }
       }
     },
-    "Gerar legendas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Generate captions"
+    "Gerar legendas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate captions"
           }
         }
       }
     },
-    "Girar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spin"
+    "Girar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spin"
           }
         }
       }
     },
-    "Girar 90°": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rotate 90°"
+    "Girar 90°" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotate 90°"
           }
         }
       }
     },
-    "Giz": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chalk"
+    "Giz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chalk"
           }
         }
       }
     },
-    "Gravando a partir de %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recording from %@"
+    "Gravando a partir de %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording from %@"
           }
         }
       }
     },
-    "Gravar narração": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Record voice-over"
+    "Gravar narração" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record voice-over"
           }
         }
       }
     },
-    "Gravação interrompida pelo sistema. O trecho gravado foi mantido.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recording interrupted by the system. What was recorded was kept."
+    "Gravação interrompida pelo sistema. O trecho gravado foi mantido." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording interrupted by the system. What was recorded was kept."
           }
         }
       }
     },
-    "Grave": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deep"
+    "Grave" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deep"
           }
         }
       }
     },
-    "Herói": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hero"
+    "Herói" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hero"
           }
         }
       }
     },
-    "Idioma falado": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spoken language"
+    "Idioma falado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spoken language"
           }
         }
       }
     },
-    "Importando mídia…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importing media…"
+    "Importando mídia…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importing media…"
           }
         }
       }
     },
-    "Importando…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importing…"
+    "Importando…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importing…"
           }
         }
       }
     },
-    "Importar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import"
+    "Importar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import"
           }
         }
       }
     },
-    "Instantâneo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instant"
+    "Instantâneo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instant"
           }
         }
       }
     },
-    "Intensidade": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intensity"
+    "Intensidade" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensity"
           }
         }
       }
     },
-    "Invertendo clipe…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reversing clip…"
+    "Invertendo clipe…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reversing clip…"
           }
         }
       }
     },
-    "Inverter": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reverse"
+    "Inverter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reverse"
           }
         }
       }
     },
-    "Invertido": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inverted"
+    "Invertido" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inverted"
           }
         }
       }
     },
-    "Largura": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Width"
+    "Largura" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Width"
           }
         }
       }
     },
-    "Legendas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Captions"
+    "Legendas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Captions"
           }
         }
       }
     },
-    "Legendas automáticas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatic captions"
+    "Legendas automáticas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic captions"
           }
         }
       }
     },
-    "Legendas canceladas.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Captions cancelled."
+    "Legendas canceladas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Captions cancelled."
           }
         }
       }
     },
-    "Lente": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lens"
+    "Lente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lens"
           }
         }
       }
     },
-    "Limpar keyframes": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear keyframes"
+    "Limpar keyframes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear keyframes"
           }
         }
       }
     },
-    "Limpar ←": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear ←"
+    "Limpar ←" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear ←"
           }
         }
       }
     },
-    "Limpar ↑": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear ↑"
+    "Limpar ↑" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear ↑"
           }
         }
       }
     },
-    "Limpar →": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear →"
+    "Limpar →" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear →"
           }
         }
       }
     },
-    "Limpar ↓": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear ↓"
+    "Limpar ↓" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear ↓"
           }
         }
       }
     },
-    "Linha do tempo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Timeline"
+    "Linha do tempo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timeline"
           }
         }
       }
     },
-    "Livre": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Free"
+    "Livre" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free"
           }
         }
       }
     },
-    "Luz forte": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hard light"
+    "Luz forte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hard light"
           }
         }
       }
     },
-    "Luz suave": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soft light"
+    "Luz suave" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft light"
           }
         }
       }
     },
-    "Mantenha o OpenCut aberto até terminar.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep OpenCut open until it finishes."
+    "Mantenha o OpenCut aberto até terminar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep OpenCut open until it finishes."
           }
         }
       }
     },
-    "Manuscrita": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Handwriting"
+    "Manuscrita" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handwriting"
           }
         }
       }
     },
-    "Marcador": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marker"
+    "Marcador" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marker"
           }
         }
       }
     },
-    "Marcador adicionado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marker added."
+    "Marcador adicionado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marker added."
           }
         }
       }
     },
-    "Marcador anterior": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Previous marker"
+    "Marcador anterior" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous marker"
           }
         }
       }
     },
-    "Marcador removido.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marker removed."
+    "Marcador removido." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marker removed."
           }
         }
       }
     },
-    "Marcar batidas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mark beats"
+    "Marcar batidas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark beats"
           }
         }
       }
     },
-    "Marcar de novo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mark again"
+    "Marcar de novo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark again"
           }
         }
       }
     },
-    "Marque as batidas da música primeiro.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mark the music's beats first."
+    "Marque as batidas da música primeiro." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark the music's beats first."
           }
         }
       }
     },
-    "Matiz": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hue"
+    "Matiz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hue"
           }
         }
       }
     },
-    "Mexer na imagem": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Working on the picture"
+    "Mexer na imagem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Working on the picture"
           }
         }
       }
     },
-    "Microfone sem permissão. Ative em Ajustes ou importe um arquivo de áudio.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Microphone access is off. Turn it on in Settings or import an audio file."
+    "Microfone sem permissão. Ative em Ajustes ou importe um arquivo de áudio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Microphone access is off. Turn it on in Settings or import an audio file."
           }
         }
       }
     },
-    "Mistura": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blend"
+    "Mistura" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blend"
           }
         }
       }
     },
-    "Montagem": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Montage"
+    "Montagem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montage"
           }
         }
       }
     },
-    "Monte na linha do tempo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Build on the timeline"
+    "Monte na linha do tempo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build on the timeline"
           }
         }
       }
     },
-    "Multiplicar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Multiply"
+    "Multiplicar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiply"
           }
         }
       }
     },
-    "Máquina": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typewriter font"
+    "Máquina" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typewriter font"
           }
         }
       }
     },
-    "Máscara": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mask"
+    "Máscara" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mask"
           }
         }
       }
     },
-    "Música ou som dos Arquivos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Music or sound from Files"
+    "Música ou som dos Arquivos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Music or sound from Files"
           }
         }
       }
     },
-    "Na folha que abrir, escolha “Salvar Vídeo” para colocar na galeria.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On the sheet that opens, choose “Save Video” to put it in your library."
+    "Na folha que abrir, escolha “Salvar Vídeo” para colocar na galeria." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the sheet that opens, choose “Save Video” to put it in your library."
           }
         }
       }
     },
-    "Na galeria": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In the gallery"
+    "Na galeria" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the gallery"
           }
         }
       }
     },
-    "Nada para dividir no cursor.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing to split at the playhead."
+    "Nada para dividir no cursor." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to split at the playhead."
           }
         }
       }
     },
-    "Narração": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voice-over"
+    "Narração" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice-over"
           }
         }
       }
     },
-    "Nenhum": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "None"
+    "Nenhum" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
           }
         }
       }
     },
-    "Nenhum clipe no cursor.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No clip at the playhead."
+    "Nenhum clipe no cursor." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No clip at the playhead."
           }
         }
       }
     },
-    "Nenhum corte pôde ser movido.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No cut could be moved."
+    "Nenhum corte pôde ser movido." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No cut could be moved."
           }
         }
       }
     },
-    "Nenhum projeto ainda": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No projects yet"
+    "Nenhum projeto ainda" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No projects yet"
           }
         }
       }
     },
-    "Nenhuma": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "None"
+    "Nenhuma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
           }
         }
       }
     },
-    "Nenhuma batida clara encontrada.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No clear beats found."
+    "Nenhuma batida clara encontrada." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No clear beats found."
           }
         }
       }
     },
-    "Nenhuma fala encontrada.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No speech found."
+    "Nenhuma fala encontrada." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No speech found."
           }
         }
       }
     },
-    "Nitidez": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharpness"
+    "Nitidez" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharpness"
           }
         }
       }
     },
-    "No menu Áudio você adiciona música de Arquivos, grava uma narração ou transforma texto em fala.\nSelecione um áudio para mudar volume, velocidade, aplicar efeitos de voz ou marcar as batidas, que servem para alinhar os cortes ao ritmo.\nExtrair áudio separa o som de um clipe de vídeo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Audio menu adds music from Files, records a voice-over or turns text into speech.\nSelect an audio item to change volume and speed, apply voice effects or mark the beats, which help line cuts up with the rhythm.\nExtract audio separates the sound of a video clip."
+    "No menu Áudio você adiciona música de Arquivos, grava uma narração ou transforma texto em fala.\nSelecione um áudio para mudar volume, velocidade, aplicar efeitos de voz ou marcar as batidas, que servem para alinhar os cortes ao ritmo.\nExtrair áudio separa o som de um clipe de vídeo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Audio menu adds music from Files, records a voice-over or turns text into speech.\nSelect an audio item to change volume and speed, apply voice effects or mark the beats, which help line cuts up with the rhythm.\nExtract audio separates the sound of a video clip."
           }
         }
       }
     },
-    "Noite": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Night"
+    "Noite" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night"
           }
         }
       }
     },
-    "Nome": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name"
+    "Nome" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
           }
         }
       }
     },
-    "Nome do projeto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Project name"
+    "Nome do projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project name"
           }
         }
       }
     },
-    "Novo projeto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New project"
+    "Novo projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New project"
           }
         }
       }
     },
-    "Não foi possível abrir: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not open: %@"
+    "Não foi possível abrir: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open: %@"
           }
         }
       }
     },
-    "Não foi possível copiar a mídia.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not copy the media."
+    "Não foi possível copiar a mídia." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not copy the media."
           }
         }
       }
     },
-    "Não foi possível criar a cópia leve de %lld vídeo(s); a prévia usa o original.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not make the light copy of %lld video(s); the preview uses the original."
+    "Não foi possível criar a cópia leve de %lld vídeo(s); a prévia usa o original." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not make the light copy of %lld video(s); the preview uses the original."
           }
         }
       }
     },
-    "Não foi possível excluir: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not delete: %@"
+    "Não foi possível excluir: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not delete: %@"
           }
         }
       }
     },
-    "Não foi possível ler o arquivo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not read the file."
+    "Não foi possível ler o arquivo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read the file."
           }
         }
       }
     },
-    "Não foi possível montar a composição.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not build the composition."
+    "Não foi possível montar a composição." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not build the composition."
           }
         }
       }
     },
-    "Não foi possível recuperar: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not recover: %@"
+    "Não foi possível recuperar: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not recover: %@"
           }
         }
       }
     },
-    "Não foi possível renomear: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not rename: %@"
+    "Não foi possível renomear: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not rename: %@"
           }
         }
       }
     },
-    "Não foi possível salvar: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not save: %@"
+    "Não foi possível salvar: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save: %@"
           }
         }
       }
     },
-    "Não há mídia para recuperar neste projeto.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "There is no media to recover in this project."
+    "Não há mídia para recuperar neste projeto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no media to recover in this project."
           }
         }
       }
     },
-    "O aparelho não gerou áudio para esta voz. Baixe a voz em Ajustes > Acessibilidade > Conteúdo Falado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The device produced no audio for this voice. Download the voice in Settings > Accessibility > Spoken Content."
+    "O aparelho não gerou áudio para esta voz. Baixe a voz em Ajustes > Acessibilidade > Conteúdo Falado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device produced no audio for this voice. Download the voice in Settings > Accessibility > Spoken Content."
           }
         }
       }
     },
-    "O arquivo do projeto está danificado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The project file is damaged."
+    "O arquivo do projeto está danificado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project file is damaged."
           }
         }
       }
     },
-    "O arquivo do projeto sumiu; só restaram as mídias.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The project file is gone; only the media is left."
+    "O arquivo do projeto sumiu; só restaram as mídias." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project file is gone; only the media is left."
           }
         }
       }
     },
-    "O arquivo não tem vídeo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file has no video."
+    "O arquivo não tem vídeo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file has no video."
           }
         }
       }
     },
-    "O arquivo não tem áudio.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file has no audio."
+    "O arquivo não tem áudio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file has no audio."
           }
         }
       }
     },
-    "O efeito é aplicado ao áudio selecionado, no aparelho. Use Desfazer para voltar ao original.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The effect is applied to the selected audio, on the device. Use Undo to go back to the original."
+    "O efeito é aplicado ao áudio selecionado, no aparelho. Use Desfazer para voltar ao original." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The effect is applied to the selected audio, on the device. Use Undo to go back to the original."
           }
         }
       }
     },
-    "O projeto e as mídias copiadas para ele serão apagados. Os originais na galeria não mudam.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The project and the media copied into it will be deleted. The originals in your gallery do not change."
+    "O projeto e as mídias copiadas para ele serão apagados. Os originais na galeria não mudam." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project and the media copied into it will be deleted. The originals in your gallery do not change."
           }
         }
       }
     },
-    "O projeto está vazio.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The project is empty."
+    "O projeto está vazio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project is empty."
           }
         }
       }
     },
-    "O que deve ser falado": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What should be spoken"
+    "O que deve ser falado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What should be spoken"
           }
         }
       }
     },
-    "O reconhecimento de fala demorou demais e foi interrompido. Tente de novo ou com um trecho menor.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Speech recognition took too long and was stopped. Try again or with a shorter part."
+    "O reconhecimento de fala demorou demais e foi interrompido. Tente de novo ou com um trecho menor." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speech recognition took too long and was stopped. Try again or with a shorter part."
           }
         }
       }
     },
-    "O reconhecimento de fala no dispositivo não está disponível para este idioma.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On-device speech recognition is not available for this language."
+    "O reconhecimento de fala no dispositivo não está disponível para este idioma." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On-device speech recognition is not available for this language."
           }
         }
       }
     },
-    "O reconhecimento de fala roda no próprio aparelho; o áudio não é enviado a lugar nenhum.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Speech recognition runs on the device itself; the audio is not sent anywhere."
+    "O reconhecimento de fala roda no próprio aparelho; o áudio não é enviado a lugar nenhum." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speech recognition runs on the device itself; the audio is not sent anywhere."
           }
         }
       }
     },
-    "O som acompanha a velocidade sem mudar o tom.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The sound follows the speed without changing pitch."
+    "O som acompanha a velocidade sem mudar o tom." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sound follows the speed without changing pitch."
           }
         }
       }
     },
-    "Opacidade": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opacity"
+    "Opacidade" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opacity"
           }
         }
       }
     },
-    "P&B forte": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strong B&W"
+    "P&B forte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strong B&W"
           }
         }
       }
     },
-    "Papiro": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Papyrus"
+    "Papiro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papyrus"
           }
         }
       }
     },
-    "Para frente": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Forward"
+    "Para frente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forward"
           }
         }
       }
     },
-    "Para trás": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back"
+    "Para trás" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
           }
         }
       }
     },
-    "Pixelado": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pixelated"
+    "Pixelado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixelated"
           }
         }
       }
     },
-    "Português (Brasil)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Portuguese (Brazil)"
+    "Português (Brasil)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portuguese (Brazil)"
           }
         }
       }
     },
-    "Português (Portugal)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Portuguese (Portugal)"
+    "Português (Portugal)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portuguese (Portugal)"
           }
         }
       }
     },
-    "Posicione o cursor dentro do item.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Place the playhead inside the item."
+    "Posicione o cursor dentro do item." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place the playhead inside the item."
           }
         }
       }
     },
-    "Posição X": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Position X"
+    "Posição X" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position X"
           }
         }
       }
     },
-    "Posição Y": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Position Y"
+    "Posição Y" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position Y"
           }
         }
       }
     },
-    "Posição horizontal": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Horizontal position"
+    "Posição horizontal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Horizontal position"
           }
         }
       }
     },
-    "Posição vertical": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vertical position"
+    "Posição vertical" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vertical position"
           }
         }
       }
     },
-    "Preparando…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preparing…"
+    "Preparando…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing…"
           }
         }
       }
     },
-    "Preto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Black"
+    "Preto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black"
           }
         }
       }
     },
-    "Primeiros passos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getting started"
+    "Primeiros passos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getting started"
           }
         }
       }
     },
-    "Processo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Process"
+    "Processo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Process"
           }
         }
       }
     },
-    "Procurando batidas…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Looking for beats…"
+    "Procurando batidas…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for beats…"
           }
         }
       }
     },
-    "Projeto %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Project %lld"
+    "Projeto %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project %lld"
           }
         }
       }
     },
-    "Projeto que não abre": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A project that will not open"
+    "Projeto que não abre" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A project that will not open"
           }
         }
       }
     },
-    "Projeto que não abre: ele aparece na biblioteca com os botões Recuperar (refaz o projeto a partir das mídias que sobraram) e Excluir.\nLegendas: o botão Cancelar interrompe o reconhecimento; se demorar demais, ele para sozinho.\nNarração: se uma ligação ou outro app interromper a gravação, o trecho gravado é mantido; fechar o editor durante a gravação também guarda o que foi gravado.\nExportar: o app confere o espaço livre antes de começar e apaga o arquivo incompleto se a exportação falhar ou for cancelada.\nImportar: se algum arquivo não puder ser lido, o app avisa; se nenhum puder, o projeto não é criado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A project that will not open: it shows in the library with Recover (rebuilds the project from the media that is left) and Delete buttons.\nCaptions: the Cancel button stops the recognition; if it takes too long it stops by itself.\nVoice-over: if a call or another app interrupts the recording, what was recorded is kept; closing the editor during a recording also keeps it.\nExport: the app checks the free space before it starts and deletes the incomplete file if the export fails or is cancelled.\nImport: if a file cannot be read the app says so; if none can be read, the project is not created."
+    "Projeto que não abre: ele aparece na biblioteca com os botões Recuperar (refaz o projeto a partir das mídias que sobraram) e Excluir.\nLegendas: o botão Cancelar interrompe o reconhecimento; se demorar demais, ele para sozinho.\nNarração: se uma ligação ou outro app interromper a gravação, o trecho gravado é mantido; fechar o editor durante a gravação também guarda o que foi gravado.\nExportar: o app confere o espaço livre antes de começar e apaga o arquivo incompleto se a exportação falhar ou for cancelada.\nImportar: se algum arquivo não puder ser lido, o app avisa; se nenhum puder, o projeto não é criado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A project that will not open: it shows in the library with Recover (rebuilds the project from the media that is left) and Delete buttons.\nCaptions: the Cancel button stops the recognition; if it takes too long it stops by itself.\nVoice-over: if a call or another app interrupts the recording, what was recorded is kept; closing the editor during a recording also keeps it.\nExport: the app checks the free space before it starts and deletes the incomplete file if the export fails or is cancelled.\nImport: if a file cannot be read the app says so; if none can be read, the project is not created."
           }
         }
       }
     },
-    "Projeto recuperado": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recovered project"
+    "Projeto recuperado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovered project"
           }
         }
       }
     },
-    "Projeto “%@” importado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Project “%@” imported."
+    "Projeto “%@” importado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project “%@” imported."
           }
         }
       }
     },
-    "Projeto “%@” recuperado a partir das mídias.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Project “%@” recovered from its media."
+    "Projeto “%@” recuperado a partir das mídias." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project “%@” recovered from its media."
           }
         }
       }
     },
-    "Projetos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Projects"
+    "Projetos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projects"
           }
         }
       }
     },
-    "Próximo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next"
+    "Próximo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
           }
         }
       }
     },
-    "Próximo marcador": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Next marker"
+    "Próximo marcador" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next marker"
           }
         }
       }
     },
-    "Pular": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skip"
+    "Pular" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
           }
         }
       }
     },
-    "Pulsar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pulse"
+    "Pulsar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulse"
           }
         }
       }
     },
-    "Pôster": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Poster"
+    "Pôster" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poster"
           }
         }
       }
     },
-    "Quadrinhos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comic"
+    "Quadrinhos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comic"
           }
         }
       }
     },
-    "Quadro-chave": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keyframe"
+    "Quadro-chave" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keyframe"
           }
         }
       }
     },
-    "Quadros por segundo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frames per second"
+    "Quadros por segundo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frames per second"
           }
         }
       }
     },
-    "Quente": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Warm"
+    "Quente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm"
           }
         }
       }
     },
-    "Quicar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bounce"
+    "Quicar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bounce"
           }
         }
       }
     },
-    "Raio X": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "X-ray"
+    "Raio X" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "X-ray"
           }
         }
       }
     },
-    "Realces": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Highlights"
+    "Realces" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlights"
           }
         }
       }
     },
-    "Reconhecimento de fala sem permissão. Ative em Ajustes.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Speech recognition access is off. Turn it on in Settings."
+    "Reconhecimento de fala sem permissão. Ative em Ajustes." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speech recognition access is off. Turn it on in Settings."
           }
         }
       }
     },
-    "Recortar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crop"
+    "Recortar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crop"
           }
         }
       }
     },
-    "Recuperar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recover"
+    "Recuperar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recover"
           }
         }
       }
     },
-    "Redefinir": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reset"
+    "Redefinir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset"
           }
         }
       }
     },
-    "Redemoinho": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Whirl"
+    "Redemoinho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whirl"
           }
         }
       }
     },
-    "Reduzir ruído": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reduce noise"
+    "Reduzir ruído" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reduce noise"
           }
         }
       }
     },
-    "Refazer": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Redo"
+    "Refazer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redo"
           }
         }
       }
     },
-    "Remover": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove"
+    "Remover" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
           }
         }
       }
     },
-    "Remover cor": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove colour"
+    "Remover cor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove colour"
           }
         }
       }
     },
-    "Remover fundo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove background"
+    "Remover fundo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove background"
           }
         }
       }
     },
-    "Remover keyframe": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove keyframe"
+    "Remover keyframe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove keyframe"
           }
         }
       }
     },
-    "Renomear": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rename"
+    "Renomear" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
           }
         }
       }
     },
-    "Renomear projeto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rename project"
+    "Renomear projeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename project"
           }
         }
       }
     },
-    "Resolução": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resolution"
+    "Resolução" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolution"
           }
         }
       }
     },
-    "Retrô": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retro"
+    "Retrô" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retro"
           }
         }
       }
     },
-    "Retângulo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rectangle"
+    "Retângulo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle"
           }
         }
       }
     },
-    "Robô": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Robot"
+    "Robô" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Robot"
           }
         }
       }
     },
-    "Rotação": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rotation"
+    "Rotação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rotation"
           }
         }
       }
     },
-    "Salvar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save"
+    "Salvar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
           }
         }
       }
     },
-    "Salvar na galeria": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save to gallery"
+    "Salvar na galeria" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to gallery"
           }
         }
       }
     },
-    "Salvar na galeria ou compartilhar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save to library or share"
+    "Salvar na galeria ou compartilhar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to library or share"
           }
         }
       }
     },
-    "Salvo na galeria.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved to the gallery."
+    "Salvo na galeria." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved to the gallery."
           }
         }
       }
     },
-    "Salvo também em Arquivos > No Meu iPhone > OpenCut > Exports.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Also saved in Files > On My iPhone > OpenCut > Exports."
+    "Salvo também em Arquivos > No Meu iPhone > OpenCut > Exports." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also saved in Files > On My iPhone > OpenCut > Exports."
           }
         }
       }
     },
-    "Salão": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hall"
+    "Salão" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hall"
           }
         }
       }
     },
-    "Saturação": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saturation"
+    "Saturação" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saturation"
           }
         }
       }
     },
-    "Saída": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Out"
+    "Saída" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Out"
           }
         }
       }
     },
-    "Se algo der errado": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If something goes wrong"
+    "Se algo der errado" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If something goes wrong"
           }
         }
       }
     },
-    "Selecionar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select"
+    "Selecionar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select"
           }
         }
       }
     },
-    "Selecione um clipe de vídeo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select a video clip."
+    "Selecione um clipe de vídeo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a video clip."
           }
         }
       }
     },
-    "Selecione um clipe, texto ou sticker.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Select a clip, text or sticker."
+    "Selecione um clipe, texto ou sticker." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a clip, text or sticker."
           }
         }
       }
     },
-    "Sem conta, sem servidor e sem enviar nada. Seus vídeos nunca saem do aparelho.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No account, no server and nothing uploaded. Your videos never leave the device."
+    "Sem conta, sem servidor e sem enviar nada. Seus vídeos nunca saem do aparelho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account, no server and nothing uploaded. Your videos never leave the device."
           }
         }
       }
     },
-    "Sem espaço para exportar: são necessários cerca de %@ livres e há %@. Libere espaço e tente de novo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not enough space to export: about %@ free is needed and there is %@. Free some space and try again."
+    "Sem espaço para exportar: são necessários cerca de %@ livres e há %@. Libere espaço e tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough space to export: about %@ free is needed and there is %@. Free some space and try again."
           }
         }
       }
     },
-    "Sem mais marcadores.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No more markers."
+    "Sem mais marcadores." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No more markers."
           }
         }
       }
     },
-    "Sem permissão para o microfone. Ative em Ajustes > OpenCut.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No microphone permission. Turn it on in Settings > OpenCut."
+    "Sem permissão para o microfone. Ative em Ajustes > OpenCut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No microphone permission. Turn it on in Settings > OpenCut."
           }
         }
       }
     },
-    "Sem permissão para reconhecimento de fala. Ative em Ajustes > OpenCut.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No speech recognition permission. Turn it on in Settings > OpenCut."
+    "Sem permissão para reconhecimento de fala. Ative em Ajustes > OpenCut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No speech recognition permission. Turn it on in Settings > OpenCut."
           }
         }
       }
     },
-    "Sem permissão para salvar na galeria. Ative em Ajustes > OpenCut > Fotos.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No permission to save to the gallery. Turn it on in Settings > OpenCut > Photos."
+    "Sem permissão para salvar na galeria. Ative em Ajustes > OpenCut > Fotos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No permission to save to the gallery. Turn it on in Settings > OpenCut > Photos."
           }
         }
       }
     },
-    "Sem som": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No sound"
+    "Sem som" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sound"
           }
         }
       }
     },
-    "Silenciar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mute"
+    "Silenciar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute"
           }
         }
       }
     },
-    "Simples": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Simple"
+    "Simples" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simple"
           }
         }
       }
     },
-    "Sobrepor": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overlay"
+    "Sobrepor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overlay"
           }
         }
       }
     },
-    "Sobreposições, textos e stickers ficam em camadas acima da trilha principal. Quanto mais alta a camada, mais à frente ela aparece.\nSegure um bloco e arraste para cima ou para baixo para mudar de camada, ou use os botões Camada acima e Camada abaixo.\nItens que se sobrepõem no tempo nunca dividem a mesma camada.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overlays, texts and stickers sit on layers above the main track. The higher the layer, the closer to the front it is drawn.\nPress and drag a block up or down to change layer, or use the Layer up and Layer down buttons.\nItems that overlap in time never share a layer."
+    "Sobreposições, textos e stickers ficam em camadas acima da trilha principal. Quanto mais alta a camada, mais à frente ela aparece.\nSegure um bloco e arraste para cima ou para baixo para mudar de camada, ou use os botões Camada acima e Camada abaixo.\nItens que se sobrepõem no tempo nunca dividem a mesma camada." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overlays, texts and stickers sit on layers above the main track. The higher the layer, the closer to the front it is drawn.\nPress and drag a block up or down to change layer, or use the Layer up and Layer down buttons.\nItems that overlap in time never share a layer."
           }
         }
       }
     },
-    "Som": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sound"
+    "Som" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound"
           }
         }
       }
     },
-    "Somar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add"
+    "Somar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
           }
         }
       }
     },
-    "Sombra": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shadow"
+    "Sombra" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shadow"
           }
         }
       }
     },
-    "Sombras": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shadows"
+    "Sombras" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shadows"
           }
         }
       }
     },
-    "Suavidade": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Softness"
+    "Suavidade" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Softness"
           }
         }
       }
     },
-    "Suavização": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Feathering"
+    "Suavização" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feathering"
           }
         }
       }
     },
-    "Subexpor": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Underexpose"
+    "Subexpor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Underexpose"
           }
         }
       }
     },
-    "Substituir": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Replace"
+    "Substituir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace"
           }
         }
       }
     },
-    "Sumir gradualmente": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fade out"
+    "Sumir gradualmente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fade out"
           }
         }
       }
     },
-    "Superexpor": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Overexpose"
+    "Superexpor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overexpose"
           }
         }
       }
     },
-    "Sépia": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sepia"
+    "Sépia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sepia"
           }
         }
       }
     },
-    "Tamanho": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Size"
+    "Tamanho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size"
           }
         }
       }
     },
-    "Tela": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Screen"
+    "Tela" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen"
           }
         }
       }
     },
-    "Telefone": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telephone"
+    "Telefone" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telephone"
           }
         }
       }
     },
-    "Temperatura": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Temperature"
+    "Temperatura" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperature"
           }
         }
       }
     },
-    "Texto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text"
+    "Texto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
           }
         }
       }
     },
-    "Texto adiciona um texto no ponto de reprodução; toque em Editar para mudar o conteúdo, a fonte, as cores e o estilo. Stickers são emojis que se comportam como texto.\nLegendas cria legendas automáticas com o reconhecimento de fala do próprio aparelho. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text adds a text at the playhead; tap Edit to change the content, font, colours and style. Stickers are emojis that behave like text.\nCaptions creates automatic captions with the device's own speech recognition. If the language has no model on the device, the app says so and does not use the internet."
+    "Texto adiciona um texto no ponto de reprodução; toque em Editar para mudar o conteúdo, a fonte, as cores e o estilo. Stickers são emojis que se comportam como texto.\nLegendas cria legendas automáticas com o reconhecimento de fala do próprio aparelho. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text adds a text at the playhead; tap Edit to change the content, font, colours and style. Stickers are emojis that behave like text.\nCaptions creates automatic captions with the device's own speech recognition. If the language has no model on the device, the app says so and does not use the internet."
           }
         }
       }
     },
-    "Texto e legendas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text and captions"
+    "Texto e legendas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text and captions"
           }
         }
       }
     },
-    "Texto para fala": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text to speech"
+    "Texto para fala" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text to speech"
           }
         }
       }
     },
-    "Topo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Top"
+    "Topo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top"
           }
         }
       }
     },
-    "Toque em Novo projeto e escolha vídeos e fotos da galeria, ou use Vazio e adicione depois pelo botão + da linha do tempo.\nTudo fica salvo automaticamente no aparelho. Nada é enviado para a internet.\nO botão Continuar, na biblioteca, abre o último projeto que você editou.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap New project and pick videos and photos from your library, or use Empty and add them later with the + button on the timeline.\nEverything is saved automatically on your device. Nothing is sent to the internet.\nThe Continue button in the library opens the project you edited last."
+    "Toque em Novo projeto e escolha vídeos e fotos da galeria, ou use Vazio e adicione depois pelo botão + da linha do tempo.\nTudo fica salvo automaticamente no aparelho. Nada é enviado para a internet.\nO botão Continuar, na biblioteca, abre o último projeto que você editou." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap New project and pick videos and photos from your library, or use Empty and add them later with the + button on the timeline.\nEverything is saved automatically on your device. Nothing is sent to the internet.\nThe Continue button in the library opens the project you edited last."
           }
         }
       }
     },
-    "Toque em Novo projeto para começar. Nada sai do seu aparelho: importação, edição, legendas e exportação acontecem aqui.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap New project to start. Nothing leaves your device: import, editing, captions and export all happen here."
+    "Toque em Novo projeto para começar. Nada sai do seu aparelho: importação, edição, legendas e exportação acontecem aqui." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap New project to start. Nothing leaves your device: import, editing, captions and export all happen here."
           }
         }
       }
     },
-    "Toque em Áudio para adicionar música ou narração": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap Audio to add music or a voice-over"
+    "Toque em Áudio para adicionar música ou narração" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Audio to add music or a voice-over"
           }
         }
       }
     },
-    "Transferência": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Transfer"
+    "Transferência" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer"
           }
         }
       }
     },
-    "Transformar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Transform"
+    "Transformar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transform"
           }
         }
       }
     },
-    "Transição": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Transition"
+    "Transição" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transition"
           }
         }
       }
     },
-    "Tremor": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shake"
+    "Tremor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shake"
           }
         }
       }
     },
-    "Térmico": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thermal"
+    "Térmico" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thermal"
           }
         }
       }
     },
-    "Vazio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empty"
+    "Vazio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty"
           }
         }
       }
     },
-    "Velocidade": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Speed"
+    "Velocidade" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed"
           }
         }
       }
     },
-    "Ver o tour de novo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See the tour again"
+    "Ver o tour de novo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the tour again"
           }
         }
       }
     },
-    "Vibração": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vibrance"
+    "Vibração" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrance"
           }
         }
       }
     },
-    "Vinheta": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vignette"
+    "Vinheta" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vignette"
           }
         }
       }
     },
-    "Virar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Flip"
+    "Virar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flip"
           }
         }
       }
     },
-    "Visual do primeiro item copiado para os outros.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Look of the first item copied to the others."
+    "Visual do primeiro item copiado para os outros." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look of the first item copied to the others."
           }
         }
       }
     },
-    "Vivo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vivid"
+    "Vivo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vivid"
           }
         }
       }
     },
-    "Voz": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voice"
+    "Voz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice"
           }
         }
       }
     },
-    "Voz e ruído": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voice and noise"
+    "Voz e ruído" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice and noise"
           }
         }
       }
     },
-    "Vídeo pronto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Video ready"
+    "Vídeo pronto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video ready"
           }
         }
       }
     },
-    "Áudio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Audio"
+    "Áudio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio"
           }
         }
       }
     },
-    "Áudio pronto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Audio ready"
+    "Áudio pronto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio ready"
           }
         }
       }
     },
-    "Ímã": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Snap"
+    "Ímã" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snap"
+          }
+        }
+      }
+    },
+    "Excluir e fechar espaço" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete and close gap"
+          }
+        }
+      }
+    },
+    "Exportar SRT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export SRT"
+          }
+        }
+      }
+    },
+    "Importar SRT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import SRT"
+          }
+        }
+      }
+    },
+    "Inserir vazio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insert gap"
+          }
+        }
+      }
+    },
+    "Linear" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linear"
+          }
+        }
+      }
+    },
+    "Nenhuma legenda encontrada no arquivo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No captions found in the file."
+          }
+        }
+      }
+    },
+    "Não há legendas para exportar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no captions to export."
+          }
+        }
+      }
+    },
+    "Salto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold"
+          }
+        }
+      }
+    },
+    "Suave" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smooth"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

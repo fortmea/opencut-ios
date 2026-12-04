@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 // MARK: - Bindings to the selection
 
@@ -590,7 +591,26 @@ private struct TransformPanel: View {
                     }
                 }
                 .font(.footnote)
+                if let easing = model.keyframeEasingAtPlayhead {
+                    Picker("Suavização", selection: Binding(get: { easing }, set: { model.setKeyframeEasing($0) })) {
+                        ForEach(KeyframeEasing.allCases, id: \.self) { Text($0.label).tag($0) }
+                    }
+                    .font(.footnote)
+                    .accessibilityIdentifier("keyframe-easing")
+                }
             }
+        }
+    }
+}
+
+extension KeyframeEasing {
+    var label: LocalizedStringKey {
+        switch self {
+        case .easeInOut: "Suave"
+        case .linear: "Linear"
+        case .easeIn: "Acelera"
+        case .easeOut: "Desacelera"
+        case .hold: "Salto"
         }
     }
 }
@@ -802,6 +822,8 @@ private struct MaskPanel: View {
 private struct CaptionsPanel: View {
     let model: EditorModel
     @State private var language = Locale.current.identifier.hasPrefix("pt") ? "pt-BR" : "en-US"
+    @State private var srtURL: URL?
+    @State private var importing = false
 
     var body: some View {
         PanelContainer(title: "Legendas automáticas", model: model) {
@@ -820,12 +842,31 @@ private struct CaptionsPanel: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
+                HStack {
+                    Button("Importar SRT") { importing = true }
+                        .accessibilityIdentifier("captions-import-srt")
+                    Spacer()
+                    if !model.project.captionCues.isEmpty {
+                        Button("Exportar SRT") { srtURL = model.exportCaptionsSRT() }
+                            .accessibilityIdentifier("captions-export-srt")
+                    }
+                }
+                .font(.footnote)
                 if model.project.overlays.contains(where: { $0.text?.isCaption == true }) {
                     Button("Apagar legendas", role: .destructive) {
                         model.edit { $0.overlays.removeAll { $0.text?.isCaption == true } }
                     }
                     .font(.footnote)
                 }
+            }
+        }
+        .sheet(isPresented: Binding(get: { srtURL != nil }, set: { if !$0 { srtURL = nil } })) {
+            if let srtURL { ShareSheet(url: srtURL) }
+        }
+        .sheet(isPresented: $importing) {
+            DocumentPicker(types: [UTType(filenameExtension: "srt") ?? .plainText, .plainText]) { urls in
+                importing = false
+                if let url = urls.first { model.importCaptionsSRT(from: url) }
             }
         }
     }

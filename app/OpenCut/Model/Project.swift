@@ -60,6 +60,16 @@ struct Keyframe: Codable, Sendable, Hashable, Identifiable {
     var time: Double
     var transform: Transform
     var opacity: Double
+    /// How the item moves from this keyframe to the next one. Nil (projects saved before easing
+    /// existed) means `.easeInOut`.
+    var easing: KeyframeEasing?
+
+    var effectiveEasing: KeyframeEasing { easing ?? .easeInOut }
+}
+
+/// The curve of the segment that starts at a keyframe.
+enum KeyframeEasing: String, Codable, Sendable, CaseIterable {
+    case easeInOut, linear, easeIn, easeOut, hold
 }
 
 enum AnimationKind: String, Codable, Sendable, CaseIterable {
@@ -260,11 +270,24 @@ struct Clip: Codable, Sendable, Hashable, Identifiable, VisualItem {
     var keyframes: [Keyframe] = []
     /// ClipTransition into the next clip on the main track.
     var transitionOut: ClipTransition?
+    /// A gap on the main track: empty time that shows the canvas background. Nil on ordinary clips
+    /// (and in projects saved before gaps existed).
+    var isGap: Bool?
 
     /// Time on the timeline.
     var duration: Double { sourceDuration / speed }
 
     var isPhoto: Bool { media.kind == .photo }
+
+    var isGapClip: Bool { isGap == true }
+
+    /// An empty stretch of `duration` seconds for the main track. It has no media file.
+    static func gap(duration: Double) -> Clip {
+        var clip = Clip(media: MediaRef(fileName: "", kind: .photo, width: 0, height: 0, duration: 0, hasAudio: false),
+                        sourceDuration: max(Timeline.minimumDuration, duration))
+        clip.isGap = true
+        return clip
+    }
 
     /// The source range cut into parts that each play at one speed. Without a curve, one part.
     var speedSlices: [(length: Double, speed: Double)] {

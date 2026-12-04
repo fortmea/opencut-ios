@@ -16,7 +16,7 @@ pt: /guide/text/
 
 <img class="shot" src="{{ '/assets/shots/panel-text-en.png' | relative_url }}" alt="panel-text">
 
-**Captions** creates automatic captions with the **device's own** speech recognition. If the language has no model on the device, the app says so and does not use the internet. You can edit each caption afterwards, like any text.
+**Captions** creates automatic captions with the **device's own** speech recognition. If the language has no model on the device, the app says so and does not use the internet. In the captions panel, **Export SRT** shares the captions as an `.srt` file and **Import SRT** replaces the current captions with those of an `.srt` file. You can edit each caption afterwards, like any text.
 
 
 </div>

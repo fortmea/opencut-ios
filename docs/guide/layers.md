@@ -28,7 +28,7 @@ Com um item selecionado, **arraste** a imagem para mover, **pince** para mudar o
 
 <video controls muted loop playsinline preload="metadata" src="{{ '/assets/video/preview.mp4' | relative_url }}" title="Mover, pinçar e girar na imagem"></video>
 
-O **losango** cria um keyframe no ponto de reprodução: mova, redimensione ou mude a opacidade em outro ponto e o item é animado entre eles.
+O **losango** cria um keyframe no ponto de reprodução: mova, redimensione ou mude a opacidade em outro ponto e o item é animado entre eles. Com o cursor sobre um keyframe, o painel **Transformar** mostra a **Suavização** do trecho que começa nele: Suave, Linear, Acelera, Desacelera ou Salto (sem transição).
 
 Os gestos na imagem só agem sobre o item selecionado **enquanto o cursor está dentro dele**; fora do item, o losango e os gestos ficam desativados.
 
