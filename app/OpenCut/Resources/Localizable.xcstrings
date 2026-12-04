@@ -951,6 +951,26 @@
         }
       }
     },
+    "Grupos de clipes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clip groups"
+          }
+        }
+      }
+    },
+    "Agrupar junta dois ou mais clipes seguidos da trilha principal num só: toque em Selecionar, marque os clipes e toque em Agrupar. O grupo tem o mesmo tamanho e continua no mesmo lugar.\nCom o grupo selecionado, Filtros, Ajustar, Efeitos, Animação, Transformar, keyframes, Máscara, Volume e Transição valem para o grupo inteiro, como num clipe só.\nAbrir grupo mostra só os clipes de dentro, e todas as ferramentas de clipe funcionam ali; Desfazer vale só para o que você fez dentro do grupo. Sair do grupo volta ao projeto, e tudo o que foi feito dentro vira um único passo de desfazer.\nDesagrupar devolve os clipes (o visual do próprio grupo é descartado). Dividir, Cortar, Velocidade e Substituir não valem para o grupo fechado; abra-o para editar. Textos, sobreposições e áudio não entram no grupo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group joins two or more adjacent main-track clips into one: tap Select, mark the clips and tap Group. The group keeps the same length and stays in the same place.\nWith the group selected, Filters, Adjust, Effects, Animation, Transform, keyframes, Mask, Volume and Transition apply to the whole group, as on a single clip.\nOpen group shows only the clips inside, and every clip tool works there; Undo only covers what you did inside the group. Exit group goes back to the project, and everything done inside becomes one single undo step.\nUngroup gives the clips back (the group's own look is discarded). Split, Trim, Speed and Replace do not apply to a closed group; open it to edit. Texts, overlays and audio cannot go inside a group."
+          }
+        }
+      }
+    },
     "Cortar fim" : {
       "localizations" : {
         "en" : {

@@ -46,4 +46,17 @@ Com um clipe selecionado, a barra de ferramentas mostra tudo o que dá para faze
 <img class="shot" src="{{ '/assets/shots/multiselect-pt.png' | relative_url }}" alt="multiselect">
 
 
+### Grupos de clipes
+
+Agrupar junta dois ou mais clipes seguidos da trilha principal num só. Toque em **Selecionar**, marque os clipes e toque em **Agrupar**; o grupo tem o mesmo tamanho e continua no mesmo lugar.
+
+| Ferramenta | O que faz |
+|---|---|
+| Agrupar | Junta os clipes marcados (seguidos, da trilha principal) num grupo |
+| Abrir grupo | Mostra só os clipes de dentro; todas as ferramentas de clipe funcionam ali e Desfazer vale só para o que foi feito dentro |
+| Sair do grupo | Volta ao projeto; tudo o que foi feito dentro vira um único passo de desfazer |
+| Desagrupar | Devolve os clipes; o visual do próprio grupo (filtro, efeitos, animação, keyframes) é descartado |
+
+Com o grupo selecionado, Filtros, Ajustar, Efeitos, Animação, Transformar, keyframes, Máscara, Volume e Transição valem para o grupo inteiro. Dividir, Cortar, Velocidade e Substituir não valem para o grupo fechado: abra-o para editar. Textos, sobreposições e áudio não entram no grupo, e não é possível agrupar dentro de um grupo.
+
 </div>
