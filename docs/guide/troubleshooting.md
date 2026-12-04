@@ -26,5 +26,17 @@ en_url: /en/guide/troubleshooting/
 
 **Quero começar de novo.** Exclua o projeto na biblioteca (segure o cartão). As mídias copiadas para ele são apagadas; os originais na galeria não mudam.
 
+**Um projeto aparece como “Projeto que não abre”.** O arquivo do projeto está danificado (e a cópia de segurança também), ou sumiu. **Recuperar** refaz o projeto a partir das mídias que sobraram na pasta: elas viram clipes na trilha principal, em ordem de nome, e o arquivo danificado fica guardado ao lado. **Excluir** apaga a pasta e libera o espaço. Um projeto criado por uma versão mais nova do OpenCut só pode ser excluído; atualize o app para abri-lo.
+
+**As legendas demoram ou travam.** Toque em **Cancelar** na tela de espera. Se o reconhecimento não responder, ele para sozinho depois de um tempo proporcional ao tamanho do projeto e o app avisa.
+
+**A narração foi interrompida por uma ligação.** O trecho gravado até ali é mantido e entra como narração no ponto em que a gravação começou. Fechar o editor durante a gravação também guarda o que foi gravado.
+
+**A exportação diz que não há espaço.** O app estima o tamanho do arquivo antes de começar. Libere espaço no aparelho ou escolha uma resolução menor. Se uma exportação falhar ou for cancelada, o arquivo incompleto é apagado.
+
+**Algumas mídias não foram importadas.** Ao escolher da galeria, o app avisa quantos arquivos não puderam ser lidos (por exemplo, formatos que o iOS não entrega como vídeo ou foto). Se nenhum puder ser lido, o projeto não é criado. Tente importar pelo botão **Arquivos**.
+
+**Exportar o projeto avisa que faltam arquivos.** Mídias que o projeto usa mas que não estão mais na pasta ficam de fora do pacote; o aviso diz quantas. O pacote temporário é apagado depois que a folha de compartilhamento fecha.
+
 
 </div>

@@ -18,15 +18,31 @@ struct PickedFile: Transferable, Sendable {
         return PickedFile(url: target)
     }
 
-    /// Loads picked items in order; items that fail are skipped.
-    static func load(_ items: [PhotosPickerItem]) async -> [URL] {
-        var urls: [URL] = []
-        for item in items {
-            if let file = try? await item.loadTransferable(type: PickedFile.self) {
-                urls.append(file.url)
-            }
+    /// Loads picked items in order; items that fail are skipped and counted.
+    static func load(_ items: [PhotosPickerItem]) async -> PickResult {
+        await PickResult.load(items) { item in
+            try? await item.loadTransferable(type: PickedFile.self)?.url
         }
-        return urls
+    }
+}
+
+/// What came out of loading picked items: the files, and how many items could not be loaded.
+struct PickResult: Sendable, Equatable {
+    var urls: [URL] = []
+    var failures = 0
+
+    /// Loads `items` in order with `loader` (nil means it failed).
+    static func load<Item>(_ items: [Item], using loader: (Item) async -> URL?) async -> PickResult {
+        var result = PickResult()
+        for item in items {
+            if let url = await loader(item) { result.urls.append(url) } else { result.failures += 1 }
+        }
+        return result
+    }
+
+    /// The message for items that were skipped, nil when none were.
+    static func skippedMessage(_ count: Int) -> String? {
+        count > 0 ? String(localized: "\(count) arquivo(s) não puderam ser importados.") : nil
     }
 }
 
@@ -34,8 +50,13 @@ struct PickedFile: Transferable, Sendable {
 struct ShareSheet: UIViewControllerRepresentable {
     let url: URL
 
+    /// Called when the sheet closes, whatever the user chose.
+    var onFinish: () -> Void = {}
+
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        controller.completionWithItemsHandler = { _, _, _, _ in onFinish() }
+        return controller
     }
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
@@ -56,6 +77,7 @@ struct ProjectsView: View {
     @State private var sharedPackage: SharedPackage?
     @State private var showHelp = false
     @State private var showTour = false
+    @State private var deletingUnreadable: UnreadableProject?
 
     private let columns = [GridItem(.adaptive(minimum: 150, maximum: 240), spacing: 14)]
 
@@ -97,6 +119,9 @@ struct ProjectsView: View {
                             .font(.footnote)
                             .foregroundStyle(.orange)
                     }
+                    ForEach(store.unreadable) { item in
+                        UnreadableRow(item: item, recover: { recover(item) }, delete: { deletingUnreadable = item })
+                    }
                 }
                 .padding(20)
             }
@@ -119,16 +144,36 @@ struct ProjectsView: View {
                 TextField("Nome", text: $newName)
                 Button("Cancelar", role: .cancel) {}
                 Button("Salvar") {
-                    if let renaming { store.rename(renaming.id, to: newName) }
+                    if let renaming {
+                        do { try store.rename(renaming.id, to: newName) } catch {
+                            message = String(localized: "Não foi possível renomear: \(error.localizedDescription)")
+                        }
+                    }
                 }
             }
             .confirmationDialog("Excluir este projeto?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                                 titleVisibility: .visible) {
                 Button("Excluir", role: .destructive) {
-                    if let deleting { store.delete(deleting.id) }
+                    if let deleting {
+                        do { try store.delete(deleting.id) } catch {
+                            message = String(localized: "Não foi possível excluir: \(error.localizedDescription)")
+                        }
+                    }
                 }
             } message: {
                 Text("O projeto e as mídias copiadas para ele serão apagados. Os originais na galeria não mudam.")
+            }
+            .confirmationDialog("Excluir este projeto danificado?", isPresented: Binding(get: { deletingUnreadable != nil }, set: { if !$0 { deletingUnreadable = nil } }),
+                                titleVisibility: .visible) {
+                Button("Excluir", role: .destructive) {
+                    if let item = deletingUnreadable {
+                        do { try store.deleteUnreadable(item) } catch {
+                            message = String(localized: "Não foi possível excluir: \(error.localizedDescription)")
+                        }
+                    }
+                }
+            } message: {
+                Text("A pasta do projeto e as mídias dela serão apagadas. Isso não pode ser desfeito.")
             }
             .overlay {
                 if preparing {
@@ -153,8 +198,8 @@ struct ProjectsView: View {
                     message = error.localizedDescription
                 }
             }
-            .sheet(item: $sharedPackage) { package in
-                ShareSheet(url: package.url)
+            .sheet(item: $sharedPackage, onDismiss: { ProjectStore.cleanTemporaryFiles() }) { package in
+                ShareSheet(url: package.url, onFinish: { ProjectStore.discardExport(package.url) })
             }
             .toast($message)
             #if DEBUG
@@ -274,7 +319,11 @@ struct ProjectsView: View {
         }
         Button {
             do {
-                sharedPackage = SharedPackage(url: try store.exportPackage(summary.id))
+                let export = try store.exportPackageReport(summary.id)
+                if !export.missing.isEmpty {
+                    message = String(localized: "\(export.missing.count) arquivo(s) de mídia não foram encontrados e ficaram fora do pacote.")
+                }
+                sharedPackage = SharedPackage(url: export.url)
             } catch {
                 message = error.localizedDescription
             }
@@ -296,23 +345,97 @@ struct ProjectsView: View {
         }
     }
 
+    private func recover(_ item: UnreadableProject) {
+        Task {
+            preparing = true
+            defer { preparing = false }
+            do {
+                let project = try await store.recover(item)
+                message = String(localized: "Projeto “\(project.name)” recuperado a partir das mídias.")
+            } catch {
+                message = String(localized: "Não foi possível recuperar: \(error.localizedDescription)")
+            }
+        }
+    }
+
     private func createProject(with items: [PhotosPickerItem]) async {
+        var skipped = 0
+        var urls: [URL] = []
+        if !items.isEmpty {
+            preparing = true
+            let picked = await PickedFile.load(items)
+            urls = picked.urls
+            skipped = picked.failures
+            // Nothing could be read: no project is made, and the user is told why.
+            if urls.isEmpty {
+                preparing = false
+                message = PickResult.skippedMessage(skipped)
+                return
+            }
+        }
         do {
             let project = try store.create()
             let model = EditorModel(project: project, store: store)
-            if !items.isEmpty {
-                preparing = true
-                let urls = await PickedFile.load(items)
+            if !urls.isEmpty {
                 let refs = await model.importMedia(urls, move: true)
+                if refs.isEmpty {
+                    // Every file was of a kind the app cannot use: do not leave an empty project behind.
+                    model.close()
+                    try? store.delete(project.id)
+                    preparing = false
+                    message = model.toast ?? PickResult.skippedMessage(urls.count)
+                    return
+                }
+                skipped += urls.count - refs.count
                 model.addToMainTrack(refs)
                 model.selection = nil
                 preparing = false
             }
+            if let note = PickResult.skippedMessage(skipped) { model.toast = note }
             editor = model
         } catch {
             preparing = false
             message = error.localizedDescription
         }
+    }
+}
+
+/// A project folder that cannot be opened, with what can be done about it.
+private struct UnreadableRow: View {
+    let item: UnreadableProject
+    let recover: () -> Void
+    let delete: () -> Void
+
+    private var reason: LocalizedStringKey {
+        switch item.reason {
+        case .damaged: "O arquivo do projeto está danificado."
+        case .missingFile: "O arquivo do projeto sumiu; só restaram as mídias."
+        case .newer: "Criado por uma versão mais nova do OpenCut. Atualize o app para abri-lo."
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Projeto que não abre", systemImage: "exclamationmark.triangle.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.orange)
+            Text(reason).font(.footnote).foregroundStyle(.secondary)
+            HStack {
+                if item.canRecover {
+                    Button("Recuperar", action: recover)
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("unreadable-recover")
+                }
+                Button("Excluir", role: .destructive, action: delete)
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("unreadable-delete")
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.raised))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("unreadable-\(item.folderName)")
     }
 }
 

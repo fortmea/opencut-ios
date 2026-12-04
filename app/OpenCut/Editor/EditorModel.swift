@@ -19,7 +19,7 @@ final class EditorModel {
     let store: ProjectStore
     let preview: PreviewPlayer
     let exporter: Exporter
-    let recorder = VoiceRecorder()
+    let recorder: VoiceRecorder
     let permissions: any PermissionProvider
 
     private(set) var project: Project
@@ -62,15 +62,37 @@ final class EditorModel {
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private var recordingStart: Double = 0
 
-    init(project: Project, store: ProjectStore, permissions: any PermissionProvider = LivePermissions()) {
+    /// Makes the preview copies of large videos, one at a time.
+    @ObservationIgnored private var proxyQueue: ProxyQueue?
+    /// The caption recognition in progress, so the busy overlay can cancel it.
+    @ObservationIgnored private var captionTask: Task<Void, Never>?
+    private(set) var busyCancellable = false
+
+    init(project: Project, store: ProjectStore, permissions: any PermissionProvider = LivePermissions(),
+         proxyGenerator: ProxyQueue.Generator? = nil, recorder: VoiceRecorder = VoiceRecorder()) {
         self.project = project
         self.store = store
         self.permissions = permissions
+        self.recorder = recorder
         let folder = store.mediaFolder(for: project.id)
         let resolver: (String) -> URL = { name in folder.appendingPathComponent(name) }
         // The preview reads lighter proxies of large videos; exports read the originals.
         preview = PreviewPlayer(mediaURL: { name in MediaProxy.previewURL(for: resolver(name)) })
         exporter = Exporter(mediaURL: resolver, exportsFolder: store.exportsFolder)
+        proxyQueue = ProxyQueue(folder: folder, generator: proxyGenerator ?? { try await MediaProxy.generate(for: $0) }) { [weak self] failures in
+            guard let self else { return }
+            self.preview.schedule(self.project, delay: .zero)
+            if failures > 0 {
+                self.toast = String(localized: "Não foi possível criar a cópia leve de \(failures) vídeo(s); a prévia usa o original.")
+            }
+        }
+        recorder.onInterrupted = { [weak self] take in
+            guard let self else { return }
+            Task {
+                await self.importVoiceTake(take)
+                self.toast = String(localized: "Gravação interrompida pelo sistema. O trecho gravado foi mantido.")
+            }
+        }
         preview.schedule(project, delay: .zero)
         makeProxies()
     }
@@ -81,14 +103,14 @@ final class EditorModel {
         let names = Set((project.allMedia + extra).filter(MediaProxy.needsProxy).map(\.fileName))
             .filter { !FileManager.default.fileExists(atPath: MediaProxy.proxyURL(for: folder.appendingPathComponent($0)).path) }
         guard !names.isEmpty else { return }
-        Task { [weak self] in
-            for name in names {
-                try? await MediaProxy.generate(for: folder.appendingPathComponent(name))
-            }
-            guard let self else { return }
-            self.preview.schedule(self.project, delay: .zero)
-        }
+        proxyQueue?.enqueue(names.sorted())
     }
+
+    /// Names whose proxy is being made or waits for its turn (tests).
+    var proxiesInFlight: Set<String> { proxyQueue?.inFlightNames ?? [] }
+
+    /// Waits for the proxy queue to empty (tests).
+    func waitForProxies() async { await proxyQueue?.waitUntilIdle() }
 
     var time: Double { preview.currentTime }
     var duration: Double { Timeline.duration(of: project) }
@@ -189,7 +211,18 @@ final class EditorModel {
         saveTask?.cancel()
         preview.pause()
         exporter.cancel()
-        _ = recorder.stop()
+        proxyQueue?.cancel()
+        captionTask?.cancel()
+        TimelineMediaCache.shared.removeAll()
+        if let take = recorder.stop() {
+            // A take in progress is kept: it becomes a voice-over before the project is saved and cleaned.
+            Task {
+                await importVoiceTake(take)
+                saveNow()
+                store.removeUnusedMedia(of: project)
+            }
+            return
+        }
         saveNow()
         store.removeUnusedMedia(of: project)
     }
@@ -659,8 +692,24 @@ final class EditorModel {
         if let id { selection = .overlay(id) }
     }
 
+    /// Makes captions from the project's sound. The work runs in a task the busy overlay can cancel
+    /// (`cancelBusy`) and the recogniser has a time limit, so the editor is never stuck.
     func generateCaptions(language: String) async {
-        guard !project.isEmpty else { return }
+        guard !project.isEmpty, captionTask == nil else { return }
+        let task = Task { await runCaptions(language: language) }
+        captionTask = task
+        busyCancellable = true
+        await task.value
+        busyCancellable = false
+        captionTask = nil
+    }
+
+    /// Cancels the long task the busy overlay offers to cancel (caption recognition).
+    func cancelBusy() {
+        captionTask?.cancel()
+    }
+
+    private func runCaptions(language: String) async {
         busy = "Gerando legendas no dispositivo…"
         defer { busy = nil }
         switch permissions.speechStatus() {
@@ -684,7 +733,8 @@ final class EditorModel {
             let sound = FileManager.default.temporaryDirectory.appendingPathComponent("captions-\(UUID().uuidString).m4a")
             defer { try? FileManager.default.removeItem(at: sound) }
             try await Captioner.exportSound(of: built, to: sound)
-            let words = try await Captioner.words(in: sound, locale: Locale(identifier: language))
+            try Task.checkCancellation()
+            let words = try await Captioner.words(in: sound, locale: Locale(identifier: language), audioSeconds: built.duration)
             let lines = Captioner.lines(from: words)
             guard !lines.isEmpty else { throw CaptionError.noSpeech }
             edit { project in
@@ -698,7 +748,8 @@ final class EditorModel {
             }
             toast = String(localized: "\(lines.count) legendas criadas.")
         } catch {
-            toast = error.localizedDescription
+            toast = error is CancellationError || Task.isCancelled
+                ? String(localized: "Legendas canceladas.") : error.localizedDescription
         }
     }
 
@@ -782,13 +833,7 @@ final class EditorModel {
         if recorder.isRecording {
             preview.pause()
             guard let result = recorder.stop() else { return }
-            let refs = await importMedia([result.url], move: true)
-            guard var ref = refs.first else { return }
-            ref.displayName = "Narração"
-            var id: UUID?
-            let at = recordingStart
-            edit { id = $0.addAudio(ref, role: .voiceover, at: at) }
-            if let id { selection = .audio(id) }
+            await importVoiceTake(result)
         } else {
             switch permissions.microphoneStatus() {
             case .denied:
@@ -811,6 +856,19 @@ final class EditorModel {
                 toast = error.localizedDescription
             }
         }
+    }
+
+    /// Adds a finished recording as a voice-over where the take began. Used when the user stops, when
+    /// the system interrupts the recording (a call) and when the editor closes during a take.
+    func importVoiceTake(_ take: VoiceTake) async {
+        preview.pause()
+        let refs = await importMedia([take.url], move: true)
+        guard var ref = refs.first else { return }
+        ref.displayName = "Narração"
+        var id: UUID?
+        let at = recordingStart
+        edit { id = $0.addAudio(ref, role: .voiceover, at: at) }
+        if let id { selection = .audio(id) }
     }
 
     // MARK: Transform and keyframes

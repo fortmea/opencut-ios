@@ -77,7 +77,9 @@ final class CompositionBuilder {
     }
 
     private let mediaURL: (String) -> URL
-    private var cache: [URL: Loaded] = [:]
+    private var cache = LRUCache<URL, Loaded>(maxCost: CompositionBuilder.cacheLimit)
+    /// How many loaded assets the builder keeps (a project rarely uses more media files than this at once).
+    static let cacheLimit = 48
 
     init(mediaURL: @escaping (String) -> URL) {
         self.mediaURL = mediaURL
@@ -88,13 +90,14 @@ final class CompositionBuilder {
     }
 
     private func load(_ url: URL) async throws -> Loaded {
-        if let cached = cache[url] { return cached }
+        // A cached asset whose file was purged (Caches) would fail to insert; load it again.
+        if let cached = cache.value(for: url), FileManager.default.fileExists(atPath: url.path) { return cached }
         let asset = AVURLAsset(url: url)
         let video = try await asset.loadTracks(withMediaType: .video).first
         let audio = try await asset.loadTracks(withMediaType: .audio).first
         let duration = try await asset.load(.duration)
         let loaded = Loaded(asset: asset, video: video, audio: audio, duration: duration)
-        cache[url] = loaded
+        cache.insert(loaded, cost: 1, for: url)
         return loaded
     }
 
@@ -337,14 +340,16 @@ enum BlankVideo {
     static let side = 128
     private static var ready: URL?
 
-    static func url() async throws -> URL {
-        if let ready { return ready }
-        let caches = try FileManager.default.url(for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-        let url = caches.appendingPathComponent("blank-v2.mov")
+    /// The video's file. iOS can purge Caches while the app runs, so the file is checked on every call
+    /// and written again when it is gone.
+    static func url(in caches: URL? = nil) async throws -> URL {
+        if let ready, caches == nil, FileManager.default.fileExists(atPath: ready.path) { return ready }
+        let folder = try caches ?? FileManager.default.url(for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+        let url = folder.appendingPathComponent("blank-v2.mov")
         if !FileManager.default.fileExists(atPath: url.path) {
             try await write(to: url)
         }
-        ready = url
+        if caches == nil { ready = url }
         return url
     }
 

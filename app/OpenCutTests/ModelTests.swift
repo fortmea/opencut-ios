@@ -344,7 +344,7 @@ struct ProjectCodingTests {
         store.reload()
         #expect(store.summaries.count == 2)
         #expect(try store.load(copy.id).name == "Um" + String(localized: " (cópia)"))
-        store.delete(project.id)
+        try store.delete(project.id)
         #expect(store.summaries.count == 1)
     }
 }

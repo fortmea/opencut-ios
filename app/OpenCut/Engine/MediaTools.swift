@@ -25,16 +25,21 @@ enum MediaError: LocalizedError {
 /// Copies files into a project's media folder and reads what the editor needs from them.
 enum MediaImporter {
     /// Copies (or moves) `source` into `folder` under a new unique name and probes it.
-    static func importFile(_ source: URL, into folder: URL, move: Bool = false) async throws -> MediaRef {
-        let type = UTType(filenameExtension: source.pathExtension.lowercased())
-        let kind: MediaKind
+    /// What a file is, from its extension; nil when the app cannot use it.
+    static func kind(of url: URL) -> MediaKind? {
+        let type = UTType(filenameExtension: url.pathExtension.lowercased())
         if type?.conforms(to: .movie) == true || type?.conforms(to: .video) == true {
-            kind = .video
+            return .video
         } else if type?.conforms(to: .image) == true {
-            kind = .photo
+            return .photo
         } else if type?.conforms(to: .audio) == true {
-            kind = .audio
-        } else {
+            return .audio
+        }
+        return nil
+    }
+
+    static func importFile(_ source: URL, into folder: URL, move: Bool = false) async throws -> MediaRef {
+        guard let kind = kind(of: source) else {
             throw MediaError.unsupported(source.lastPathComponent)
         }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

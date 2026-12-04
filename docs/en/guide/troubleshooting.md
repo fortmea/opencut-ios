@@ -26,5 +26,17 @@ pt: /guide/troubleshooting/
 
 **I want to start over.** Delete the project in the library (press and hold the card). The media copied into it is removed; the originals in your library do not change.
 
+**A project shows as “A project that will not open”.** The project file is damaged (and so is its backup), or it is gone. **Recover** rebuilds the project from the media left in its folder: it becomes clips on the main track, in name order, and the damaged file is kept next to it. **Delete** removes the folder and frees the space. A project made by a newer version of OpenCut can only be deleted; update the app to open it.
+
+**Captions are slow or stuck.** Tap **Cancel** on the waiting screen. If the recognition does not answer, it stops by itself after a time that depends on the project length, and the app tells you.
+
+**The voice-over was interrupted by a call.** What was recorded up to then is kept and added as a voice-over where the recording began. Closing the editor during a recording also keeps what was recorded.
+
+**The export says there is not enough space.** The app estimates the file size before it starts. Free some space on the device or choose a lower resolution. If an export fails or is cancelled, the incomplete file is deleted.
+
+**Some media was not imported.** When picking from the library, the app says how many files could not be read (for example, formats iOS does not deliver as video or photo). If none can be read, the project is not created. Try importing with the **Files** button.
+
+**Exporting the project warns that files are missing.** Media the project uses that is no longer in its folder is left out of the package; the notice says how many. The temporary package is deleted after the share sheet closes.
+
 
 </div>
