@@ -1,6 +1,67 @@
 import SwiftUI
 
-/// The multi-track timeline. The playhead stays in the middle; scrolling moves the time.
+/// State shared by the blocks and the timeline while one block is being dragged: how far the
+/// auto-scroll has moved the content, and what to show (time badge, drop row, insertion marker).
+@MainActor @Observable
+final class TimelineDragSession {
+    var active = false
+    /// Points the timeline scrolled since the drag began (the block follows the finger by it).
+    var scrollExtra: Double = 0
+    var badge: String?
+    /// Row highlighted as the drop target: -1 = new layer above, `rowCount` = new layer below.
+    var dropRow: Int?
+    /// Time of the insertion marker while reordering main clips.
+    var insertion: Double?
+    // What the last drag showed (reported to the UI tests, which cannot look while a gesture runs).
+    var seenScroll: Double = 0
+    var seenDropRow: Int?
+    var seenBadge = false
+    var seenMarker = false
+
+    @ObservationIgnored var fingerX: Double = 0
+    @ObservationIgnored var viewport: CGRect = .zero
+    @ObservationIgnored var offset: Double = 0
+
+    func begin(offset: Double) {
+        active = true
+        scrollExtra = 0
+        self.offset = offset
+        fingerX = viewport.midX
+        seenScroll = 0
+        seenDropRow = nil
+        seenBadge = false
+        seenMarker = false
+    }
+
+    func update(fingerX x: Double) { fingerX = x }
+
+    func show(badge text: String?) {
+        badge = text
+        if text != nil { seenBadge = true }
+    }
+
+    func show(dropRow row: Int?) {
+        dropRow = row
+        if let row { seenDropRow = row }
+    }
+
+    func show(insertion time: Double?) {
+        insertion = time
+        if time != nil { seenMarker = true }
+    }
+
+    func end() {
+        active = false
+        scrollExtra = 0
+        badge = nil
+        dropRow = nil
+        insertion = nil
+    }
+}
+
+/// The multi-track timeline. The playhead stays in the middle; scrolling moves the time. The main
+/// track is pinned between a layers zone above and an audio zone below; each zone scrolls by itself
+/// when there are more rows than room.
 struct EditorTimeline: View {
     let model: EditorModel
     let onAddMedia: () -> Void
@@ -8,6 +69,9 @@ struct EditorTimeline: View {
     @State private var position = ScrollPosition(x: 0)
     @State private var userScrolling = false
     @State private var zoomBase: Double?
+    @State private var session = TimelineDragSession()
+    @AppStorage("timelineHeight") private var storedHeight = TimelineLayout.defaultHeight
+    @State private var heightBase: Double?
 
     static let mainHeight: CGFloat = 58
     static let laneHeight: CGFloat = 30
@@ -15,8 +79,11 @@ struct EditorTimeline: View {
     static let rowSpacing: CGFloat = 5
     /// How far a trim handle sticks out of its block.
     static let handleOverhang: CGFloat = 14
+    /// Room reserved around the zones: ruler (18) + gap (6) + bottom padding (10).
+    private static let chrome: CGFloat = 34
 
     private var pps: Double { model.pixelsPerSecond }
+    private var height: Double { TimelineLayout.clampedHeight(storedHeight) }
 
     var body: some View {
         GeometryReader { geometry in
@@ -26,25 +93,22 @@ struct EditorTimeline: View {
                 VStack(alignment: .leading, spacing: 6) {
                     TimeRuler(duration: model.duration, pps: pps, markers: model.project.sortedMarkers)
                         .frame(width: contentWidth, height: 18)
-                    ScrollView(.vertical, showsIndicators: false) {
-                        tracks(contentWidth: contentWidth)
-                            .overlay(alignment: .topLeading) {
-                                if let guide = model.snapGuide {
-                                    Rectangle()
-                                        .fill(Theme.accent)
-                                        .frame(width: 1.5)
-                                        .offset(x: guide * pps - 0.75)
-                                        .allowsHitTesting(false)
-                                        .accessibilityIdentifier("snap-guide")
-                                }
+                    zones(contentWidth: contentWidth, availableHeight: geometry.size.height - Self.chrome)
+                        .overlay(alignment: .topLeading) {
+                            if let guide = model.snapGuide {
+                                Rectangle()
+                                    .fill(Theme.accent)
+                                    .frame(width: 1.5)
+                                    .offset(x: guide * pps - 0.75)
+                                    .allowsHitTesting(false)
+                                    .accessibilityIdentifier("snap-guide")
                             }
-                            .padding(.leading, Self.handleOverhang)
-                            .padding(.bottom, 10)
-                    }
-                    // Room after the end for the "+" button of the main track, and before the start for the
-                    // leading trim handle of a block at time 0 (it sits outside the block).
-                    .frame(width: contentWidth + 70 + Self.handleOverhang, alignment: .leading)
-                    .offset(x: -Self.handleOverhang)
+                        }
+                        .padding(.leading, Self.handleOverhang)
+                        // Room after the end for the "+" button of the main track, and before the start for the
+                        // leading trim handle of a block at time 0 (it sits outside the block).
+                        .frame(width: contentWidth + 70 + Self.handleOverhang, alignment: .leading)
+                        .offset(x: -Self.handleOverhang)
                 }
                 .padding(.leading, half)
                 .frame(width: contentWidth + 2 * half, alignment: .leading)
@@ -59,7 +123,9 @@ struct EditorTimeline: View {
             .accessibilityIdentifier("timeline")
             .accessibilityValue(String(format: "time=%.3f;zoom=%.2f;clips=%d;overlays=%d;audio=%d;duration=%.3f;markers=%d", model.time, model.pixelsPerSecond,
                                        model.project.clips.count, model.project.overlays.count, model.project.audio.count, model.duration,
-                                       model.project.sortedMarkers.count))
+                                       model.project.sortedMarkers.count)
+                + String(format: ";height=%.0f;dragscroll=%.0f;dropseen=%d;badgeseen=%d;markerseen=%d", height, session.seenScroll,
+                         session.seenDropRow ?? -99, session.seenBadge ? 1 : 0, session.seenMarker ? 1 : 0))
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 geometry.contentOffset.x
             } action: { _, offset in
@@ -71,10 +137,15 @@ struct EditorTimeline: View {
                 userScrolling = scrolling
             }
             .onChange(of: model.preview.currentTime) { _, time in
-                if !userScrolling { position.scrollTo(x: time * pps) }
+                if !userScrolling, !session.active { position.scrollTo(x: time * pps) }
             }
             .onChange(of: model.pixelsPerSecond) { _, value in
                 position.scrollTo(x: model.time * value)
+            }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { session.viewport = $0 }
+            .task(id: session.active) {
+                guard session.active else { return }
+                await autoScroll(contentWidth: contentWidth)
             }
             .overlay(alignment: .top) {
                 Rectangle()
@@ -85,6 +156,20 @@ struct EditorTimeline: View {
                     }
                     .allowsHitTesting(false)
             }
+            .overlay(alignment: .topLeading) {
+                if let badge = session.badge {
+                    Text(badge)
+                        .font(.caption.monospacedDigit().weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(Theme.accent))
+                        .foregroundStyle(.white)
+                        .padding(6)
+                        .allowsHitTesting(false)
+                        .accessibilityIdentifier("drag-badge")
+                }
+            }
+            .overlay(alignment: .topTrailing) { resizeGrip }
             .simultaneousGesture(
                 MagnifyGesture()
                     .onChanged { value in
@@ -96,40 +181,151 @@ struct EditorTimeline: View {
             .onAppear { position.scrollTo(x: model.time * pps) }
         }
         .background(Theme.panel)
+        .frame(height: height)
     }
 
-    // MARK: Rows
+    /// Scrolls the timeline while a dragged block is held near its left or right edge.
+    private func autoScroll(contentWidth: Double) async {
+        var last = ContinuousClock.now
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(16))
+            let now = ContinuousClock.now
+            let parts = (now - last).components
+            let dt = Double(parts.seconds) + Double(parts.attoseconds) / 1e18
+            last = now
+            let speed = TimelineLayout.autoScrollSpeed(fingerX: session.fingerX - session.viewport.minX, width: session.viewport.width)
+            guard speed != 0 else { continue }
+            let next = TimelineLayout.scrolledOffset(session.offset, speed: speed, dt: dt, limit: contentWidth)
+            let moved = next - session.offset
+            guard moved != 0 else { continue }
+            session.offset = next
+            session.scrollExtra += moved
+            session.seenScroll = max(session.seenScroll, abs(session.scrollExtra))
+            position.scrollTo(x: next)
+            model.seek(next / pps)
+        }
+    }
+
+    /// A small grip in the top corner: drag up to give the timeline more height, down for less.
+    private var resizeGrip: some View {
+        Capsule()
+            .fill(Color.white.opacity(0.55))
+            .frame(width: 30, height: 4)
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+            .highPriorityGesture(
+                DragGesture(minimumDistance: 2, coordinateSpace: .global)
+                    .onChanged { value in
+                        if heightBase == nil { heightBase = height }
+                        storedHeight = TimelineLayout.clampedHeight((heightBase ?? height) - Double(value.translation.height))
+                    }
+                    .onEnded { _ in heightBase = nil }
+            )
+            .accessibilityElement()
+            .accessibilityLabel("Altura da linha do tempo")
+            .accessibilityIdentifier("timeline-grip")
+    }
+
+    // MARK: Zones
+
+    private func rowHeight(_ row: [OverlayItem]) -> CGFloat {
+        row.contains { $0.clip != nil } ? Self.laneHeight + 8 : Self.laneHeight
+    }
+
+    private func stacked(_ heights: [CGFloat]) -> CGFloat {
+        heights.reduce(0, +) + Self.rowSpacing * CGFloat(max(0, heights.count - 1))
+    }
 
     @ViewBuilder
-    private func tracks(contentWidth: CGFloat) -> some View {
+    private func zones(contentWidth: CGFloat, availableHeight: CGFloat) -> some View {
         let rows = model.project.overlayRows()
+        let rowHeights = rows.map(rowHeight)
         let audioLanes = Timeline.audioLanes(model.project.audio)
         let audioLaneCount = (audioLanes.values.max() ?? -1) + 1
+        let showsHint = audioLaneCount == 0 && !model.project.clips.isEmpty
+        let audioNeeded = audioLaneCount > 0 ? stacked(Array(repeating: Self.audioHeight, count: audioLaneCount)) : (showsHint ? Self.audioHeight : 0)
+        let overlayNeeded = stacked(rowHeights)
+        let gaps = (rows.isEmpty ? 0 : Self.rowSpacing) + (audioNeeded > 0 ? Self.rowSpacing : 0)
+        let zone = TimelineLayout.zoneHeights(available: Double(availableHeight - Self.mainHeight - gaps),
+                                              overlayNeeded: Double(overlayNeeded), audioNeeded: Double(audioNeeded))
 
         VStack(alignment: .leading, spacing: Self.rowSpacing) {
-            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
-                let height = row.contains { $0.clip != nil } ? Self.laneHeight + 8 : Self.laneHeight
-                laneRow(height: height) {
-                    ForEach(row) { item in
-                        OverlayBlock(model: model, item: item, pps: pps, height: height)
+            if !rows.isEmpty {
+                zoneScroll(height: CGFloat(zone.overlay), anchor: .bottom, target: overlayTarget(rows)) {
+                    VStack(alignment: .leading, spacing: Self.rowSpacing) {
+                        ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                            laneRow(height: rowHeights[index]) {
+                                ForEach(row) { item in
+                                    OverlayBlock(model: model, session: session, item: item, pps: pps, height: rowHeights[index],
+                                                 rowIndex: index, rowHeights: rowHeights.map(Double.init), aloneInRow: row.count == 1)
+                                }
+                            }
+                            .background(session.dropRow == index ? Theme.accent.opacity(0.22) : Color.clear)
+                            .overlay(alignment: .top) { dropLine(visible: index == 0 && session.dropRow == -1) }
+                            .overlay(alignment: .bottom) { dropLine(visible: index == rows.count - 1 && session.dropRow == rows.count) }
+                            .id("orow-\(index)")
+                        }
                     }
                 }
+                .zIndex(session.active ? 1 : 0)
             }
             mainTrack(contentWidth: contentWidth)
-            ForEach(0 ..< audioLaneCount, id: \.self) { lane in
-                laneRow(height: Self.audioHeight) {
-                    ForEach(model.project.audio.filter { audioLanes[$0.id] == lane }) { item in
-                        AudioBlock(model: model, item: item, pps: pps, height: Self.audioHeight)
+            if audioNeeded > 0 {
+                zoneScroll(height: CGFloat(zone.audio), anchor: .top, target: audioTarget(audioLanes)) {
+                    VStack(alignment: .leading, spacing: Self.rowSpacing) {
+                        ForEach(0 ..< audioLaneCount, id: \.self) { lane in
+                            laneRow(height: Self.audioHeight) {
+                                ForEach(model.project.audio.filter { audioLanes[$0.id] == lane }) { item in
+                                    AudioBlock(model: model, session: session, item: item, pps: pps, height: Self.audioHeight)
+                                }
+                            }
+                            .id("alane-\(lane)")
+                        }
+                        if showsHint {
+                            Text("Toque em Áudio para adicionar música ou narração")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .frame(height: Self.audioHeight)
+                        }
                     }
                 }
             }
-            if audioLaneCount == 0, !model.project.clips.isEmpty {
-                Text("Toque em Áudio para adicionar música ou narração")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .frame(height: Self.audioHeight)
+        }
+    }
+
+    /// Row (as a scroll id) holding the selected overlay, so it can be brought into view.
+    private func overlayTarget(_ rows: [[OverlayItem]]) -> String? {
+        guard case .overlay(let id) = model.selection, let index = rows.firstIndex(where: { $0.contains { $0.id == id } }) else { return nil }
+        return "orow-\(index)"
+    }
+
+    private func audioTarget(_ lanes: [UUID: Int]) -> String? {
+        guard case .audio(let id) = model.selection, let lane = lanes[id] else { return nil }
+        return "alane-\(lane)"
+    }
+
+    private func zoneScroll<Content: View>(height: CGFloat, anchor: UnitPoint, target: String?, @ViewBuilder content: () -> Content) -> some View {
+        let inner = content()
+        return ScrollViewReader { proxy in
+            ScrollView(.vertical, showsIndicators: false) {
+                inner
+            }
+            .defaultScrollAnchor(anchor.y == 1 ? .bottom : .top)
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(height: height)
+            .onChange(of: target) { _, id in
+                guard let id else { return }
+                withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(id) }
             }
         }
+    }
+
+    private func dropLine(visible: Bool) -> some View {
+        Rectangle()
+            .fill(Theme.accent)
+            .frame(height: 3)
+            .opacity(visible ? 1 : 0)
+            .allowsHitTesting(false)
     }
 
     private func laneRow<Content: View>(height: CGFloat, @ViewBuilder content: () -> Content) -> some View {
@@ -147,7 +343,7 @@ struct EditorTimeline: View {
         return ZStack(alignment: .topLeading) {
             Color.clear
             ForEach(Array(clips.enumerated()), id: \.element.id) { index, clip in
-                ClipBlock(model: model, clip: clip, index: index, start: starts[index], pps: pps, height: Self.mainHeight)
+                ClipBlock(model: model, session: session, clip: clip, index: index, start: starts[index], pps: pps, height: Self.mainHeight)
             }
             ForEach(Array(clips.indices.dropLast()), id: \.self) { index in
                 TransitionMarker(model: model, clip: clips[index], index: index)
@@ -164,6 +360,15 @@ struct EditorTimeline: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("add-media")
             .offset(x: end * pps + 10)
+            if let insertion = session.insertion {
+                Rectangle()
+                    .fill(Theme.accent)
+                    .frame(width: 4, height: Self.mainHeight + 8)
+                    .offset(x: insertion * pps - 2, y: -4)
+                    .allowsHitTesting(false)
+                    .zIndex(20)
+                    .accessibilityIdentifier("reorder-marker")
+            }
         }
         .frame(width: contentWidth + 60, height: Self.mainHeight, alignment: .leading)
     }
@@ -217,6 +422,7 @@ private struct TimeRuler: View {
 
 private struct ClipBlock: View {
     let model: EditorModel
+    let session: TimelineDragSession
     let clip: Clip
     let index: Int
     let start: Double
@@ -224,6 +430,7 @@ private struct ClipBlock: View {
     let height: CGFloat
     @State private var moveOffset: CGFloat = 0
     @State private var moving = false
+    @State private var lastDX: CGFloat = 0
 
     private var isSelected: Bool { model.isSelected(.clip(clip.id)) }
 
@@ -263,6 +470,7 @@ private struct ClipBlock: View {
         .offset(x: start * pps + moveOffset)
         .onTapGesture { model.select(.clip(clip.id)) }
         .gesture(reorder)
+        .onChange(of: session.scrollExtra) { _, _ in if moving { follow() } }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clip-\(index)")
         .accessibilityValue(String(format: "start=%.3f;dur=%.3f;speed=%.2f;sel=%d;src=%.3f;", start, clip.duration, clip.speed, isSelected ? 1 : 0, clip.sourceStart) + clip.accessibilitySummary)
@@ -311,29 +519,43 @@ private struct ClipBlock: View {
 
     private var reorder: some Gesture {
         LongPressGesture(minimumDuration: 0.35)
-            .sequenced(before: DragGesture(minimumDistance: 0))
+            .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
             .onChanged { value in
                 if case .second(true, let drag) = value {
                     if !moving {
                         moving = true
                         model.selection = .clip(clip.id)
+                        session.begin(offset: model.time * model.pixelsPerSecond)
                     }
-                    moveOffset = drag?.translation.width ?? 0
+                    lastDX = drag?.translation.width ?? 0
+                    if let drag { session.update(fingerX: Double(drag.location.x)) }
+                    follow()
                 }
             }
             .onEnded { _ in
-                let centre = start * pps + moveOffset + clip.duration * pps / 2
-                let starts = Timeline.starts(of: model.project.clips)
-                var target = index
-                for (other, otherStart) in starts.enumerated() where other != index {
-                    let otherCentre = (otherStart + model.project.clips[other].duration / 2) * pps
-                    if other < index, centre < otherCentre { target = min(target, other) }
-                    if other > index, centre > otherCentre { target = max(target, other) }
-                }
+                let target = currentTarget()
                 moving = false
                 moveOffset = 0
+                lastDX = 0
+                session.end()
                 if target != index { model.moveSelected(by: target - index) }
             }
+    }
+
+    private func currentTarget() -> Int {
+        let clips = model.project.clips
+        let starts = Timeline.starts(of: clips)
+        let centre = (start * pps + moveOffset + clip.duration * pps / 2) / pps
+        return TimelineLayout.reorderTarget(index: index, centre: centre, starts: starts, durations: clips.map(\.duration))
+    }
+
+    /// Puts the block under the finger (the drag plus whatever the auto-scroll moved) and updates the marker.
+    private func follow() {
+        moveOffset = lastDX + CGFloat(session.scrollExtra)
+        let clips = model.project.clips
+        let target = currentTarget()
+        session.show(insertion: TimelineLayout.insertionTime(index: index, target: target, starts: Timeline.starts(of: clips), durations: clips.map(\.duration)))
+        session.show(badge: String(localized: "Posição \(target + 1) de \(clips.count)"))
     }
 
     private func trim(edge: TrimHandles.Edge, delta: CGFloat, phase: TrimHandles.Phase) {
@@ -470,9 +692,16 @@ private struct TransitionMarker: View {
 
 private struct OverlayBlock: View {
     let model: EditorModel
+    let session: TimelineDragSession
     let item: OverlayItem
     let pps: Double
     let height: CGFloat
+    /// Position of this block's row among the displayed rows (front row first), their heights and
+    /// whether this is the only block in it: the geometry the layer drag works from.
+    let rowIndex: Int
+    let rowHeights: [Double]
+    let aloneInRow: Bool
+    @State private var lastDX: CGFloat = 0
     @State private var moveOffset: CGFloat = 0
     @State private var liftOffset: CGFloat = 0
     @State private var moving = false
@@ -520,6 +749,7 @@ private struct OverlayBlock: View {
         .offset(x: item.start * pps + moveOffset, y: liftOffset)
         .onTapGesture { model.select(.overlay(item.id)) }
         .gesture(move)
+        .onChange(of: session.scrollExtra) { _, _ in if moving { follow() } }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("overlay-\(model.project.overlayIndex(item.id) ?? -1)")
         .accessibilityValue(String(format: "start=%.3f;dur=%.3f;layer=%d;sel=%d;kind=%@", item.start, item.duration,
@@ -533,38 +763,61 @@ private struct OverlayBlock: View {
 
     private var move: some Gesture {
         LongPressGesture(minimumDuration: 0.3)
-            .sequenced(before: DragGesture(minimumDistance: 0))
+            .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
             .onChanged { value in
                 if case .second(true, let drag) = value {
                     if !moving {
                         moving = true
                         model.selection = .overlay(item.id)
                         candidates = model.snapCandidates(excluding: item.id)
+                        session.begin(offset: model.time * model.pixelsPerSecond)
                     }
-                    // Always from the raw translation, so the snapped value never feeds back into the drag.
-                    let raw = max(0, item.start + Double(drag?.translation.width ?? 0) / pps)
-                    let start = model.snappedStart(raw, duration: item.duration, to: candidates)
-                    moveStart = start
-                    moveOffset = CGFloat((start - item.start) * pps)
+                    lastDX = drag?.translation.width ?? 0
                     liftOffset = drag?.translation.height ?? 0
+                    if let drag { session.update(fingerX: Double(drag.location.x)) }
+                    follow()
                 }
             }
             .onEnded { _ in
                 let newStart = max(0, moveStart ?? item.start)
+                let drop = currentDrop()
                 moveStart = nil
                 model.snapGuide = nil
-                // Dragging up or down by a row moves the item to the layer above or below.
-                let pitch = Double(height + EditorTimeline.rowSpacing)
-                let rows = Int((-Double(liftOffset) / pitch).rounded())
                 moving = false
                 moveOffset = 0
                 liftOffset = 0
+                lastDX = 0
+                session.end()
                 let id = item.id
                 model.edit { project in
                     project.updateOverlay(id) { $0.start = newStart }
-                    if rows != 0 { project.moveOverlayLayer(id, by: rows) }
+                    if drop.rows != 0 { project.moveOverlayLayer(id, by: drop.rows) }
+                }
+                switch drop.limit {
+                case .alreadyTop: model.toast = "Já está na camada mais alta."
+                case .alreadyBottom: model.toast = "Já está na camada mais baixa."
+                case nil: break
                 }
             }
+    }
+
+    /// The row the block is over, from the cumulative row geometry (rows have different heights).
+    private func currentDrop() -> TimelineLayout.LayerDrop {
+        let centre = TimelineLayout.rowCentre(rowIndex, heights: rowHeights, spacing: Double(EditorTimeline.rowSpacing)) + Double(liftOffset)
+        let target = TimelineLayout.rowIndex(atY: centre, heights: rowHeights, spacing: Double(EditorTimeline.rowSpacing))
+        return TimelineLayout.layerDrop(ownRow: rowIndex, target: target, rowCount: rowHeights.count, aloneInRow: aloneInRow)
+    }
+
+    /// Puts the block under the finger and refreshes the time badge and drop highlight.
+    private func follow() {
+        // Always from the raw translation, so the snapped value never feeds back into the drag.
+        let raw = max(0, item.start + (Double(lastDX) + session.scrollExtra) / pps)
+        let start = model.snappedStart(raw, duration: item.duration, to: candidates)
+        moveStart = start
+        moveOffset = CGFloat((start - item.start) * pps)
+        let drop = currentDrop()
+        session.show(dropRow: drop.target == rowIndex ? nil : drop.target)
+        session.show(badge: timecode(start))
     }
 
     private func trim(_ edge: TrimHandles.Edge, _ delta: CGFloat, _ phase: TrimHandles.Phase) {
@@ -627,11 +880,13 @@ private enum AudioOrigin {
 
 private struct AudioBlock: View {
     let model: EditorModel
+    let session: TimelineDragSession
     let item: AudioItem
     let pps: Double
     let height: CGFloat
     @State private var moveOffset: CGFloat = 0
     @State private var moving = false
+    @State private var lastDX: CGFloat = 0
     @State private var candidates: [Double] = []
     @State private var moveStart: Double?
     @State private var peaks: [Float] = []
@@ -644,6 +899,9 @@ private struct AudioBlock: View {
             RoundedRectangle(cornerRadius: 5).fill(item.role == .voiceover ? Theme.voice : Theme.audio)
             Waveform(peaks: peaks, sourceStart: item.sourceStart, sourceDuration: item.sourceDuration, perSecond: 20)
                 .padding(.vertical, 4)
+            FadeShape(fadeIn: item.fadeIn * pps, fadeOut: item.fadeOut * pps)
+                .fill(Color.black.opacity(0.35))
+                .allowsHitTesting(false)
             ForEach(Array(item.timelineBeats.enumerated()), id: \.offset) { _, beat in
                 Rectangle()
                     .fill(Color.white.opacity(0.8))
@@ -665,15 +923,21 @@ private struct AudioBlock: View {
                 TrimHandles(width: width, height: height) { edge, delta, phase in trim(edge, delta, phase) }
             }
         }
+        .overlay {
+            if isSelected, width >= FadeHandle.minimumBlockWidth {
+                fadeHandles(width: width)
+            }
+        }
         .scaleEffect(moving ? 1.05 : 1)
         .zIndex(moving || isSelected ? 5 : 0)
         .offset(x: item.start * pps + moveOffset)
         .onTapGesture { model.select(.audio(item.id)) }
         .gesture(move)
+        .onChange(of: session.scrollExtra) { _, _ in if moving { follow() } }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("audio-\(model.project.audioIndex(item.id) ?? -1)")
         .accessibilityValue(String(format: "start=%.3f;dur=%.3f;sel=%d;beats=%d;vol=%.2f", item.start, item.duration, isSelected ? 1 : 0,
-                                   item.beats?.count ?? 0, item.volume) + String(format: ";speed=%.2f;fadeIn=%.1f", item.speed, item.fadeIn))
+                                   item.beats?.count ?? 0, item.volume) + String(format: ";speed=%.2f;fadeIn=%.1f;fadeOut=%.1f", item.speed, item.fadeIn, item.fadeOut))
         .task(id: item.media.fileName) {
             let key = item.media.fileName
             if let cached = TimelineMediaCache.shared.waveforms[key] {
@@ -688,18 +952,18 @@ private struct AudioBlock: View {
 
     private var move: some Gesture {
         LongPressGesture(minimumDuration: 0.3)
-            .sequenced(before: DragGesture(minimumDistance: 0))
+            .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
             .onChanged { value in
                 if case .second(true, let drag) = value {
                     if !moving {
                         moving = true
                         model.selection = .audio(item.id)
                         candidates = model.snapCandidates(excluding: item.id)
+                        session.begin(offset: model.time * model.pixelsPerSecond)
                     }
-                    let raw = max(0, item.start + Double(drag?.translation.width ?? 0) / pps)
-                    let start = model.snappedStart(raw, duration: item.duration, to: candidates)
-                    moveStart = start
-                    moveOffset = CGFloat((start - item.start) * pps)
+                    lastDX = drag?.translation.width ?? 0
+                    if let drag { session.update(fingerX: Double(drag.location.x)) }
+                    follow()
                 }
             }
             .onEnded { _ in
@@ -708,9 +972,59 @@ private struct AudioBlock: View {
                 model.snapGuide = nil
                 moving = false
                 moveOffset = 0
+                lastDX = 0
+                session.end()
                 let id = item.id
                 model.edit { $0.updateAudio(id) { $0.start = newStart } }
             }
+    }
+
+    private func follow() {
+        let raw = max(0, item.start + (Double(lastDX) + session.scrollExtra) / pps)
+        let start = model.snappedStart(raw, duration: item.duration, to: candidates)
+        moveStart = start
+        moveOffset = CGFloat((start - item.start) * pps)
+        session.show(badge: timecode(start))
+    }
+
+    // MARK: Fades
+
+    private func fadeHandles(width: CGFloat) -> some View {
+        ZStack(alignment: .topLeading) {
+            FadeHandle(edge: .leading, height: height, label: "Aparecer gradualmente", identifier: "fade-in-handle",
+                       x: FadeHandle.rail + item.fadeIn * pps) { phase, delta in fade(.leading, phase, delta) }
+            FadeHandle(edge: .trailing, height: height, label: "Sumir gradualmente", identifier: "fade-out-handle",
+                       x: width - FadeHandle.rail - item.fadeOut * pps) { phase, delta in fade(.trailing, phase, delta) }
+        }
+        .frame(width: width, height: height, alignment: .topLeading)
+    }
+
+    /// Dragging a fade handle changes `fadeIn` / `fadeOut` through the same edit path as the panel
+    /// sliders: one undo step per drag.
+    private func fade(_ edge: TrimHandles.Edge, _ phase: TrimHandles.Phase, _ delta: CGFloat) {
+        switch phase {
+        case .began:
+            model.preview.pause()
+            model.beginInteraction()
+            AudioOrigin.item = item
+        case .changed:
+            guard let original = AudioOrigin.item else { return }
+            let seconds = Double(delta) / pps
+            let id = item.id
+            model.edit { project in
+                project.updateAudio(id) { audio in
+                    switch edge {
+                    case .leading:
+                        audio.fadeIn = TimelineLayout.clampedFade(original.fadeIn + seconds, other: audio.fadeOut, duration: audio.duration)
+                    case .trailing:
+                        audio.fadeOut = TimelineLayout.clampedFade(original.fadeOut - seconds, other: audio.fadeIn, duration: audio.duration)
+                    }
+                }
+            }
+        case .ended:
+            AudioOrigin.item = nil
+            model.endInteraction()
+        }
     }
 
     private func trim(_ edge: TrimHandles.Edge, _ delta: CGFloat, _ phase: TrimHandles.Phase) {
@@ -741,6 +1055,83 @@ private struct AudioBlock: View {
             model.snapGuide = nil
             model.endInteraction()
         }
+    }
+}
+
+/// The darkened wedges that show an audio fade in and fade out (widths in points).
+private struct FadeShape: Shape {
+    var fadeIn: Double
+    var fadeOut: Double
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        if fadeIn > 0 {
+            let width = min(CGFloat(fadeIn), rect.width)
+            path.move(to: CGPoint(x: rect.minX, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.minX + width, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
+            path.closeSubpath()
+        }
+        if fadeOut > 0 {
+            let width = min(CGFloat(fadeOut), rect.width)
+            path.move(to: CGPoint(x: rect.maxX, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.maxX - width, y: rect.minY))
+            path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+            path.closeSubpath()
+        }
+        return path
+    }
+}
+
+/// A round handle on the top edge of a selected audio block. It sits `rail` points in from the block
+/// edge (past the trim handle's touch area) and moves with the fade length, so the two never compete.
+private struct FadeHandle: View {
+    static let rail: Double = 62
+    /// Both handles and their travel need this much room.
+    static let minimumBlockWidth: Double = 200
+
+    let edge: TrimHandles.Edge
+    let height: CGFloat
+    let label: LocalizedStringKey
+    let identifier: String
+    let x: Double
+    let onDrag: (TrimHandles.Phase, CGFloat) -> Void
+
+    @State private var began = false
+    @GestureState private var dragging = false
+
+    var body: some View {
+        Circle()
+            .fill(Color.white)
+            .overlay(Circle().stroke(Theme.accent, lineWidth: 2))
+            .frame(width: 12, height: 12)
+            .padding(.top, 7)
+            .frame(width: 36, height: max(height, 44), alignment: .top)
+            .contentShape(Rectangle())
+            .accessibilityElement()
+            .accessibilityLabel(label)
+            .accessibilityIdentifier(identifier)
+            .highPriorityGesture(
+                DragGesture(minimumDistance: 1, coordinateSpace: .global)
+                    .updating($dragging) { _, state, _ in state = true }
+                    .onChanged { value in
+                        if !began {
+                            began = true
+                            onDrag(.began, 0)
+                        }
+                        onDrag(.changed, value.translation.width)
+                    }
+                    .onEnded { _ in finish() }
+            )
+            .onChange(of: dragging) { _, now in if !now { finish() } }
+            .onDisappear { finish() }
+            .offset(x: x - 18, y: (height - max(height, 44)) / 2)
+    }
+
+    private func finish() {
+        guard began else { return }
+        began = false
+        onDrag(.ended, 0)
     }
 }
 

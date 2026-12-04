@@ -23,6 +23,14 @@ The playhead always stays in the centre. **Swipe** the timeline to move the time
 
 <video controls muted loop playsinline preload="metadata" src="{{ '/assets/video/timeline.mp4' | relative_url }}" title="Zoom, scroll and markers"></video>
 
+### Height and many layers
+
+The main track always stays in view: layers sit in a zone above it and audio in a zone below, and each zone scrolls by itself when there are more rows than room. Selecting an item (on the picture or on the timeline) scrolls its row into view. Drag the **grip** in the top-right corner of the timeline to give it more or less height (the choice is stored on the device).
+
+### Dragging blocks
+
+While you hold and drag a block, a **time badge** shows where it starts. If you take your finger to the left or right edge of the timeline and wait, it scrolls by itself (faster the closer to the edge) and the block follows. When you reorder clips on the main track, a **pink bar** shows where the clip will land.
+
 ### Snap
 
 When you move or trim overlays, texts and audio, the edge is pulled (about 8 points on screen, at any zoom) to the playhead, the start of the timeline, markers, the edges of other items and music beats; a line shows where it snapped and the device gives a light tap. The **Snap** button turns this on and off (the choice is stored on the device, not in the project).

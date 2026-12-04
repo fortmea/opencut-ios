@@ -23,6 +23,14 @@ O ponto de reprodução fica sempre no centro. **Deslize** a linha do tempo para
 
 <video controls muted loop playsinline preload="metadata" src="{{ '/assets/video/timeline.mp4' | relative_url }}" title="Zoom, deslizar e marcadores"></video>
 
+### Altura e muitas camadas
+
+A trilha principal fica sempre à vista: as camadas ficam numa área acima dela e o áudio numa área abaixo, e cada área rola sozinha quando há mais linhas do que espaço. Ao selecionar um item (na imagem ou na linha do tempo), a linha dele rola para a vista. Arraste a **alça** no canto superior direito da linha do tempo para dar mais ou menos altura (a escolha fica no aparelho).
+
+### Arrastar blocos
+
+Ao segurar e arrastar um bloco, um **selo de tempo** mostra onde ele começa. Se você levar o dedo até a borda esquerda ou direita da linha do tempo e esperar, ela rola sozinha (mais rápido quanto mais perto da borda) e o bloco acompanha. Ao reordenar clipes da trilha principal, uma **barra rosa** mostra onde o clipe vai entrar.
+
 ### Ímã
 
 Ao mover ou aparar sobreposições, textos e áudio, a borda é atraída (cerca de 8 pontos na tela, em qualquer zoom) para o ponto de reprodução, o início da linha do tempo, marcadores, bordas de outros itens e batidas de música; uma linha rosa mostra onde encaixou e o aparelho vibra de leve. O botão **Ímã** liga e desliga isso (a escolha fica no aparelho, não no projeto).
