@@ -166,6 +166,14 @@ private struct VolumePanel: View {
                             set: { on in model.updateSelectedAudio { $0.ducking = on ? AudioDucking() : nil } }))
                             .accessibilityIdentifier("ducking-toggle")
                         if let ducking = model.selectedAudio?.ducking {
+                            Picker("Abaixar sob", selection: Binding(
+                                get: { ducking.trigger },
+                                set: { value in model.updateSelectedAudio { $0.ducking?.trigger = value } })) {
+                                Text("Narração").tag(DuckTrigger.voice)
+                                Text("Todo o som").tag(DuckTrigger.allSound)
+                            }
+                            .pickerStyle(.segmented)
+                            .accessibilityIdentifier("ducking-trigger")
                             ValueSlider(title: "Quanto abaixar",
                                         value: Binding(get: { ducking.amount },
                                                        set: { value in model.updateSelectedAudio { $0.ducking?.amount = value } }),
@@ -283,8 +291,12 @@ private struct FiltersPanel: View {
                             }
                         }
                         ForEach(model.project.luts ?? []) { lut in
-                            ChoiceTile(title: lut.name, symbol: "cube", isSelected: filter?.id == lut.filterID) {
+                            ChoiceTile(title: lut.name, symbol: "cube", isSelected: filter?.id == lut.filterID,
+                                       preview: .lut(model.lutURL(lut.id))) {
                                 model.updateSelectedClip { $0.filter = FilterSetting(id: lut.filterID, intensity: $0.filter?.intensity ?? 1) }
+                            }
+                            .contextMenu {
+                                Button("Excluir look", role: .destructive) { model.deleteLUT(lut.id) }
                             }
                         }
                         ChoiceTile(title: "Importar .cube", symbol: "square.and.arrow.down", isSelected: false) {
@@ -658,7 +670,7 @@ private struct TransformPanel: View {
                     }
                     if model.selectedClip?.media.kind == .video {
                         Button {
-                            Task { await model.followSubject() }
+                            model.startPickingSubject()
                         } label: {
                             Label("Seguir objeto", systemImage: "scope")
                         }

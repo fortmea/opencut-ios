@@ -4,7 +4,23 @@ import Foundation
 struct AudioDucking: Codable, Sendable, Hashable {
     /// How much the volume drops under other sound, 0...1 (0.6 leaves 40 % of the volume).
     var amount: Double = 0.6
+    /// What the item lowers under. New items follow the voice; files saved before this choice existed
+    /// decode as `.allSound` (see `LenientDecoding.swift`), which is what they always did.
+    var trigger: DuckTrigger = .voice
     static let range: ClosedRange<Double> = 0.1 ... 0.95
+}
+
+/// What makes a ducked item go down.
+enum DuckTrigger: String, Codable, Sendable, CaseIterable {
+    /// Voice-overs and text to speech only.
+    case voice
+    /// Every sound: clips with audio, overlays, voice-overs and other audio items.
+    case allSound
+
+    /// The spans this choice reacts to.
+    func spans(voice: [(start: Double, end: Double)], allSound: [(start: Double, end: Double)]) -> [(start: Double, end: Double)] {
+        self == .voice ? voice : allSound
+    }
 }
 
 /// A moment of the volume envelope of one audio item (a time on the timeline and the volume then).

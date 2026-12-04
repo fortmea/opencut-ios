@@ -23,6 +23,7 @@ struct PreviewArea: View {
                         .frame(width: canvas.width, height: canvas.height)
                         .overlay { selectionFrame(canvas: canvas) }
                         .overlay { guideLines(canvas: canvas) }
+                        .overlay(alignment: .top) { subjectHint }
                         .contentShape(Rectangle())
                         .onTapGesture { location in tap(at: location, canvas: canvas) }
                         .gesture(manipulation(canvas: canvas), isEnabled: model.selectedMotion != nil)
@@ -38,6 +39,25 @@ struct PreviewArea: View {
         }
         .padding(.vertical, 6)
         .clipped()
+    }
+
+    @ViewBuilder
+    private var subjectHint: some View {
+        if model.subjectPicking {
+            HStack(spacing: 10) {
+                Text("Toque no objeto").font(.footnote.weight(.semibold))
+                Button("Cancelar") { model.cancelPickingSubject() }
+                    .font(.footnote)
+                    .accessibilityIdentifier("subject-cancel")
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Capsule().fill(.black.opacity(0.65)))
+            .foregroundStyle(.white)
+            .padding(.top, 8)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("subject-hint")
+        }
     }
 
     private var previewSummary: String {
@@ -137,6 +157,10 @@ struct PreviewArea: View {
     /// Taps select the item under the finger (the selected one stays selected; tapping the same
     /// spot again moves to the item behind); elsewhere they clear the selection or play.
     private func tap(at location: CGPoint, canvas: CGSize) {
+        if model.subjectPicking {
+            model.pickSubject(atCanvas: CGPoint(x: location.x / max(1, canvas.width), y: location.y / max(1, canvas.height)))
+            return
+        }
         let time = model.time
         var hits: [Selection] = []
         for item in model.project.overlaysBackToFront().reversed() where item.start <= time && time < item.end {

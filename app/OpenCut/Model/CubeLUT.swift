@@ -160,3 +160,41 @@ struct ImportedLUT: Codable, Sendable, Hashable, Identifiable {
         filterID.hasPrefix(filterPrefix) ? String(filterID.dropFirst(filterPrefix.count)) : nil
     }
 }
+
+// MARK: - Managing imported looks
+
+extension Project {
+    /// Removes an imported look and takes it off every clip that used it (main track and overlays).
+    /// The file stays on disk until the unused-media cleanup, so undo can bring the look back.
+    mutating func removeLUT(_ id: String) {
+        let filterID = ImportedLUT.filterPrefix + id
+        luts = luts?.filter { $0.id != id }
+        if luts?.isEmpty == true { luts = nil }
+        for index in clips.indices where clips[index].filter?.id == filterID { clips[index].filter = nil }
+        for index in overlays.indices {
+            if var clip = overlays[index].clip, clip.filter?.id == filterID {
+                clip.filter = nil
+                overlays[index].clip = clip
+            }
+        }
+    }
+
+    /// Adds looks that are not in the project yet (same id means the same file, so no duplicates).
+    mutating func registerLUTs(_ more: [ImportedLUT]) {
+        var list = luts ?? []
+        for lut in more where !list.contains(where: { $0.id == lut.id }) { list.append(lut) }
+        luts = list.isEmpty ? nil : list
+    }
+}
+
+extension ClipboardContent {
+    /// Ids (file names) of the imported looks the content's clip uses.
+    var lutIDs: [String] {
+        let clip: Clip? = switch self {
+        case .clip(let clip): clip
+        case .overlay(let item): item.clip
+        case .audio: nil
+        }
+        return clip?.filter.flatMap { ImportedLUT.fileName(of: $0.id) }.map { [$0] } ?? []
+    }
+}

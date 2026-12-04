@@ -67,6 +67,10 @@ final class EditorModel {
     @ObservationIgnored private var proxyQueue: ProxyQueue?
     /// The caption recognition in progress, so the busy overlay can cancel it.
     @ObservationIgnored private var captionTask: Task<Void, Never>?
+    /// The subject tracking in progress (cancellable from the busy overlay too).
+    @ObservationIgnored private var trackingTask: Task<Void, Never>?
+    /// Waiting for a tap on the preview that names the subject to follow.
+    private(set) var subjectPicking = false
     private(set) var busyCancellable = false
 
     init(project: Project, store: ProjectStore, permissions: any PermissionProvider = LivePermissions(),
@@ -214,6 +218,7 @@ final class EditorModel {
         exporter.cancel()
         proxyQueue?.cancel()
         captionTask?.cancel()
+        trackingTask?.cancel()
         TimelineMediaCache.shared.removeAll()
         if let take = recorder.stop() {
             // A take in progress is kept: it becomes a voice-over before the project is saved and cleaned.
@@ -414,6 +419,17 @@ final class EditorModel {
         }
     }
 
+    /// Deletes an imported look: it leaves the project and every clip that used it falls back to no filter,
+    /// in one undo step. The file goes away with the unused-media cleanup when the editor closes.
+    func deleteLUT(_ id: String) {
+        edit { $0.removeLUT(id) }
+    }
+
+    /// Where an imported look's file lives (for thumbnails).
+    func lutURL(_ id: String) -> URL {
+        store.mediaURL(project: project.id, fileName: id)
+    }
+
     static func clip(for media: MediaRef) -> Clip {
         Clip(media: media, sourceDuration: media.kind == .photo ? 3 : media.duration)
     }
@@ -544,6 +560,8 @@ final class EditorModel {
     func copySelected() {
         guard let selection, let content = project.clipboardContent(of: selection) else { return }
         store.clipboard = (content, project.id)
+        let used = Set(content.lutIDs)
+        store.clipboardLUTs = (project.luts ?? []).filter { used.contains($0.id) }
         toast = "Copiado."
     }
 
@@ -575,9 +593,24 @@ final class EditorModel {
                 return
             }
         }
+        // Looks the content uses travel with it: the file is copied and the look registered in this project.
+        var looks: [ImportedLUT] = []
+        if entry.source != project.id {
+            let to = store.mediaFolder(for: project.id)
+            for lut in store.clipboardLUTs where entry.content.lutIDs.contains(lut.id) {
+                let target = to.appendingPathComponent(lut.id)
+                if !manager.fileExists(atPath: target.path) {
+                    try? manager.copyItem(at: from.appendingPathComponent(lut.id), to: target)
+                }
+                if manager.fileExists(atPath: target.path) { looks.append(lut) }
+            }
+        }
         let at = time
         var next: Selection?
-        edit { next = $0.paste(entry.content, at: at) }
+        edit {
+            $0.registerLUTs(looks)
+            next = $0.paste(entry.content, at: at)
+        }
         if let next { selection = next }
     }
 
@@ -745,21 +778,73 @@ final class EditorModel {
         toast = String(localized: "Estilo “\(trimmed)” salvo.")
     }
 
-    /// Writes position keyframes that keep the main subject of the selected video clip in the middle
-    /// of the canvas (it zooms to fill the canvas, so the picture never shows empty edges).
-    func followSubject() async {
+    /// Starts "Seguir objeto": closes the panel and waits for a tap on the preview that names the subject.
+    func startPickingSubject() {
         guard let clip = selectedClip, clip.media.kind == .video else {
             toast = String(localized: "Selecione um clipe de vídeo.")
             return
         }
+        guard selectedLocalTime != nil else {
+            toast = String(localized: "Leve o cursor até o clipe.")
+            return
+        }
+        preview.pause()
+        panel = nil
+        subjectPicking = true
+    }
+
+    func cancelPickingSubject() {
+        subjectPicking = false
+    }
+
+    /// The tap that names the subject (`point` on the canvas, 0...1, top-left origin). Misses of the
+    /// picture are ignored so the user can tap again.
+    func pickSubject(atCanvas point: CGPoint) {
+        guard subjectPicking, let clip = selectedClip, let state = selectedMotion, let local = selectedLocalTime else {
+            subjectPicking = false
+            return
+        }
+        let fit = subjectFit(of: clip)
+        guard let spot = Tracking.subjectPoint(tap: point, state: state, canvasAspect: project.canvasAspect,
+                                               fitWidth: fit.width, fitHeight: fit.height, crop: clip.crop,
+                                               rotationSteps: clip.rotationSteps, flipH: clip.flipH, flipV: clip.flipV)
+        else {
+            toast = String(localized: "Toque sobre a imagem do clipe.")
+            return
+        }
+        subjectPicking = false
+        let task = Task { await followSubject(clip: clip, from: Tracking.subjectBox(around: spot), atLocal: local) }
+        trackingTask = task
+    }
+
+    private func subjectFit(of clip: Clip) -> (width: Double, height: Double) {
+        var aspect = clip.media.aspect * clip.crop.width / max(0.001, clip.crop.height)
+        if ((clip.rotationSteps % 4) + 4) % 4 % 2 == 1 { aspect = 1 / aspect }
+        return Tracking.fit(pictureAspect: aspect, canvasAspect: project.canvasAspect)
+    }
+
+    /// Writes position keyframes that keep the chosen subject of a video clip in the middle of the canvas
+    /// (it zooms to fill the canvas, so the picture never shows empty edges). Tracks from `local` seconds
+    /// into the clip to its end; one undo step. Cancellable from the busy overlay.
+    private func followSubject(clip: Clip, from box: CGRect, atLocal local: Double) async {
         busy = String(localized: "Seguindo o objeto no dispositivo…")
-        defer { busy = nil }
+        busyProgress = 0
+        busyCancellable = true
+        defer {
+            busy = nil
+            busyProgress = nil
+            busyCancellable = false
+            trackingTask = nil
+        }
         do {
-            let boxes = try await SubjectTracker.track(url: mediaURL(clip.media), orientation: clip.media.orientation,
-                                                       sourceStart: clip.sourceStart, sourceDuration: clip.sourceDuration, speed: clip.speed)
-            var aspect = clip.media.aspect * clip.crop.width / max(0.001, clip.crop.height)
-            if ((clip.rotationSteps % 4) + 4) % 4 % 2 == 1 { aspect = 1 / aspect }
-            let fit = Tracking.fit(pictureAspect: aspect, canvasAspect: project.canvasAspect)
+            let slices = clip.speedSlices
+            let from = clip.sourceStart + clip.sourceOffset(atLocal: local)
+            let boxes = try await SubjectTracker.track(
+                url: mediaURL(clip.media), orientation: clip.media.orientation,
+                sourceFrom: from, sourceTo: clip.sourceStart + clip.sourceDuration, box: box,
+                localTime: { Tracking.localTime(ofSourceOffset: $0 + (from - clip.sourceStart), slices: slices) },
+                progress: { value in Task { @MainActor [weak self] in self?.busyProgress = value } })
+            let fit = subjectFit(of: clip)
             let zoom = max(clip.transform.scale, Tracking.fillZoom(fitWidth: fit.width, fitHeight: fit.height))
             let keyframes = Tracking.keyframes(from: boxes, fitWidth: fit.width, fitHeight: fit.height, zoom: zoom,
                                                rotation: clip.transform.rotation, opacity: clip.opacity)
@@ -769,6 +854,8 @@ final class EditorModel {
             }
             edit { project in project.updateClip(clip.id) { $0.keyframes = keyframes } }
             toast = String(localized: "Objeto seguido: \(keyframes.count) keyframes criados.")
+        } catch is CancellationError {
+            toast = String(localized: "Cancelado.")
         } catch {
             toast = error.localizedDescription
         }
@@ -789,6 +876,7 @@ final class EditorModel {
     /// Cancels the long task the busy overlay offers to cancel (caption recognition).
     func cancelBusy() {
         captionTask?.cancel()
+        trackingTask?.cancel()
     }
 
     private func runCaptions(language: String, karaoke: Bool) async {

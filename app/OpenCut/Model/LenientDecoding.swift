@@ -177,6 +177,17 @@ extension ClipMask {
     }
 }
 
+extension AudioDucking {
+    init(from decoder: Decoder) throws {
+        let f = try decoder.lenient(AudioDucking.self)
+        self.init()
+        // A file without the choice was written when music ducked under all sound.
+        trigger = .allSound
+        try f.fill(&self, \.amount, "amount")
+        try f.fill(&self, \.trigger, "trigger")
+    }
+}
+
 extension Correction {
     init(from decoder: Decoder) throws {
         let f = try decoder.lenient(Correction.self)

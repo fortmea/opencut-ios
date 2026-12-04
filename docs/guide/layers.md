@@ -32,7 +32,7 @@ Com um item selecionado, **arraste** a imagem para mover, **pince** para mudar o
 
 O **losango** cria um keyframe no ponto de reprodução: mova, redimensione ou mude a opacidade em outro ponto e o item é animado entre eles. Com o cursor sobre um keyframe, o painel **Transformar** mostra a **Suavização** do trecho que começa nele: Suave, Linear, Acelera, Desacelera ou Salto (sem transição).
 
-**Seguir objeto** (painel Transformar, em clipes de vídeo) acompanha o objeto principal do vídeo com o reconhecimento de imagem do aparelho e cria keyframes de posição que o mantêm no centro do quadro. O vídeo é ampliado para preencher o quadro, para não aparecerem bordas vazias; funciona bem também como reenquadramento automático de um vídeo horizontal em um quadro vertical. Dá para ajustar os keyframes depois.
+**Seguir objeto** (painel Transformar, em clipes de vídeo) pede que você toque, na imagem, no objeto a seguir (o acompanhamento vai do cursor até o fim do clipe; para cobrir tudo, ponha o cursor no início). Uma barra de progresso mostra o andamento e dá para cancelar. O reconhecimento de imagem do aparelho acompanha o objeto, respeita curvas de velocidade, e cria keyframes de posição que o mantêm no centro do quadro. O vídeo é ampliado para preencher o quadro, para não aparecerem bordas vazias; funciona bem também como reenquadramento automático de um vídeo horizontal em um quadro vertical. Dá para ajustar os keyframes depois.
 
 Os gestos na imagem só agem sobre o item selecionado **enquanto o cursor está dentro dele**; fora do item, o losango e os gestos ficam desativados.
 
