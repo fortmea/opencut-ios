@@ -74,6 +74,8 @@ final class DocVideosTests: UITestCase {
         el("timeline").pinch(withScale: 1.6, velocity: 0.8)
         pause()
         scroll(bySeconds: 1.2)
+        // The pinch can leave the clip under the fingers selected; the marker tools need no selection.
+        if el("deselect").exists { el("deselect").tap() }
         tapTool("Marcador")
         pause()
         scroll(bySeconds: 2)

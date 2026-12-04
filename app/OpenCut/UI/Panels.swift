@@ -1060,7 +1060,7 @@ private struct StickersPanel: View {
     var body: some View {
         PanelContainer(title: "Stickers", model: model) {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 52))], spacing: 10) {
-                ForEach(Array(emojis.enumerated()), id: \.offset) { _, emoji in
+                ForEach(Array(emojis.enumerated()), id: \.offset) { index, emoji in
                     Button {
                         model.addSticker(emoji)
                         model.panel = nil
@@ -1068,6 +1068,7 @@ private struct StickersPanel: View {
                         Text(emoji).font(.system(size: 34))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("sticker-\(index)")
                 }
             }
         }

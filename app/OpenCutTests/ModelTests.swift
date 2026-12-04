@@ -498,7 +498,7 @@ struct LocalizationTests {
         let english = try #require(Bundle(path: path))
         #expect(english.localizedString(forKey: "Dividir", value: nil, table: nil) == "Split")
         #expect(english.localizedString(forKey: "Novo projeto", value: nil, table: nil) == "New project")
-        #expect(english.localizedString(forKey: "%lld batidas marcadas.", value: nil, table: nil) == "%lld beats marked.")
+        #expect(english.localizedString(forKey: "Excluir e fechar espaço", value: nil, table: nil) == "Delete and close gap")
     }
 }
 

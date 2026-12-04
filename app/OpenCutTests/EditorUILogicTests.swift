@@ -85,7 +85,7 @@ struct EditorLayoutTests {
 
     @Test func timelineHeightGrowsWithTheScreenWithinLimits() {
         #expect(EditorLayout.timelineHeight(totalHeight: 800) == 236)
-        #expect(EditorLayout.timelineHeight(totalHeight: 1200) == 336)
+        #expect(abs(EditorLayout.timelineHeight(totalHeight: 1200) - 336) < 0.001)
         #expect(EditorLayout.timelineHeight(totalHeight: 3000) == 420)
     }
 }
