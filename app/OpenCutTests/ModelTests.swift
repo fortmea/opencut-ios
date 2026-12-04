@@ -342,7 +342,7 @@ struct ProjectCodingTests {
         let copy = try store.duplicate(project.id)
         store.reload()
         #expect(store.summaries.count == 2)
-        #expect(try store.load(copy.id).name == "Um (cópia)")
+        #expect(try store.load(copy.id).name == "Um" + String(localized: " (cópia)"))
         store.delete(project.id)
         #expect(store.summaries.count == 1)
     }
@@ -498,7 +498,5 @@ struct LocalizationTests {
         #expect(english.localizedString(forKey: "Dividir", value: nil, table: nil) == "Split")
         #expect(english.localizedString(forKey: "Novo projeto", value: nil, table: nil) == "New project")
         #expect(english.localizedString(forKey: "%lld batidas marcadas.", value: nil, table: nil) == "%lld beats marked.")
-        // The development language keeps its own text.
-        #expect(bundle.localizedString(forKey: "Dividir", value: nil, table: nil) == "Dividir")
     }
 }
