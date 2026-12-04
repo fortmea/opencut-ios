@@ -1,0 +1,26 @@
+---
+layout: default
+title: "Audio"
+lang: en
+layout_class: guide-layout
+permalink: /en/guide/audio/
+pt: /guide/audio/
+---
+
+<nav class="side"><a href="{{ '/en/guide/install/' | relative_url }}">Install</a><a href="{{ '/en/guide/start/' | relative_url }}">Getting started</a><a href="{{ '/en/guide/timeline/' | relative_url }}">Timeline</a><a href="{{ '/en/guide/layers/' | relative_url }}">Layers</a><a href="{{ '/en/guide/edit/' | relative_url }}">Cut and adjust</a><a href="{{ '/en/guide/text/' | relative_url }}">Text and captions</a><a href="{{ '/en/guide/audio/' | relative_url }}" class="on">Audio</a><a href="{{ '/en/guide/looks/' | relative_url }}">Filters, effects and transitions</a><a href="{{ '/en/guide/export/' | relative_url }}">Export</a><a href="{{ '/en/guide/keys/' | relative_url }}">Shortcuts and iPad</a><a href="{{ '/en/guide/troubleshooting/' | relative_url }}">Troubleshooting</a></nav>
+<div class="guide-body" markdown="1">
+
+# Audio
+
+The **Audio** menu on the tool bar adds:
+
+- **Music or sound** from Files;
+- **Voice-over** recorded with the microphone;
+- **Text to speech**, which becomes an audio item on the timeline.
+
+With an audio item selected you change volume and speed, apply **voice effects** and use **Beats** to detect the rhythm; clip cuts can then be snapped to the beats. **Extract audio** from a video creates a separate audio item and mutes the clip.
+
+Sound plays even with the device on silent, like any video player.
+
+
+</div>

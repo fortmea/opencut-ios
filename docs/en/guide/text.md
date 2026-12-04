@@ -1,0 +1,22 @@
+---
+layout: default
+title: "Text and captions"
+lang: en
+layout_class: guide-layout
+permalink: /en/guide/text/
+pt: /guide/text/
+---
+
+<nav class="side"><a href="{{ '/en/guide/install/' | relative_url }}">Install</a><a href="{{ '/en/guide/start/' | relative_url }}">Getting started</a><a href="{{ '/en/guide/timeline/' | relative_url }}">Timeline</a><a href="{{ '/en/guide/layers/' | relative_url }}">Layers</a><a href="{{ '/en/guide/edit/' | relative_url }}">Cut and adjust</a><a href="{{ '/en/guide/text/' | relative_url }}" class="on">Text and captions</a><a href="{{ '/en/guide/audio/' | relative_url }}">Audio</a><a href="{{ '/en/guide/looks/' | relative_url }}">Filters, effects and transitions</a><a href="{{ '/en/guide/export/' | relative_url }}">Export</a><a href="{{ '/en/guide/keys/' | relative_url }}">Shortcuts and iPad</a><a href="{{ '/en/guide/troubleshooting/' | relative_url }}">Troubleshooting</a></nav>
+<div class="guide-body" markdown="1">
+
+# Text and captions
+
+**Text** adds a text at the playhead. Tap **Edit** to change the content, the font (18 options), colours, outline, background, neon and shadow. **Stickers** are emojis that behave like text.
+
+<img class="shot" src="{{ '/assets/shots/panel-text-en.png' | relative_url }}" alt="panel-text">
+
+**Captions** creates automatic captions with the **device's own** speech recognition. If the language has no model on the device, the app says so and does not use the internet. You can edit each caption afterwards, like any text.
+
+
+</div>

@@ -1,0 +1,46 @@
+---
+layout: default
+title: "Cortar e ajustar"
+lang: pt-BR
+layout_class: guide-layout
+permalink: /guide/edit/
+en_url: /en/guide/edit/
+---
+
+<nav class="side"><a href="{{ '/guide/install/' | relative_url }}">Instalar</a><a href="{{ '/guide/start/' | relative_url }}">Primeiros passos</a><a href="{{ '/guide/timeline/' | relative_url }}">Linha do tempo</a><a href="{{ '/guide/layers/' | relative_url }}">Camadas</a><a href="{{ '/guide/edit/' | relative_url }}" class="on">Cortar e ajustar</a><a href="{{ '/guide/text/' | relative_url }}">Texto e legendas</a><a href="{{ '/guide/audio/' | relative_url }}">Áudio</a><a href="{{ '/guide/looks/' | relative_url }}">Filtros, efeitos e transições</a><a href="{{ '/guide/export/' | relative_url }}">Exportar</a><a href="{{ '/guide/keys/' | relative_url }}">Atalhos e iPad</a><a href="{{ '/guide/troubleshooting/' | relative_url }}">Problemas comuns</a></nav>
+<div class="guide-body" markdown="1">
+
+# Cortar e ajustar
+
+Com um clipe selecionado, a barra de ferramentas mostra tudo o que dá para fazer com ele.
+
+| Ferramenta | O que faz |
+|---|---|
+| Dividir | Corta o clipe no ponto de reprodução |
+| Velocidade | 0,1x a 10x mantendo o tom, e curvas como Herói e Salto |
+| Volume | Volume e silenciar |
+| Animação | Entrada e saída |
+| Filtros, Ajustar, Efeitos | Aparência do clipe |
+| Transformar, Recortar | Posição, escala, rotação, opacidade, recorte, giro, espelho |
+| Mistura | Modos de mistura (só sobreposições) |
+| Máscara | Círculo, retângulo, linear e espelho, com suavização |
+| Chroma key, Remover fundo | Tira uma cor ou a pessoa do fundo |
+| Estabilizar, Congelar, Inverter | Leva alguns segundos em clipes longos |
+| Extrair áudio | Separa o som do vídeo |
+| Substituir | Troca a mídia mantendo o lugar e os ajustes |
+| Copiar, Duplicar, Excluir | Funcionam em qualquer item |
+
+<img class="shot" src="{{ '/assets/shots/panel-speed-pt.png' | relative_url }}" alt="panel-speed">
+
+### Copiar e colar
+
+**Copiar** guarda o item e **Colar** (barra de ferramentas sem seleção) o coloca no ponto de reprodução. Funciona **entre projetos**: a mídia é copiada junto.
+
+### Seleção múltipla
+
+**Selecionar** abre a seleção múltipla. Toque nos clipes para marcá-los e aplique uma ação a todos: velocidade, silenciar, copiar o visual de um para os outros, duplicar ou excluir.
+
+<img class="shot" src="{{ '/assets/shots/multiselect-pt.png' | relative_url }}" alt="multiselect">
+
+
+</div>

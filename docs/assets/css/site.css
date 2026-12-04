@@ -1,0 +1,35 @@
+:root { --bg:#0f0f12; --panel:#1c1c21; --raised:#2a2a31; --text:#f2f2f5; --muted:#a0a0ab; --accent:#ff5f93; --accent2:#ff8a5f; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+.wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+.top { position:sticky; top:0; z-index:5; background:rgba(15,15,18,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--raised); }
+.bar { display:flex; align-items:center; justify-content:space-between; height:56px; }
+.brand { font-weight:800; font-size:21px; color:var(--text); letter-spacing:-.02em; }
+nav a { margin-left:18px; color:var(--muted); font-size:15px; } nav a:hover { color:var(--text); text-decoration:none; }
+nav .lang { border:1px solid var(--raised); border-radius:6px; padding:2px 8px; }
+main { padding-top:36px; padding-bottom:48px; }
+h1 { font-size:2.2rem; line-height:1.15; letter-spacing:-.02em; margin:.2em 0 .4em; }
+h2 { font-size:1.45rem; margin:2em 0 .5em; } h3 { font-size:1.15rem; margin:1.6em 0 .3em; }
+code, kbd { background:var(--raised); border-radius:5px; padding:.1em .4em; font-size:.9em; }
+.hero { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; padding:20px 0 40px; }
+.hero h1 { font-size:3rem; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero p.lead { font-size:1.2rem; color:var(--muted); }
+.btn { display:inline-block; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; font-weight:700; padding:12px 24px; border-radius:999px; margin:6px 10px 6px 0; }
+.btn.alt { background:var(--raised); color:var(--text); } .btn:hover { text-decoration:none; filter:brightness(1.08); }
+.shot { width:100%; max-width:300px; border-radius:26px; border:1px solid var(--raised); box-shadow:0 18px 50px rgba(0,0,0,.5); display:block; margin:12px auto; }
+.hero .shot { max-width:290px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:20px 0; }
+.card { background:var(--panel); border:1px solid var(--raised); border-radius:14px; padding:16px 18px; } .card h3 { margin:.1em 0 .3em; font-size:1.05rem; } .card p { margin:0; color:var(--muted); font-size:.95rem; }
+.shots { display:flex; gap:18px; overflow-x:auto; padding:8px 4px 20px; scroll-snap-type:x mandatory; }
+.shots img { height:520px; width:auto; border-radius:22px; border:1px solid var(--raised); scroll-snap-align:start; flex:none; }
+.videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin:16px 0; }
+.videos figure { margin:0; } .videos video { width:100%; border-radius:18px; border:1px solid var(--raised); background:#000; } .videos figcaption { color:var(--muted); font-size:.9rem; text-align:center; margin-top:6px; }
+.guide-layout { display:grid; grid-template-columns:200px 1fr; gap:36px; }
+.side { position:sticky; top:76px; align-self:start; font-size:15px; } .side a { display:block; color:var(--muted); padding:5px 0; } .side a.on, .side a:hover { color:var(--text); text-decoration:none; }
+.guide-body img.shot { margin:16px 0; } .guide-body video { max-width:300px; width:100%; border-radius:18px; border:1px solid var(--raised); display:block; margin:16px 0; }
+.note { background:var(--panel); border-left:3px solid var(--accent); padding:10px 16px; border-radius:6px; margin:18px 0; color:var(--muted); }
+.foot { color:var(--muted); font-size:14px; padding-top:20px; padding-bottom:40px; border-top:1px solid var(--raised); }
+table { border-collapse:collapse; width:100%; margin:14px 0; } td, th { border-bottom:1px solid var(--raised); padding:8px 10px; text-align:left; }
+@media (max-width:760px) { .hero { grid-template-columns:1fr; } .hero h1 { font-size:2.3rem; } .guide-layout { grid-template-columns:1fr; } .side { position:static; display:flex; flex-wrap:wrap; gap:4px 14px; } .shots img { height:420px; } }

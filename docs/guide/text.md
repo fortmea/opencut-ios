@@ -1,0 +1,22 @@
+---
+layout: default
+title: "Texto e legendas"
+lang: pt-BR
+layout_class: guide-layout
+permalink: /guide/text/
+en_url: /en/guide/text/
+---
+
+<nav class="side"><a href="{{ '/guide/install/' | relative_url }}">Instalar</a><a href="{{ '/guide/start/' | relative_url }}">Primeiros passos</a><a href="{{ '/guide/timeline/' | relative_url }}">Linha do tempo</a><a href="{{ '/guide/layers/' | relative_url }}">Camadas</a><a href="{{ '/guide/edit/' | relative_url }}">Cortar e ajustar</a><a href="{{ '/guide/text/' | relative_url }}" class="on">Texto e legendas</a><a href="{{ '/guide/audio/' | relative_url }}">Áudio</a><a href="{{ '/guide/looks/' | relative_url }}">Filtros, efeitos e transições</a><a href="{{ '/guide/export/' | relative_url }}">Exportar</a><a href="{{ '/guide/keys/' | relative_url }}">Atalhos e iPad</a><a href="{{ '/guide/troubleshooting/' | relative_url }}">Problemas comuns</a></nav>
+<div class="guide-body" markdown="1">
+
+# Texto e legendas
+
+**Texto** adiciona um texto no ponto de reprodução. Toque em **Editar** para mudar o conteúdo, a fonte (18 opções), as cores, o contorno, o fundo, o neon e a sombra. **Stickers** são emojis que se comportam como texto.
+
+<img class="shot" src="{{ '/assets/shots/panel-text-pt.png' | relative_url }}" alt="panel-text">
+
+**Legendas** gera legendas automáticas com o reconhecimento de fala **do próprio aparelho**. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet. Dá para editar cada legenda depois, como qualquer texto.
+
+
+</div>

@@ -16,12 +16,24 @@ sem servidor, sem nada saindo do seu telefone.
 - Arrastar/pinçar/girar na prévia, keyframes, animações de entrada e saída
 - Recortar, girar, espelhar, chroma key, remover fundo (pessoas)
 - Formatos 9:16, 16:9, 1:1, 4:5…; fundo desfocado ou cor
-- Exportar MP4 480p–4K, 24–60 fps, H.264/HEVC; salvar na galeria ou compartilhar
+- Exportar MP4 480p–4K, 24–60 fps, H.264/HEVC (ou só o áudio em .m4a); salvar na galeria ou compartilhar
+- Camadas: arraste um bloco para cima ou para baixo, ou use os botões; marcadores na régua
+- Copiar/colar itens, também entre projetos; seleção múltipla; atalhos de teclado e arrastar-e-soltar no iPad
+- Miniaturas de filtros, efeitos e transições; cópia leve (proxy) de vídeos 4K na prévia
+- Ajuda e tour dentro do app
+
+**Site e guia do usuário:** https://fortmea.github.io/opencut-ios/ (também em inglês).
 
 ## Instalar
 
 Baixe o `OpenCut.ipa` da última [release](https://github.com/fortmea/opencut-ios/releases) (ou do artefato
 `ipa` do CI) e instale por sideload (Selo, SideStore, AltStore, LiveContainer…). Requer iOS/iPadOS 26.
+
+## Documentação e testes
+
+- `docs/` é o site (GitHub Pages, Jekyll) e o guia do usuário. As imagens e vídeos de `docs/assets` são gerados pelos
+  testes de UI: `scripts/docs-media.sh` (precisa de Xcode, xcodegen e ffmpeg).
+- `specs/testing/ui-test-matrix.md` lista o que a suíte de UI cobre e o roadmap de testes.
 
 ## Desenvolver
 

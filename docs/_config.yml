@@ -1,0 +1,8 @@
+title: OpenCut
+description: Editor de vídeo para iPhone e iPad que funciona 100% no aparelho
+baseurl: /opencut-ios
+url: https://fortmea.github.io
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude: [README.md]

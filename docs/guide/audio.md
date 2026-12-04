@@ -1,0 +1,26 @@
+---
+layout: default
+title: "Áudio"
+lang: pt-BR
+layout_class: guide-layout
+permalink: /guide/audio/
+en_url: /en/guide/audio/
+---
+
+<nav class="side"><a href="{{ '/guide/install/' | relative_url }}">Instalar</a><a href="{{ '/guide/start/' | relative_url }}">Primeiros passos</a><a href="{{ '/guide/timeline/' | relative_url }}">Linha do tempo</a><a href="{{ '/guide/layers/' | relative_url }}">Camadas</a><a href="{{ '/guide/edit/' | relative_url }}">Cortar e ajustar</a><a href="{{ '/guide/text/' | relative_url }}">Texto e legendas</a><a href="{{ '/guide/audio/' | relative_url }}" class="on">Áudio</a><a href="{{ '/guide/looks/' | relative_url }}">Filtros, efeitos e transições</a><a href="{{ '/guide/export/' | relative_url }}">Exportar</a><a href="{{ '/guide/keys/' | relative_url }}">Atalhos e iPad</a><a href="{{ '/guide/troubleshooting/' | relative_url }}">Problemas comuns</a></nav>
+<div class="guide-body" markdown="1">
+
+# Áudio
+
+O menu **Áudio** da barra de ferramentas adiciona:
+
+- **Música ou som** dos Arquivos;
+- **Narração** gravada pelo microfone;
+- **Texto para fala**, que vira um áudio na linha do tempo.
+
+Com um áudio selecionado você muda volume e velocidade, aplica **efeitos de voz** e usa **Batidas** para detectar o ritmo; depois, os cortes dos clipes podem ser alinhados às batidas. **Extrair áudio** de um vídeo cria um áudio separado e silencia o clipe.
+
+O som toca mesmo com o aparelho no modo silencioso, como em qualquer player de vídeo.
+
+
+</div>
