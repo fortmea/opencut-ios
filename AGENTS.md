@@ -6,7 +6,7 @@ A feature-rich video editor for iPhone and iPad, inspired by CapCut, that runs *
 no account, no server, no network code. Installed by sideloading the unsigned `OpenCut.ipa` from this
 repository's CI. Rules: `.specify/memory/constitution.md`. Progress: `specs/roadmap.md`.
 
-Status (2026-12-03): features 001–032 built; host tests run in CI; **untested on device** (device batch 1:
+Status (2026-12-05): features 001–038 built, plus cycle 2026-12-04 (data safety, interaction fixes, snapping) and cycle 2026-12-05 (whole backlog except compound clips, see `specs/pipeline/2026-12-05/`); host tests run in CI; **untested on device** (device batch 1:
 `specs/004-render-engine/quickstart.md`).
 
 ## Architecture
@@ -77,3 +77,10 @@ CI (`.github/workflows/ci.yml`) runs the tests and uploads `OpenCut.ipa`; pushin
   each track's end itself.
 - 2026-12-03: local test loop: `~/dev/opencut-runner.sh` on the owner's Mac runs the tests in ~1 min
   (CI waits up to 15 min for a macOS runner).
+
+- 2026-12-05: new `Codable` fields must be added to `Model/LenientDecoding.swift` (`init(from:)`), or they are
+  silently not decoded; `LenientDecodingTests.everyStoredPropertyIsDecoded` catches it.
+- 2026-12-05: parallel squads work in git worktrees with a cloned simulator (`xcrun simctl clone`) and their own
+  `-derivedDataPath`; `Localizable.xcstrings` merges by key (three-way), never by text conflict markers.
+- 2026-12-05: machine strings for UI tests are attached only under `-UITestScenario` via `View.machineState`;
+  a panel that edits the selection must be listed in `Panel.follows` (`Editor/PanelTarget.swift`).
