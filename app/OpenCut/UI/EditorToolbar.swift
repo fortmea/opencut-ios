@@ -107,6 +107,7 @@ struct EditorToolbar: View {
         } label: {
             ToolLabel(title: "Áudio", symbol: "music.note")
         }
+        ToolButton(title: "Inserir vazio", symbol: "rectangle.dashed", isEnabled: hasClips) { model.insertGap() }
         ToolButton(title: "Texto", symbol: "textformat") { model.addText() }
         ToolButton(title: "Legendas", symbol: "captions.bubble", isEnabled: !model.project.isEmpty) { model.panel = .captions }
         ToolButton(title: "Stickers", symbol: "face.smiling") { model.panel = .stickers }
@@ -164,6 +165,9 @@ struct EditorToolbar: View {
         ToolButton(title: "Copiar", symbol: "doc.on.doc") { model.copySelected() }
         ToolButton(title: "Duplicar", symbol: "plus.square.on.square") { model.duplicateSelected() }
         ToolButton(title: "Excluir", symbol: "trash") { model.deleteSelected() }
+        if isMain {
+            ToolButton(title: "Excluir e fechar espaço", symbol: "arrow.left.and.right.square") { model.rippleDeleteSelected() }
+        }
     }
 
     @ViewBuilder

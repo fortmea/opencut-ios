@@ -126,6 +126,40 @@ extension Project {
         if index == clips.count, index > 0 { clips[index - 1].transitionOut = nil }
     }
 
+    /// Deletes a main clip and closes the space: everything that starts after it (main clips follow
+    /// by themselves; overlays, texts, audio and markers are shifted) moves earlier by the time the
+    /// main track shrank. Items that start inside the deleted clip stay where they are.
+    mutating func rippleDeleteClip(_ id: UUID) {
+        guard let index = clipIndex(id) else { return }
+        let before = Timeline.starts(of: clips)
+        let cutStart = before[index]
+        let cutEnd = index + 1 < clips.count ? before[index + 1] : cutStart + clips[index].duration
+        deleteClip(id)
+        let delta: Double
+        if index < clips.count {
+            delta = cutEnd - Timeline.starts(of: clips)[index]
+        } else {
+            delta = cutEnd - cutStart
+        }
+        guard delta > 1e-9 else { return }
+        func moved(_ time: Double) -> Double { time >= cutEnd - 1e-9 ? max(0, time - delta) : time }
+        for index in overlays.indices { overlays[index].start = moved(overlays[index].start) }
+        for index in audio.indices { audio[index].start = moved(audio[index].start) }
+        if let list = markers {
+            let kept = list.filter { $0 < cutStart + 1e-9 || $0 >= cutEnd - 1e-9 }.map(moved)
+            markers = kept.isEmpty ? nil : kept.sorted()
+        }
+    }
+
+    /// Adds a gap of `duration` seconds on the main track at `time` (before or after the clip
+    /// there, whichever is closer, or at the end). Returns its id.
+    @discardableResult
+    mutating func insertGap(duration: Double, at time: Double) -> UUID {
+        let gap = Clip.gap(duration: duration)
+        insertClips([gap], at: time)
+        return gap.id
+    }
+
     @discardableResult
     mutating func duplicateClip(_ id: UUID) -> UUID? {
         guard let index = clipIndex(id) else { return nil }
@@ -419,6 +453,26 @@ extension Project {
         }
     }
 
+    /// Like `delete`, but a main clip is removed with `rippleDeleteClip`.
+    mutating func rippleDelete(_ selection: Selection) {
+        if case .clip(let id) = selection {
+            rippleDeleteClip(id)
+        } else {
+            delete(selection)
+        }
+    }
+
+    /// Sets the easing of the keyframe at `local` seconds (within 1/30 s) of the selected item.
+    mutating func setKeyframeEasing(_ id: UUID, at local: Double, to easing: KeyframeEasing) {
+        func apply(_ keyframes: inout [Keyframe]) {
+            if let index = keyframes.firstIndex(where: { abs($0.time - local) < 1.0 / 30 }) {
+                keyframes[index].easing = easing == .easeInOut ? nil : easing
+            }
+        }
+        updateClip(id) { apply(&$0.keyframes) }
+        updateText(id) { apply(&$0.keyframes) }
+    }
+
     mutating func duplicate(_ selection: Selection) -> Selection? {
         switch selection {
         case .clip(let id): duplicateClip(id).map { .clip($0) }
@@ -485,6 +539,7 @@ extension Project {
     static func upsertKeyframe(_ keyframes: [Keyframe], at local: Double, transform: Transform, opacity: Double) -> [Keyframe] {
         var result = keyframes
         if let index = result.firstIndex(where: { abs($0.time - local) < 1.0 / 60 }) {
+            // The keyframe keeps its easing when its values change.
             result[index].transform = transform
             result[index].opacity = opacity
         } else {

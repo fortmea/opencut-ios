@@ -47,6 +47,18 @@ enum Motion {
         }
     }
 
+    /// Eased progress of a keyframe segment.
+    static func ease(_ easing: KeyframeEasing, _ t: Double) -> Double {
+        let t = clamp(t)
+        switch easing {
+        case .easeInOut: return easeInOut(t)
+        case .linear: return t
+        case .easeIn: return t * t * t
+        case .easeOut: return easeOut(t)
+        case .hold: return t >= 1 ? 1 : 0
+        }
+    }
+
     static func clamp(_ value: Double, _ lower: Double = 0, _ upper: Double = 1) -> Double {
         min(max(value, lower), upper)
     }
@@ -80,7 +92,7 @@ enum Motion {
             let b = frames[index + 1]
             if local >= a.time, local <= b.time {
                 let span = b.time - a.time
-                let t = span > 0 ? easeInOut((local - a.time) / span) : 1
+                let t = span > 0 ? ease(a.effectiveEasing, (local - a.time) / span) : 1
                 return MotionState(transform: lerp(a.transform, b.transform, t), opacity: lerp(a.opacity, b.opacity, t))
             }
         }

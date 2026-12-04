@@ -400,6 +400,7 @@ final class EditorModel {
             project.updateClip(id) { clip in
                 let length = ref.kind == .photo ? clip.sourceDuration : min(clip.sourceDuration, ref.duration)
                 clip.media = ref
+                clip.isGap = nil
                 clip.sourceStart = 0
                 clip.sourceDuration = max(Timeline.minimumDuration, length)
                 clip.crop = Crop()
@@ -467,6 +468,21 @@ final class EditorModel {
         guard let selection else { return }
         edit { $0.delete(selection) }
         self.selection = nil
+    }
+
+    /// Deletes the selected main clip and moves everything after it earlier by its length.
+    func rippleDeleteSelected() {
+        guard let selection else { return }
+        edit { $0.rippleDelete(selection) }
+        self.selection = nil
+    }
+
+    /// Adds an empty stretch (a gap) on the main track at the playhead and selects it.
+    func insertGap(duration: Double = 1) {
+        let at = time
+        var id: UUID?
+        edit { id = $0.insertGap(duration: duration, at: at) }
+        if let id { selection = .clip(id) }
     }
 
     func copySelected() {
@@ -857,6 +873,58 @@ final class EditorModel {
         } else if selectedText != nil {
             updateSelectedText { update(&$0) }
         }
+    }
+
+    /// Easing of the keyframe at the playhead, when the selected item has one there.
+    var keyframeEasingAtPlayhead: KeyframeEasing? {
+        guard let local = selectedLocalTime else { return nil }
+        return selectedKeyframes.first { abs($0.time - local) < 1.0 / 30 }?.effectiveEasing
+    }
+
+    func setKeyframeEasing(_ easing: KeyframeEasing) {
+        guard let local = selectedLocalTime, let selection else { return }
+        switch selection {
+        case .clip(let id), .overlay(let id): edit { $0.setKeyframeEasing(id, at: local, to: easing) }
+        default: break
+        }
+    }
+
+    // MARK: Captions as SRT
+
+    /// Writes the captions to a temporary `.srt` file; nil (with a toast) when there are none.
+    func exportCaptionsSRT() -> URL? {
+        let cues = project.captionCues
+        guard !cues.isEmpty else {
+            toast = String(localized: "Não há legendas para exportar.")
+            return nil
+        }
+        let name = project.name.isEmpty ? "legendas" : project.name.replacingOccurrences(of: "/", with: "-")
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let url = folder.appendingPathComponent("\(name).srt")
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try SRT.format(cues).write(to: url, atomically: true, encoding: .utf8)
+            return url
+        } catch {
+            toast = error.localizedDescription
+            return nil
+        }
+    }
+
+    /// Replaces the captions with those of an `.srt` file.
+    func importCaptionsSRT(from url: URL) {
+        guard let data = try? Data(contentsOf: url),
+              let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) else {
+            toast = String(localized: "Não foi possível ler o arquivo.")
+            return
+        }
+        let cues = SRT.parse(text)
+        guard !cues.isEmpty else {
+            toast = String(localized: "Nenhuma legenda encontrada no arquivo.")
+            return
+        }
+        edit { $0.importCaptions(cues) }
+        toast = String(localized: "\(cues.count) legendas criadas.")
     }
 
     /// Adds a keyframe at the playhead, or removes the one there.

@@ -16,7 +16,7 @@ en_url: /en/guide/text/
 
 <img class="shot" src="{{ '/assets/shots/panel-text-pt.png' | relative_url }}" alt="panel-text">
 
-**Legendas** gera legendas automáticas com o reconhecimento de fala **do próprio aparelho**. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet. Dá para editar cada legenda depois, como qualquer texto.
+**Legendas** gera legendas automáticas com o reconhecimento de fala **do próprio aparelho**. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet. Dá para editar cada legenda depois, como qualquer texto. No painel de legendas, **Exportar SRT** compartilha as legendas num arquivo `.srt` e **Importar SRT** troca as legendas atuais pelas de um arquivo `.srt`.
 
 
 </div>

@@ -152,7 +152,8 @@ final class CompositionBuilder {
             let transitionIn = index > 0 ? Timeline.transitionDuration(after: index - 1, in: project.clips) : 0
             let transitionOut = Timeline.transitionDuration(after: index, in: project.clips)
             let url = mediaURL(clip.media.fileName)
-            var source = PlanSource.image(url)
+            // A gap has no pixels: it draws as the canvas background.
+            var source = clip.isGapClip ? PlanSource.text : PlanSource.image(url)
             if clip.media.kind == .video {
                 let loaded = try await load(url)
                 if let video = loaded.video {

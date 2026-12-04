@@ -254,10 +254,17 @@ private struct ClipBlock: View {
     var body: some View {
         let width = max(4, clip.duration * pps)
         ZStack(alignment: .topLeading) {
-            ThumbnailStrip(model: model, media: clip.media, sourceStart: clip.sourceStart, sourceDuration: clip.sourceDuration,
-                           width: width, height: height)
-            .frame(width: width, height: height)
-            .clipShape(RoundedRectangle(cornerRadius: 6))
+            if clip.isGapClip {
+                Theme.mainClip.opacity(0.35)
+                    .frame(width: width, height: height)
+                    .clipShape(RoundedRectangle(cornerRadius: 6))
+                    .overlay { Image(systemName: "rectangle.dashed").foregroundStyle(.white.opacity(0.6)) }
+            } else {
+                ThumbnailStrip(model: model, media: clip.media, sourceStart: clip.sourceStart, sourceDuration: clip.sourceDuration,
+                               width: width, height: height)
+                .frame(width: width, height: height)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+            }
             badges
                 .padding(4)
             keyframeMarks(width: width)

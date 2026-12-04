@@ -127,7 +127,7 @@ final class ProjectStore {
     }
 
     static func summary(of project: Project) -> ProjectSummary {
-        let cover = project.clips.first?.media ?? project.overlays.compactMap(\.clip).first?.media
+        let cover = project.clips.first(where: { !$0.isGapClip })?.media ?? project.overlays.compactMap(\.clip).first?.media
         return ProjectSummary(id: project.id, name: project.name, modified: project.modified,
                               duration: Timeline.duration(of: project), aspect: project.canvasAspect, cover: cover)
     }
@@ -218,6 +218,7 @@ final class ProjectStore {
         var used = Set(project.clips.map(\.media.fileName))
         used.formUnion(project.overlays.compactMap(\.clip?.media.fileName))
         used.formUnion(project.audio.map(\.media.fileName))
+        used.remove("")  // gap clips have no file
         for name in used {
             let source = mediaURL(project: id, fileName: name)
             guard manager.fileExists(atPath: source.path) else { continue }

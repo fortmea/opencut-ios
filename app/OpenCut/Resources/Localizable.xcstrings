@@ -1371,6 +1371,16 @@
         }
       }
     },
+    "Excluir e fechar espaço": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete and close gap"
+          }
+        }
+      }
+    },
     "Excluir este projeto?": {
       "localizations": {
         "en": {
@@ -1387,6 +1397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export"
+          }
+        }
+      }
+    },
+    "Exportar SRT": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export SRT"
           }
         }
       }
@@ -1721,6 +1741,26 @@
         }
       }
     },
+    "Importar SRT": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import SRT"
+          }
+        }
+      }
+    },
+    "Inserir vazio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insert gap"
+          }
+        }
+      }
+    },
     "Instantâneo": {
       "localizations": {
         "en": {
@@ -1857,6 +1897,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear ↓"
+          }
+        }
+      }
+    },
+    "Linear": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linear"
           }
         }
       }
@@ -2201,6 +2251,16 @@
         }
       }
     },
+    "Nenhuma legenda encontrada no arquivo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No captions found in the file."
+          }
+        }
+      }
+    },
     "Nitidez": {
       "localizations": {
         "en": {
@@ -2307,6 +2367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not save: %@"
+          }
+        }
+      }
+    },
+    "Não há legendas para exportar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no captions to export."
           }
         }
       }
@@ -2911,6 +2981,16 @@
         }
       }
     },
+    "Salto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold"
+          }
+        }
+      }
+    },
     "Salvar": {
       "localizations": {
         "en": {
@@ -3157,6 +3237,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shadows"
+          }
+        }
+      }
+    },
+    "Suave": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smooth"
           }
         }
       }
