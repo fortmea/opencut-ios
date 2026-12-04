@@ -1,0 +1,48 @@
+// Generated from one table with its English translations; edit text here and in Localizable.xcstrings.
+import Foundation
+
+struct HelpTopic: Identifiable {
+    let id: String
+    let symbol: String
+    let title: String
+    let body: String
+}
+
+struct TourPage: Identifiable {
+    let id: String
+    let symbol: String
+    let title: String
+    let body: String
+}
+
+enum HelpContent {
+    static let topics: [HelpTopic] = [
+        HelpTopic(id: "start", symbol: "play.rectangle", title: "Primeiros passos",
+                  body: "Toque em Novo projeto e escolha vídeos e fotos da galeria, ou use Vazio e adicione depois pelo botão + da linha do tempo.\nTudo fica salvo automaticamente no aparelho. Nada é enviado para a internet.\nO botão Continuar, na biblioteca, abre o último projeto que você editou."),
+        HelpTopic(id: "timeline", symbol: "timeline.selection", title: "Linha do tempo",
+                  body: "Deslize a linha do tempo para mover o ponto de reprodução, que fica sempre no centro. Pince para dar zoom.\nToque num bloco para selecioná-lo; toque de novo para soltar. Arraste as bordas de um bloco selecionado para aparar.\nSegure e arraste um bloco para movê-lo no tempo ou reordenar os clipes da trilha principal.\nO botão Marcador põe uma bandeira na régua; use os botões de marcador anterior e próximo para pular entre elas."),
+        HelpTopic(id: "layers", symbol: "square.3.layers.3d", title: "Camadas",
+                  body: "Sobreposições, textos e stickers ficam em camadas acima da trilha principal. Quanto mais alta a camada, mais à frente ela aparece.\nSegure um bloco e arraste para cima ou para baixo para mudar de camada, ou use os botões Camada acima e Camada abaixo.\nItens que se sobrepõem no tempo nunca dividem a mesma camada."),
+        HelpTopic(id: "preview", symbol: "hand.draw", title: "Mexer na imagem",
+                  body: "Com um item selecionado, arraste a imagem para mover, pince para mudar o tamanho e gire com dois dedos. A imagem encaixa no centro e nos ângulos retos.\nToque na imagem para selecionar o item que está embaixo do dedo. Toque num lugar vazio para soltar a seleção.\nO losango cria um keyframe na posição do ponto de reprodução, para animar movimento, tamanho e opacidade."),
+        HelpTopic(id: "edit", symbol: "scissors", title: "Cortar e ajustar",
+                  body: "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez."),
+        HelpTopic(id: "text", symbol: "textformat", title: "Texto e legendas",
+                  body: "Texto adiciona um texto no ponto de reprodução; toque em Editar para mudar o conteúdo, a fonte, as cores e o estilo. Stickers são emojis que se comportam como texto.\nLegendas cria legendas automáticas com o reconhecimento de fala do próprio aparelho. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet."),
+        HelpTopic(id: "audio", symbol: "music.note", title: "Áudio",
+                  body: "No menu Áudio você adiciona música de Arquivos, grava uma narração ou transforma texto em fala.\nSelecione um áudio para mudar volume, velocidade, aplicar efeitos de voz ou marcar as batidas, que servem para alinhar os cortes ao ritmo.\nExtrair áudio separa o som de um clipe de vídeo."),
+        HelpTopic(id: "looks", symbol: "sparkles", title: "Filtros, efeitos e transições",
+                  body: "Filtros e Efeitos mostram uma miniatura do resultado. Toque num efeito de novo para tirá-lo; vários efeitos podem ser combinados.\nToque no marcador entre dois clipes para escolher uma transição e a duração dela.\nMistura combina uma sobreposição com o que está embaixo, como no modo Multiplicar."),
+        HelpTopic(id: "export", symbol: "square.and.arrow.up", title: "Exportar",
+                  body: "Exportar abre o painel de exportação. Escolha a resolução (480p a 4K) e os quadros por segundo, e toque em Exportar vídeo. Mantenha o app aberto até terminar.\nExportar só o áudio gera um arquivo .m4a.\nO arquivo fica também em Arquivos > No Meu iPhone > OpenCut > Exports, e você pode salvá-lo na galeria ou compartilhar.\nVídeos muito grandes usam uma cópia leve na prévia para ficarem fluidos, mas a exportação usa sempre o original."),
+        HelpTopic(id: "keys", symbol: "keyboard", title: "Atalhos e iPad",
+                  body: "Com teclado: Espaço toca e pausa; ⌘Z e ⇧⌘Z desfazem e refazem; ⌘C, ⌘X e ⌘V copiam, recortam e colam; ⌘D duplica; ⌘B divide; ⌘M põe um marcador; Delete exclui; as setas andam um quadro e ⌘ com as setas pulam entre marcadores.\nArraste vídeos, fotos ou áudios do app Arquivos para o editor para adicioná-los à trilha principal."),
+    ]
+
+    static let tour: [TourPage] = [
+        TourPage(id: "tour.1", symbol: "lock.shield", title: "Edição 100% no seu dispositivo", body: "Sem conta, sem servidor e sem enviar nada. Seus vídeos nunca saem do aparelho."),
+        TourPage(id: "tour.2", symbol: "timeline.selection", title: "Monte na linha do tempo", body: "Deslize para mover o ponto de reprodução, pince para dar zoom e toque num bloco para editá-lo."),
+        TourPage(id: "tour.3", symbol: "square.3.layers.3d", title: "Camadas e imagem", body: "Arraste um bloco para cima ou para baixo para mudar de camada. Mova, pince e gire direto na imagem."),
+        TourPage(id: "tour.4", symbol: "square.and.arrow.up", title: "Exporte e compartilhe", body: "Escolha a resolução, exporte em MP4 e salve na galeria ou compartilhe. Há mais dicas no botão de ajuda."),
+    ]
+}

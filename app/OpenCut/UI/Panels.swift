@@ -260,7 +260,7 @@ private struct FiltersPanel: View {
                             model.updateSelectedClip { $0.filter = nil }
                         }
                         ForEach(FilterLibrary.filters) { preset in
-                            ChoiceTile(title: preset.name, symbol: preset.symbol, isSelected: filter?.id == preset.id) {
+                            ChoiceTile(title: preset.name, symbol: preset.symbol, isSelected: filter?.id == preset.id, preview: .filter(preset.id)) {
                                 model.updateSelectedClip { $0.filter = FilterSetting(id: preset.id, intensity: $0.filter?.intensity ?? 1) }
                             }
                         }
@@ -330,7 +330,7 @@ private struct EffectsPanel: View {
             VStack(alignment: .leading, spacing: 16) {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 70))], spacing: 12) {
                     ForEach(FilterLibrary.effects) { preset in
-                        ChoiceTile(title: preset.name, symbol: preset.symbol, isSelected: effects.contains { $0.id == preset.id }) {
+                        ChoiceTile(title: preset.name, symbol: preset.symbol, isSelected: effects.contains { $0.id == preset.id }, preview: .effect(preset.id)) {
                             model.updateSelectedClip { clip in
                                 if let index = clip.effects.firstIndex(where: { $0.id == preset.id }) {
                                     clip.effects.remove(at: index)
@@ -386,6 +386,7 @@ private struct TextPanel: View {
                 TextField("Digite o texto", text: model.textBinding(\.text, fallback: ""), axis: .vertical)
                     .lineLimit(1 ... 4)
                     .focused($editing)
+                    .accessibilityIdentifier("text-field")
                     .padding(10)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Theme.raised))
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -458,7 +459,7 @@ private struct TransitionPanel: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 70))], spacing: 12) {
                     ChoiceTile(title: "Nenhuma", symbol: "nosign", isSelected: current == nil) { set(nil) }
                     ForEach(TransitionKind.allCases, id: \.self) { kind in
-                        ChoiceTile(title: kind.name, symbol: kind.symbol, isSelected: current?.kind == kind) {
+                        ChoiceTile(title: kind.name, symbol: kind.symbol, isSelected: current?.kind == kind, preview: .transition(kind)) {
                             set(ClipTransition(kind: kind, duration: current?.duration ?? 0.5))
                         }
                     }
@@ -1004,6 +1005,17 @@ private struct ExportPanel: View {
                             .padding(.vertical, 6)
                     }
                     .buttonStyle(.borderedProminent)
+                    Button {
+                        model.saveNow()
+                        exporter.start(model.project, audioOnly: true)
+                    } label: {
+                        Label("Exportar só o áudio", systemImage: "waveform")
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 6)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(model.project.clips.isEmpty && model.project.audio.isEmpty)
+                    .accessibilityIdentifier("export-audio")
                 case .preparing:
                     ProgressView("Preparando…").frame(maxWidth: .infinity)
                 case .exporting(let progress):
@@ -1017,12 +1029,13 @@ private struct ExportPanel: View {
                 case .finished(let url):
                     VStack(spacing: 14) {
                         Image(systemName: "checkmark.circle.fill").font(.system(size: 44)).foregroundStyle(.green)
-                        Text("Vídeo pronto").font(.headline)
+                        Text(url.pathExtension == "m4a" ? LocalizedStringKey("Áudio pronto") : LocalizedStringKey("Vídeo pronto")).font(.headline)
                         Text("Salvo também em Arquivos > No Meu iPhone > OpenCut > Exports.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                         HStack {
+                            if url.pathExtension != "m4a" {
                             Button {
                                 Task { message = await exporter.saveToPhotos(url) ?? "Salvo na galeria." }
                             } label: {
@@ -1030,6 +1043,7 @@ private struct ExportPanel: View {
                             }
                             .buttonStyle(.borderedProminent)
                             .disabled(exporter.savedToPhotos)
+                            }
                             ShareLink(item: url) {
                                 Label("Compartilhar", systemImage: "square.and.arrow.up")
                             }

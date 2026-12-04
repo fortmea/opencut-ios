@@ -341,6 +341,8 @@ struct OverlayItem: Codable, Sendable, Hashable, Identifiable {
     /// Start on the timeline, seconds.
     var start: Double
     var content: OverlayContent
+    /// Row on the timeline; higher draws on top. Nil in projects saved before layers existed.
+    var layer: Int?
 
     var duration: Double {
         switch content {
@@ -479,6 +481,8 @@ struct Project: Codable, Sendable, Hashable, Identifiable {
     var overlays: [OverlayItem] = []
     var audio: [AudioItem] = []
     var export = ExportSettings()
+    /// Ruler markers in seconds; nil when there are none (keeps old project files readable).
+    var markers: [Double]?
 
     init(name: String) {
         self.name = name

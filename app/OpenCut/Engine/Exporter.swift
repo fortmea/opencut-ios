@@ -34,11 +34,11 @@ final class Exporter {
         }
     }
 
-    func start(_ project: Project) {
+    func start(_ project: Project, audioOnly: Bool = false) {
         guard !isRunning else { return }
         savedToPhotos = false
         phase = .preparing
-        task = Task { await run(project) }
+        task = Task { await run(project, audioOnly: audioOnly) }
     }
 
     func cancel() {
@@ -51,23 +51,24 @@ final class Exporter {
         if !isRunning { phase = .idle }
     }
 
-    private func run(_ project: Project) async {
+    private func run(_ project: Project, audioOnly: Bool) async {
         let settings = project.export
         do {
             let size = project.renderSize(shortSide: settings.resolution.rawValue)
             let built = try await builder.build(project, renderSize: size, frameRate: settings.frameRate)
-            let preset = settings.codec == .hevc ? AVAssetExportPresetHEVCHighestQuality : AVAssetExportPresetHighestQuality
+            let preset = audioOnly ? AVAssetExportPresetAppleM4A
+                : settings.codec == .hevc ? AVAssetExportPresetHEVCHighestQuality : AVAssetExportPresetHighestQuality
             guard let session = AVAssetExportSession(asset: built.composition, presetName: preset) else {
                 phase = .failed("Este dispositivo não exporta nesse formato.")
                 return
             }
-            session.videoComposition = built.videoComposition
+            if !audioOnly { session.videoComposition = built.videoComposition }
             session.audioMix = built.audioMix
             session.audioTimePitchAlgorithm = .spectral
             self.session = session
 
             try FileManager.default.createDirectory(at: exportsFolder, withIntermediateDirectories: true)
-            let url = exportsFolder.appendingPathComponent(Self.fileName(for: project))
+            let url = exportsFolder.appendingPathComponent(Self.fileName(for: project, audioOnly: audioOnly))
             try? FileManager.default.removeItem(at: url)
 
             phase = .exporting(0)
@@ -79,7 +80,7 @@ final class Exporter {
                 }
             }
             defer { progressTask.cancel() }
-            try await session.export(to: url, as: .mp4)
+            try await session.export(to: url, as: audioOnly ? .m4a : .mp4)
             phase = .finished(url)
         } catch is CancellationError {
             phase = .idle
@@ -110,7 +111,7 @@ final class Exporter {
         }
     }
 
-    static func fileName(for project: Project) -> String {
+    static func fileName(for project: Project, audioOnly: Bool = false) -> String {
         let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: " -_"))
         let cleaned = String(project.name.unicodeScalars.filter { allowed.contains($0) }).trimmingCharacters(in: .whitespaces)
         let base = cleaned.isEmpty ? "OpenCut" : cleaned
@@ -118,6 +119,6 @@ final class Exporter {
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd HHmmss"
         let stamp = formatter.string(from: Date())
-        return "\(base) \(stamp).mp4"
+        return "\(base) \(stamp).\(audioOnly ? "m4a" : "mp4")"
     }
 }

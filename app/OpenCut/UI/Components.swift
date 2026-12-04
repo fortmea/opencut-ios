@@ -58,6 +58,7 @@ struct ToolButton: View {
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
+        .accessibilityIdentifier("tool-\(title)")
     }
 }
 
@@ -89,6 +90,8 @@ struct ValueSlider: View {
             Slider(value: $value, in: range, onEditingChanged: { editing in
                 editing ? model.beginInteraction() : model.endInteraction()
             })
+            .accessibilityIdentifier("slider-\(title)")
+            .accessibilityValue(String(format: "%.4f", value))
         }
     }
 }
@@ -135,15 +138,16 @@ struct ChoiceTile: View {
     let title: String
     let symbol: String
     let isSelected: Bool
+    var preview: LookPreview?
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             VStack(spacing: 6) {
-                Image(systemName: symbol)
-                    .font(.system(size: 20))
+                tileImage
                     .frame(width: 58, height: 58)
                     .background(RoundedRectangle(cornerRadius: 12).fill(Theme.raised))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(isSelected ? Theme.accent : .clear, lineWidth: 2.5))
                 Text(LocalizedStringKey(title))
                     .font(.caption2)
@@ -153,6 +157,17 @@ struct ChoiceTile: View {
             .frame(width: 70)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("tile-\(title)")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    @ViewBuilder
+    private var tileImage: some View {
+        if let preview, let image = LookThumbnails.image(for: preview) {
+            Image(decorative: image, scale: 2).resizable().scaledToFill()
+        } else {
+            Image(systemName: symbol).font(.system(size: 20))
+        }
     }
 }
 
@@ -166,6 +181,7 @@ struct PanelContainer<Content: View>: View {
         VStack(spacing: 0) {
             HStack {
                 Text(LocalizedStringKey(title)).font(.headline)
+                    .accessibilityIdentifier("panel-title")
                 Spacer()
                 Button {
                     model.panel = nil
@@ -176,6 +192,7 @@ struct PanelContainer<Content: View>: View {
                         .background(Circle().fill(Theme.raised))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("panel-done")
             }
             .padding(.horizontal, 16)
             .padding(.top, 14)
@@ -210,5 +227,33 @@ extension View {
             }
         }
         .animation(.spring(duration: 0.3), value: message.wrappedValue)
+    }
+}
+
+// MARK: - Accessibility summaries (read by the UI tests)
+
+extension Clip {
+    /// Everything about the clip a user can change, as `key=value;` pairs.
+    var accessibilitySummary: String {
+        [
+            "filter=\(filter?.id ?? "")", "fx=\(effects.count)", "adj=\(adjust.isNeutral ? 0 : 1)",
+            "mask=\(mask?.kind.rawValue ?? "")", "crop=\(crop.isFull ? 0 : 1)", "turn=\(rotationSteps)",
+            "flip=\(flipH ? "h" : "")\(flipV ? "v" : "")", "kf=\(keyframes.count)", "bg=\(removeBackground ? 1 : 0)",
+            "key=\(chromaKey == nil ? 0 : 1)", "curve=\(speedCurve?.rawValue ?? "")", "muted=\(muted ? 1 : 0)",
+            "vol=\(String(format: "%.2f", volume))", "blend=\(blend.rawValue)", "animIn=\(animationIn.kind.rawValue)",
+            "animOut=\(animationOut.kind.rawValue)", "stab=\(stabilization == nil ? 0 : 1)",
+            "transition=\(transitionOut?.kind.rawValue ?? "")", "fadeIn=\(String(format: "%.1f", fadeIn))",
+        ].joined(separator: ";")
+    }
+}
+
+extension TextItem {
+    var accessibilitySummary: String {
+        [
+            "text=\(text.replacingOccurrences(of: ";", with: ","))", "sticker=\(isSticker ? 1 : 0)", "caption=\(isCaption ? 1 : 0)",
+            "kf=\(keyframes.count)", "animIn=\(animationIn.kind.rawValue)", "animOut=\(animationOut.kind.rawValue)",
+            "size=\(String(format: "%.3f", style.size))", "outline=\(style.strokeColor == nil ? 0 : 1)", "bgfill=\(style.backgroundColor == nil ? 0 : 1)",
+            "shadow=\(style.shadow ? 1 : 0)", "glow=\(style.glowColor == nil ? 0 : 1)", "align=\(style.alignment.rawValue)",
+        ].joined(separator: ";")
     }
 }

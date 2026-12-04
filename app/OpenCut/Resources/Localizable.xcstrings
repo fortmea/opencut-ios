@@ -171,6 +171,16 @@
         }
       }
     },
+    "Ajuda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
+          }
+        }
+      }
+    },
     "Ajustar": {
       "localizations": {
         "en": {
@@ -321,12 +331,32 @@
         }
       }
     },
+    "Arraste um bloco para cima ou para baixo para mudar de camada. Mova, pince e gire direto na imagem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag a block up or down to change layer. Move, pinch and rotate right on the picture."
+          }
+        }
+      }
+    },
     "Arraste, aperte e gire direto na prévia. Com keyframes (◇), cada mudança vale para o ponto do cursor.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Drag, pinch and rotate right in the preview. With keyframes (◇), each change applies to the playhead position."
+          }
+        }
+      }
+    },
+    "Atalhos e iPad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcuts and iPad"
           }
         }
       }
@@ -421,6 +451,46 @@
         }
       }
     },
+    "Camada abaixo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layer down"
+          }
+        }
+      }
+    },
+    "Camada acima": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layer up"
+          }
+        }
+      }
+    },
+    "Camadas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layers"
+          }
+        }
+      }
+    },
+    "Camadas e imagem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layers and picture"
+          }
+        }
+      }
+    },
     "Cancelar": {
       "localizations": {
         "en": {
@@ -457,6 +527,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clip reversed (no sound)."
+          }
+        }
+      }
+    },
+    "Colar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste"
+          }
+        }
+      }
+    },
+    "Com teclado: Espaço toca e pausa; ⌘Z e ⇧⌘Z desfazem e refazem; ⌘C, ⌘X e ⌘V copiam, recortam e colam; ⌘D duplica; ⌘B divide; ⌘M põe um marcador; Delete exclui; as setas andam um quadro e ⌘ com as setas pulam entre marcadores.\nArraste vídeos, fotos ou áudios do app Arquivos para o editor para adicioná-los à trilha principal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With a keyboard: Space plays and pauses; ⌘Z and ⇧⌘Z undo and redo; ⌘C, ⌘X and ⌘V copy, cut and paste; ⌘D duplicates; ⌘B splits; ⌘M adds a marker; Delete removes; the arrow keys step one frame and ⌘ with the arrows jumps between markers.\nDrag videos, photos or audio from the Files app onto the editor to add them to the main track."
+          }
+        }
+      }
+    },
+    "Com um item selecionado, arraste a imagem para mover, pince para mudar o tamanho e gire com dois dedos. A imagem encaixa no centro e nos ângulos retos.\nToque na imagem para selecionar o item que está embaixo do dedo. Toque num lugar vazio para soltar a seleção.\nO losango cria um keyframe na posição do ponto de reprodução, para animar movimento, tamanho e opacidade.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With an item selected, drag the picture to move it, pinch to resize and turn it with two fingers. It snaps to the centre and to right angles.\nTap the picture to select the item under your finger. Tap an empty spot to deselect.\nThe diamond adds a keyframe at the playhead, to animate position, size and opacity."
+          }
+        }
+      }
+    },
+    "Começar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get started"
           }
         }
       }
@@ -521,6 +631,16 @@
         }
       }
     },
+    "Continuar: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue: %@"
+          }
+        }
+      }
+    },
     "Contorno": {
       "localizations": {
         "en": {
@@ -551,12 +671,32 @@
         }
       }
     },
+    "Copiado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied."
+          }
+        }
+      }
+    },
     "Copiadora": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Copy machine"
+          }
+        }
+      }
+    },
+    "Copiar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
           }
         }
       }
@@ -587,6 +727,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Colour to remove"
+          }
+        }
+      }
+    },
+    "Cortar e ajustar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cut and adjust"
           }
         }
       }
@@ -771,6 +921,26 @@
         }
       }
     },
+    "Deslize a linha do tempo para mover o ponto de reprodução, que fica sempre no centro. Pince para dar zoom.\nToque num bloco para selecioná-lo; toque de novo para soltar. Arraste as bordas de um bloco selecionado para aparar.\nSegure e arraste um bloco para movê-lo no tempo ou reordenar os clipes da trilha principal.\nO botão Marcador põe uma bandeira na régua; use os botões de marcador anterior e próximo para pular entre elas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe the timeline to move the playhead, which always stays in the centre. Pinch to zoom.\nTap a block to select it; tap again to deselect. Drag the edges of a selected block to trim.\nPress and drag a block to move it in time or to reorder the clips of the main track.\nThe Marker button puts a flag on the ruler; use the previous and next marker buttons to jump between them."
+          }
+        }
+      }
+    },
+    "Deslize para mover o ponto de reprodução, pince para dar zoom e toque num bloco para editá-lo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe to move the playhead, pinch to zoom and tap a block to edit it."
+          }
+        }
+      }
+    },
     "Diferença": {
       "localizations": {
         "en": {
@@ -817,6 +987,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Split"
+          }
+        }
+      }
+    },
+    "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split cuts the clip at the playhead. Duplicate, Copy, Paste and Delete work on any item; copy and paste also work between projects.\nSpeed goes from 0.1x to 10x and has curves such as Hero and Jump. Volume, Animation, Filters, Adjust, Effects, Crop, Mask, Chroma key and Remove background are on the tool bar.\nStabilise, Freeze and Reverse take a few seconds on long clips.\nSelect opens multi-select, to apply one action to several clips at once."
           }
         }
       }
@@ -886,7 +1066,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Editing 100% on your device"
+            "value": "On-device editing"
           }
         }
       }
@@ -937,6 +1117,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scale"
+          }
+        }
+      }
+    },
+    "Escolha a resolução, exporte em MP4 e salve na galeria ou compartilhe. Há mais dicas no botão de ajuda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the resolution, export to MP4 and save to your library or share it. More tips are behind the help button."
           }
         }
       }
@@ -1121,6 +1311,16 @@
         }
       }
     },
+    "Exportar abre o painel de exportação. Escolha a resolução (480p a 4K) e os quadros por segundo, e toque em Exportar vídeo. Mantenha o app aberto até terminar.\nExportar só o áudio gera um arquivo .m4a.\nO arquivo fica também em Arquivos > No Meu iPhone > OpenCut > Exports, e você pode salvá-lo na galeria ou compartilhar.\nVídeos muito grandes usam uma cópia leve na prévia para ficarem fluidos, mas a exportação usa sempre o original.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export opens the export panel. Choose the resolution (480p to 4K) and frames per second, and tap Export video. Keep the app open until it finishes.\nExport audio only creates an .m4a file.\nThe file is also in Files > On My iPhone > OpenCut > Exports, and you can save it to your library or share it.\nVery large videos use a light copy in the preview to stay smooth, but the export always uses the original."
+          }
+        }
+      }
+    },
     "Exportar de novo": {
       "localizations": {
         "en": {
@@ -1141,12 +1341,32 @@
         }
       }
     },
+    "Exportar só o áudio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export audio only"
+          }
+        }
+      }
+    },
     "Exportar vídeo": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Export video"
+          }
+        }
+      }
+    },
+    "Exporte e compartilhe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export and share"
           }
         }
       }
@@ -1187,6 +1407,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filters"
+          }
+        }
+      }
+    },
+    "Filtros e Efeitos mostram uma miniatura do resultado. Toque num efeito de novo para tirá-lo; vários efeitos podem ser combinados.\nToque no marcador entre dois clipes para escolher uma transição e a duração dela.\nMistura combina uma sobreposição com o que está embaixo, como no modo Multiplicar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filters and Effects show a thumbnail of the result. Tap an effect again to remove it; several effects can be combined.\nTap the marker between two clips to choose a transition and its duration.\nBlend combines an overlay with what is underneath, like Multiply."
+          }
+        }
+      }
+    },
+    "Filtros, efeitos e transições": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filters, effects and transitions"
           }
         }
       }
@@ -1531,6 +1771,16 @@
         }
       }
     },
+    "Linha do tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timeline"
+          }
+        }
+      }
+    },
     "Livre": {
       "localizations": {
         "en": {
@@ -1591,6 +1841,36 @@
         }
       }
     },
+    "Marcador adicionado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marker added."
+          }
+        }
+      }
+    },
+    "Marcador anterior": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous marker"
+          }
+        }
+      }
+    },
+    "Marcador removido.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marker removed."
+          }
+        }
+      }
+    },
     "Marcar batidas": {
       "localizations": {
         "en": {
@@ -1631,6 +1911,16 @@
         }
       }
     },
+    "Mexer na imagem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working on the picture"
+          }
+        }
+      }
+    },
     "Mistura": {
       "localizations": {
         "en": {
@@ -1647,6 +1937,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montage"
+          }
+        }
+      }
+    },
+    "Monte na linha do tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build on the timeline"
           }
         }
       }
@@ -1801,6 +2101,16 @@
         }
       }
     },
+    "No menu Áudio você adiciona música de Arquivos, grava uma narração ou transforma texto em fala.\nSelecione um áudio para mudar volume, velocidade, aplicar efeitos de voz ou marcar as batidas, que servem para alinhar os cortes ao ritmo.\nExtrair áudio separa o som de um clipe de vídeo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Audio menu adds music from Files, records a voice-over or turns text into speech.\nSelect an audio item to change volume and speed, apply voice effects or mark the beats, which help line cuts up with the rhythm.\nExtract audio separates the sound of a video clip."
+          }
+        }
+      }
+    },
     "Noite": {
       "localizations": {
         "en": {
@@ -1847,6 +2157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not open: %@"
+          }
+        }
+      }
+    },
+    "Não foi possível copiar a mídia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not copy the media."
           }
         }
       }
@@ -2131,6 +2451,16 @@
         }
       }
     },
+    "Primeiros passos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting started"
+          }
+        }
+      }
+    },
     "Processo": {
       "localizations": {
         "en": {
@@ -2177,6 +2507,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Projects"
+          }
+        }
+      }
+    },
+    "Próximo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "Próximo marcador": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next marker"
+          }
+        }
+      }
+    },
+    "Pular": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
           }
         }
       }
@@ -2511,6 +2871,26 @@
         }
       }
     },
+    "Sem conta, sem servidor e sem enviar nada. Seus vídeos nunca saem do aparelho.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No account, no server and nothing uploaded. Your videos never leave the device."
+          }
+        }
+      }
+    },
+    "Sem mais marcadores.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No more markers."
+          }
+        }
+      }
+    },
     "Sem permissão para o microfone. Ative em Ajustes > OpenCut.": {
       "localizations": {
         "en": {
@@ -2577,6 +2957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Overlay"
+          }
+        }
+      }
+    },
+    "Sobreposições, textos e stickers ficam em camadas acima da trilha principal. Quanto mais alta a camada, mais à frente ela aparece.\nSegure um bloco e arraste para cima ou para baixo para mudar de camada, ou use os botões Camada acima e Camada abaixo.\nItens que se sobrepõem no tempo nunca dividem a mesma camada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overlays, texts and stickers sit on layers above the main track. The higher the layer, the closer to the front it is drawn.\nPress and drag a block up or down to change layer, or use the Layer up and Layer down buttons.\nItems that overlap in time never share a layer."
           }
         }
       }
@@ -2741,6 +3131,26 @@
         }
       }
     },
+    "Texto adiciona um texto no ponto de reprodução; toque em Editar para mudar o conteúdo, a fonte, as cores e o estilo. Stickers são emojis que se comportam como texto.\nLegendas cria legendas automáticas com o reconhecimento de fala do próprio aparelho. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text adds a text at the playhead; tap Edit to change the content, font, colours and style. Stickers are emojis that behave like text.\nCaptions creates automatic captions with the device's own speech recognition. If the language has no model on the device, the app says so and does not use the internet."
+          }
+        }
+      }
+    },
+    "Texto e legendas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text and captions"
+          }
+        }
+      }
+    },
     "Texto para fala": {
       "localizations": {
         "en": {
@@ -2757,6 +3167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Top"
+          }
+        }
+      }
+    },
+    "Toque em Novo projeto e escolha vídeos e fotos da galeria, ou use Vazio e adicione depois pelo botão + da linha do tempo.\nTudo fica salvo automaticamente no aparelho. Nada é enviado para a internet.\nO botão Continuar, na biblioteca, abre o último projeto que você editou.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap New project and pick videos and photos from your library, or use Empty and add them later with the + button on the timeline.\nEverything is saved automatically on your device. Nothing is sent to the internet.\nThe Continue button in the library opens the project you edited last."
           }
         }
       }
@@ -2851,6 +3271,16 @@
         }
       }
     },
+    "Ver o tour de novo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the tour again"
+          }
+        }
+      }
+    },
     "Vibração": {
       "localizations": {
         "en": {
@@ -2937,6 +3367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Audio"
+          }
+        }
+      }
+    },
+    "Áudio pronto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio ready"
           }
         }
       }

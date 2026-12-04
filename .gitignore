@@ -6,3 +6,4 @@ app/Payload/
 *.xcresult
 .DS_Store
 .specify/feature.json
+.envrc

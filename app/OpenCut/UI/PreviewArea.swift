@@ -26,9 +26,18 @@ struct PreviewArea: View {
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("preview")
+            .accessibilityValue(previewSummary)
         }
         .padding(.vertical, 6)
         .clipped()
+    }
+
+    private var previewSummary: String {
+        guard let state = model.selectedMotion else { return "sel=none" }
+        return String(format: "sel=item;x=%.4f;y=%.4f;scale=%.4f;rot=%.2f;opacity=%.3f", state.transform.x, state.transform.y,
+                      state.transform.scale, state.transform.rotation, state.opacity)
     }
 
     private func fittedSize(in available: CGSize) -> CGSize {
@@ -111,7 +120,7 @@ struct PreviewArea: View {
     /// Taps select the top item under the finger; elsewhere they clear the selection or play.
     private func tap(at location: CGPoint, canvas: CGSize) {
         let time = model.time
-        let candidates = model.project.overlays.reversed().sorted { a, b in (a.text != nil ? 1 : 0) > (b.text != nil ? 1 : 0) }
+        let candidates = model.project.overlaysBackToFront().reversed()
         for item in candidates where item.start <= time && time < item.end {
             let selection = Selection.overlay(item.id)
             let state = Motion.keyframed(item.visual, at: time - item.start)
@@ -124,7 +133,12 @@ struct PreviewArea: View {
                 }
             }
         }
-        if model.selection != nil {
+        if let clip = model.clipAtPlayhead, model.selection != .clip(clip.id),
+           let frame = frame(of: .clip(clip.id), state: Motion.keyframed(clip, at: time - (model.project.start(ofClip: clip.id) ?? 0)), canvas: canvas),
+           CGRect(x: frame.center.x - frame.size.width / 2, y: frame.center.y - frame.size.height / 2,
+                  width: frame.size.width, height: frame.size.height).contains(location) {
+            model.selection = .clip(clip.id)
+        } else if model.selection != nil {
             model.selection = nil
         } else {
             model.togglePlay()

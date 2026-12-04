@@ -12,6 +12,11 @@ enum Selection: Hashable, Sendable {
 /// Editing operations. Each is a pure mutation of the project value; the editor wraps them in
 /// undo steps.
 extension Project {
+    /// Every media file the project uses.
+    var allMedia: [MediaRef] {
+        clips.map(\.media) + overlays.compactMap { $0.clip?.media } + audio.map(\.media)
+    }
+
     // MARK: Lookup
 
     func clipIndex(_ id: UUID) -> Int? { clips.firstIndex { $0.id == id } }
@@ -204,6 +209,8 @@ extension Project {
         var item = OverlayItem(start: max(0, start), content: content)
         // A clip overlay is addressed by the same id as its clip.
         if case .clip(let clip) = content { item.id = clip.id }
+        materializeLayers()
+        item.layer = topFreeLayer(start: item.start, end: item.end, excluding: nil)
         overlays.append(item)
         return item.id
     }

@@ -20,6 +20,9 @@ struct EditorTimeline: View {
     static let mainHeight: CGFloat = 58
     static let laneHeight: CGFloat = 30
     static let audioHeight: CGFloat = 34
+    static let rowSpacing: CGFloat = 5
+    /// How far a trim handle sticks out of its block.
+    static let handleOverhang: CGFloat = 14
 
     private var pps: Double { model.pixelsPerSecond }
 
@@ -29,14 +32,17 @@ struct EditorTimeline: View {
             let contentWidth = max(1, model.duration * pps)
             ScrollView(.horizontal, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 6) {
-                    TimeRuler(duration: model.duration, pps: pps)
+                    TimeRuler(duration: model.duration, pps: pps, markers: model.project.sortedMarkers)
                         .frame(width: contentWidth, height: 18)
                     ScrollView(.vertical, showsIndicators: false) {
                         tracks(contentWidth: contentWidth)
+                            .padding(.leading, Self.handleOverhang)
                             .padding(.bottom, 10)
                     }
-                    // Room after the end for the "+" button of the main track.
-                    .frame(width: contentWidth + 70, alignment: .leading)
+                    // Room after the end for the "+" button of the main track, and before the start for the
+                    // leading trim handle of a block at time 0 (it sits outside the block).
+                    .frame(width: contentWidth + 70 + Self.handleOverhang, alignment: .leading)
+                    .offset(x: -Self.handleOverhang)
                 }
                 .padding(.leading, half)
                 .frame(width: contentWidth + 2 * half, alignment: .leading)
@@ -47,6 +53,10 @@ struct EditorTimeline: View {
                 )
             }
             .scrollPosition($position)
+            .accessibilityIdentifier("timeline")
+            .accessibilityValue(String(format: "time=%.3f;zoom=%.2f;clips=%d;overlays=%d;audio=%d;duration=%.3f;markers=%d", model.time, model.pixelsPerSecond,
+                                       model.project.clips.count, model.project.overlays.count, model.project.audio.count, model.duration,
+                                       model.project.sortedMarkers.count))
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 geometry.contentOffset.x
             } action: { _, offset in
@@ -89,24 +99,16 @@ struct EditorTimeline: View {
 
     @ViewBuilder
     private func tracks(contentWidth: CGFloat) -> some View {
-        let lanes = Timeline.overlayLanes(model.project.overlays)
-        let textLaneCount = (lanes.text.values.max() ?? -1) + 1
-        let mediaLaneCount = (lanes.media.values.max() ?? -1) + 1
+        let rows = model.project.overlayRows()
         let audioLanes = Timeline.audioLanes(model.project.audio)
         let audioLaneCount = (audioLanes.values.max() ?? -1) + 1
 
-        VStack(alignment: .leading, spacing: 5) {
-            ForEach(Array(0 ..< textLaneCount).reversed(), id: \.self) { lane in
-                laneRow(height: Self.laneHeight) {
-                    ForEach(model.project.overlays.filter { $0.text != nil && lanes.text[$0.id] == lane }) { item in
-                        OverlayBlock(model: model, item: item, pps: pps, height: Self.laneHeight)
-                    }
-                }
-            }
-            ForEach(Array(0 ..< mediaLaneCount).reversed(), id: \.self) { lane in
-                laneRow(height: Self.laneHeight + 8) {
-                    ForEach(model.project.overlays.filter { $0.clip != nil && lanes.media[$0.id] == lane }) { item in
-                        OverlayBlock(model: model, item: item, pps: pps, height: Self.laneHeight + 8)
+        VStack(alignment: .leading, spacing: Self.rowSpacing) {
+            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                let height = row.contains { $0.clip != nil } ? Self.laneHeight + 8 : Self.laneHeight
+                laneRow(height: height) {
+                    ForEach(row) { item in
+                        OverlayBlock(model: model, item: item, pps: pps, height: height)
                     }
                 }
             }
@@ -157,6 +159,7 @@ struct EditorTimeline: View {
                     .foregroundStyle(.black)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("add-media")
             .offset(x: end * pps + 10)
         }
         .frame(width: contentWidth + 60, height: Self.mainHeight, alignment: .leading)
@@ -168,9 +171,23 @@ struct EditorTimeline: View {
 private struct TimeRuler: View {
     let duration: Double
     let pps: Double
+    var markers: [Double] = []
 
     var body: some View {
         Canvas { context, size in
+            for marker in markers {
+                let x = marker * pps
+                var flag = Path()
+                flag.move(to: CGPoint(x: x, y: 0))
+                flag.addLine(to: CGPoint(x: x + 8, y: 4))
+                flag.addLine(to: CGPoint(x: x, y: 8))
+                flag.closeSubpath()
+                context.fill(flag, with: .color(Theme.accent))
+                var pole = Path()
+                pole.move(to: CGPoint(x: x, y: 0))
+                pole.addLine(to: CGPoint(x: x, y: 18))
+                context.stroke(pole, with: .color(Theme.accent), lineWidth: 1.5)
+            }
             let steps: [Double] = [0.5, 1, 2, 5, 10, 15, 30, 60, 120]
             let major = steps.first { $0 * pps >= 70 } ?? 120
             let minor = major / 5
@@ -236,6 +253,9 @@ private struct ClipBlock: View {
         .offset(x: start * pps + moveOffset)
         .onTapGesture { model.select(.clip(clip.id)) }
         .gesture(reorder)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("clip-\(index)")
+        .accessibilityValue(String(format: "start=%.3f;dur=%.3f;speed=%.2f;sel=%d;src=%.3f;", start, clip.duration, clip.speed, isSelected ? 1 : 0, clip.sourceStart) + clip.accessibilitySummary)
     }
 
     private var badges: some View {
@@ -362,6 +382,7 @@ struct TrimHandles: View {
             .frame(width: 14, height: height)
             .overlay(Capsule().fill(Color.black.opacity(0.5)).frame(width: 3, height: height * 0.4))
             .contentShape(Rectangle().inset(by: -6))
+            .accessibilityIdentifier(edge == .leading ? "trim-leading" : "trim-trailing")
             .highPriorityGesture(
                 DragGesture(minimumDistance: 0, coordinateSpace: .global)
                     .onChanged { value in
@@ -400,6 +421,7 @@ private struct TransitionMarker: View {
                 .foregroundStyle(isSelected ? .white : .black)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("transition-\(index)")
     }
 }
 
@@ -411,6 +433,7 @@ private struct OverlayBlock: View {
     let pps: Double
     let height: CGFloat
     @State private var moveOffset: CGFloat = 0
+    @State private var liftOffset: CGFloat = 0
     @State private var moving = false
 
     private var isSelected: Bool { model.isSelected(.overlay(item.id)) }
@@ -450,9 +473,13 @@ private struct OverlayBlock: View {
         }
         .scaleEffect(moving ? 1.05 : 1)
         .zIndex(moving || isSelected ? 5 : 0)
-        .offset(x: item.start * pps + moveOffset)
+        .offset(x: item.start * pps + moveOffset, y: liftOffset)
         .onTapGesture { model.select(.overlay(item.id)) }
         .gesture(move)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("overlay-\(model.project.overlayIndex(item.id) ?? -1)")
+        .accessibilityValue(String(format: "start=%.3f;dur=%.3f;layer=%d;sel=%d;kind=%@", item.start, item.duration,
+                                   model.project.overlayLayers()[item.id] ?? 0, isSelected ? 1 : 0, item.text == nil ? "clip" : "text") + ";" + (item.clip?.accessibilitySummary ?? item.text?.accessibilitySummary ?? ""))
     }
 
     private var label: String {
@@ -470,14 +497,22 @@ private struct OverlayBlock: View {
                         model.selection = .overlay(item.id)
                     }
                     moveOffset = drag?.translation.width ?? 0
+                    liftOffset = drag?.translation.height ?? 0
                 }
             }
             .onEnded { _ in
                 let newStart = max(0, item.start + Double(moveOffset) / pps)
+                // Dragging up or down by a row moves the item to the layer above or below.
+                let pitch = Double(height + EditorTimeline.rowSpacing)
+                let rows = Int((-Double(liftOffset) / pitch).rounded())
                 moving = false
                 moveOffset = 0
+                liftOffset = 0
                 let id = item.id
-                model.edit { $0.updateOverlay(id) { $0.start = newStart } }
+                model.edit { project in
+                    project.updateOverlay(id) { $0.start = newStart }
+                    if rows != 0 { project.moveOverlayLayer(id, by: rows) }
+                }
             }
     }
 
@@ -576,6 +611,10 @@ private struct AudioBlock: View {
         .offset(x: item.start * pps + moveOffset)
         .onTapGesture { model.select(.audio(item.id)) }
         .gesture(move)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("audio-\(model.project.audioIndex(item.id) ?? -1)")
+        .accessibilityValue(String(format: "start=%.3f;dur=%.3f;sel=%d;beats=%d;vol=%.2f", item.start, item.duration, isSelected ? 1 : 0,
+                                   item.beats?.count ?? 0, item.volume) + String(format: ";speed=%.2f;fadeIn=%.1f", item.speed, item.fadeIn))
         .task(id: item.media.fileName) {
             let key = item.media.fileName
             if let cached = TimelineMediaCache.shared.waveforms[key] {

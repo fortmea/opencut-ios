@@ -50,6 +50,17 @@ Status (2026-12-03): features 001–032 built; host tests run in CI; **untested 
 - Whether every PhotosPicker video arrives as a file with a usable extension (`.mov`/`.mp4`).
 - Export time and heat for 4K HEVC.
 
+## UI tests
+
+`app/OpenCutUITests` (scheme `OpenCutUI`) drives the app with gestures; matrix and roadmap in
+`specs/testing/ui-test-matrix.md`. Seed scenarios are DEBUG-only (`-UITestScenario`).
+
+## Docs site
+
+`docs/` is a Jekyll site served by GitHub Pages (branch `main`, folder `/docs`). Guide pages are generated
+content in two languages; media in `docs/assets` comes from `scripts/docs-media.sh` (opt-in UI tests
+`DocShotsTests`, `DocVideosTests`). In-app help text: `app/OpenCut/Help/HelpContent.swift`, keep it in sync with the guide.
+
 ## Building
 
 ```

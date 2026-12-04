@@ -18,6 +18,8 @@ struct ProjectSummary: Identifiable, Hashable, Sendable {
 @Observable
 final class ProjectStore {
     private(set) var summaries: [ProjectSummary] = []
+    /// Copied item and the project it came from, shared by every open editor.
+    var clipboard: (content: ClipboardContent, source: UUID)?
     private(set) var loadError: String?
 
     let documents: URL

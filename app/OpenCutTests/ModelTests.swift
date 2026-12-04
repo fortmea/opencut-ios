@@ -500,3 +500,142 @@ struct LocalizationTests {
         #expect(english.localizedString(forKey: "%lld batidas marcadas.", value: nil, table: nil) == "%lld beats marked.")
     }
 }
+
+struct LayerTests {
+    private func text(_ name: String, at start: Double, length: Double = 2) -> (OverlayContent, Double) {
+        (.text(TextItem(text: name, duration: length)), start)
+    }
+
+    private func project() -> (Project, [UUID]) {
+        var project = Project(name: "x")
+        project.clips = [Clip(media: video("a.mov", duration: 10), sourceDuration: 10)]
+        var ids: [UUID] = []
+        for (name, start) in [("A", 0.0), ("B", 5.0)] {
+            let (content, at) = text(name, at: start)
+            ids.append(project.addOverlay(content, at: at))
+        }
+        return (project, ids)
+    }
+
+    @Test func itemsThatDoNotOverlapShareTheTopLayer() {
+        let (project, ids) = project()
+        #expect(project.overlayRows().count == 1)
+        #expect(project.overlays.allSatisfy { $0.layer == project.overlays[0].layer })
+        #expect(ids.count == 2)
+    }
+
+    @Test func anOverlappingItemGetsAHigherLayerAndDrawsOnTop() {
+        var (project, ids) = project()
+        project.updateOverlay(ids[1]) { $0.start = 1 } // now overlaps A
+        project.normalizeOverlayLayers()
+        let layers = project.overlayLayers()
+        #expect(layers[ids[1]]! > layers[ids[0]]!)
+        #expect(project.overlaysBackToFront().last?.id == ids[1])
+        #expect(project.overlayRows().first?.first?.id == ids[1])
+    }
+
+    @Test func movingAnItemUpAndDownChangesTheDrawOrder() {
+        var (project, ids) = project()
+        project.updateOverlay(ids[1]) { $0.start = 1 }
+        project.normalizeOverlayLayers()
+        // B is in front; send it down one layer, to A's row, where it overlaps: it lands just above A again.
+        project.moveOverlayLayer(ids[0], by: 1)
+        #expect(project.overlaysBackToFront().last?.id == ids[0])
+        project.moveOverlayLayer(ids[0], by: -1)
+        #expect(project.overlaysBackToFront().last?.id == ids[1])
+    }
+
+    @Test func movingPastTheTopMakesANewLayerAndTheOnlyTopItemStaysPut() {
+        var (project, ids) = project()
+        let before = project.overlayLayers()
+        project.moveOverlayLayer(ids[0], by: 1) // A shares the only layer with B: goes above
+        #expect(project.overlayLayers()[ids[0]]! > before[ids[0]]!)
+        let top = project.overlayLayers()[ids[0]]
+        project.moveOverlayLayer(ids[0], by: 3) // alone in the top layer: no change
+        #expect(project.overlayLayers()[ids[0]] == top)
+    }
+
+    @Test func oldProjectsKeepTheirLayoutUntilEdited() {
+        var project = Project(name: "old")
+        project.overlays = [
+            OverlayItem(start: 0, content: .text(TextItem(text: "t", duration: 2))),
+            OverlayItem(start: 0, content: .clip(Clip(media: video("b.mov"), sourceDuration: 2))),
+        ]
+        let layers = project.overlayLayers()
+        // Media rows first, text rows above them.
+        #expect(layers[project.overlays[1].id]! < layers[project.overlays[0].id]!)
+        project.normalizeOverlayLayers()
+        #expect(project.overlays.allSatisfy { $0.layer == nil })
+    }
+}
+
+@Suite("Markers")
+struct MarkerTests {
+    @Test func toggleAddsAndRemoves() {
+        var project = Project(name: "m")
+        let first = project.toggleMarker(at: 2)
+        let second = project.toggleMarker(at: 5)
+        #expect(first && second)
+        #expect(project.sortedMarkers == [2, 5])
+        let third = project.toggleMarker(at: 2.05)
+        #expect(!third, "near an existing marker removes it")
+        #expect(project.sortedMarkers == [5])
+        _ = project.toggleMarker(at: 5)
+        #expect(project.markers == nil)
+    }
+
+    @Test func neighbours() {
+        var project = Project(name: "m")
+        for t in [1.0, 3.0, 6.0] { project.toggleMarker(at: t) }
+        #expect(project.marker(after: 3) == 6)
+        #expect(project.marker(before: 3) == 1)
+        #expect(project.marker(before: 1) == nil)
+        #expect(project.marker(after: 6) == nil)
+    }
+
+    @Test func oldProjectsWithoutMarkersStillDecode() throws {
+        let data = try JSONEncoder().encode(Project(name: "old"))
+        let decoded = try JSONDecoder().decode(Project.self, from: data)
+        #expect(decoded.markers == nil)
+    }
+}
+
+@Suite("Clipboard")
+@MainActor
+struct ClipboardTests {
+    private func media(_ name: String) -> MediaRef {
+        MediaRef(fileName: name, kind: .video, width: 320, height: 240, duration: 4, hasAudio: true)
+    }
+
+    @Test func pastedClipGetsNewIdsAndLandsAtThePlayhead() throws {
+        var source = Project(name: "a")
+        let clip = EditorModel.clip(for: media("a.mov"))
+        source.clips = [clip, EditorModel.clip(for: media("b.mov"))]
+        source.clips[0].transitionOut = ClipTransition(kind: .dissolve, duration: 0.5)
+        let content = try #require(source.clipboardContent(of: .clip(clip.id)))
+        var target = Project(name: "b")
+        target.clips = [EditorModel.clip(for: media("c.mov"))]
+        let selection = target.paste(content, at: 100)
+        #expect(target.clips.count == 2)
+        guard case .clip(let id) = selection else { Issue.record("not a clip"); return }
+        #expect(id != clip.id)
+        #expect(target.clips.last?.transitionOut == nil)
+        #expect(content.mediaFiles == ["a.mov"])
+    }
+
+    @Test func pastedOverlayAndAudioStartAtTheTime() throws {
+        var source = Project(name: "a")
+        var text = TextItem(text: "oi")
+        text.duration = 2
+        let overlayID = source.addOverlay(.text(text), at: 1)
+        let audioID = source.addAudio(media("m.m4a"), role: .music, at: 0)
+        var target = Project(name: "b")
+        let overlay = try #require(source.clipboardContent(of: .overlay(overlayID)))
+        let audio = try #require(source.clipboardContent(of: .audio(audioID)))
+        target.paste(overlay, at: 5)
+        target.paste(audio, at: 7)
+        #expect(target.overlays.first?.start == 5)
+        #expect(target.audio.first?.start == 7)
+        #expect(target.audio.first?.id != audioID)
+    }
+}

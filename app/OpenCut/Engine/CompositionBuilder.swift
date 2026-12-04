@@ -221,6 +221,9 @@ final class CompositionBuilder {
             plan.overlays.append(PlanVisual(id: item.id, start: item.start, end: item.end, source: .text,
                                             content: item.content, transitionIn: nil))
         }
+        // Back to front by layer.
+        let order = Dictionary(uniqueKeysWithValues: project.overlaysBackToFront().enumerated().map { ($1.id, $0) })
+        plan.overlays.sort { (order[$0.id] ?? 0) < (order[$1.id] ?? 0) }
 
         // Audio items: one track per lane.
         let audioLanes = Timeline.audioLanes(project.audio)

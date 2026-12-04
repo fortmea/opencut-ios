@@ -54,6 +54,8 @@ struct ProjectsView: View {
     @State private var message: String?
     @State private var showProjectImporter = false
     @State private var sharedPackage: SharedPackage?
+    @State private var showHelp = false
+    @State private var showTour = false
 
     private let columns = [GridItem(.adaptive(minimum: 150, maximum: 240), spacing: 14)]
 
@@ -63,6 +65,17 @@ struct ProjectsView: View {
                 VStack(alignment: .leading, spacing: 22) {
                     header
                     newProjectButton
+                    if let last = store.summaries.max(by: { $0.modified < $1.modified }) {
+                        Button { open(last.id) } label: {
+                            Label("Continuar: \(last.name)", systemImage: "play.circle.fill")
+                                .font(.subheadline.weight(.semibold))
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(14)
+                                .background(RoundedRectangle(cornerRadius: 14).fill(Theme.raised))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("resume-project")
+                    }
                     if store.summaries.isEmpty {
                         emptyState
                     } else {
@@ -73,6 +86,9 @@ struct ProjectsView: View {
                                 ProjectCard(summary: summary, store: store)
                                     .onTapGesture { open(summary.id) }
                                     .contextMenu { menu(for: summary) }
+                                    .accessibilityElement(children: .combine)
+                                    .accessibilityIdentifier("project-card-\(summary.name)")
+                                    .accessibilityAddTraits(.isButton)
                             }
                         }
                     }
@@ -85,6 +101,9 @@ struct ProjectsView: View {
                 .padding(20)
             }
             .background(Theme.background)
+            .sheet(isPresented: $showHelp) { HelpView(showTour: { showTour = true }) }
+            .fullScreenCover(isPresented: $showTour, onDismiss: { UserDefaults.standard.set(true, forKey: Tour.seenKey) }) { TourView() }
+            .task { if Tour.shouldShowAtLaunch { showTour = true } }
             .photosPicker(isPresented: $showPicker, selection: $pickerItems, maxSelectionCount: 50,
                           selectionBehavior: .ordered, matching: .any(of: [.videos, .images]),
                           preferredItemEncoding: .current)
@@ -138,6 +157,15 @@ struct ProjectsView: View {
                 ShareSheet(url: package.url)
             }
             .toast($message)
+            #if DEBUG
+            .task {
+                guard let scenario = UITestSeed.scenario else { return }
+                preparing = true
+                let id = await UITestSeed.run(scenario, in: store)
+                preparing = false
+                if let id { open(id) }
+            }
+            #endif
         }
     }
 
@@ -148,6 +176,17 @@ struct ProjectsView: View {
             Label("Edição 100% no seu dispositivo", systemImage: "lock.shield")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .topTrailing) {
+            Button { showHelp = true } label: {
+                Image(systemName: "questionmark.circle")
+                    .font(.title2)
+                    .padding(6)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Ajuda")
+            .accessibilityIdentifier("help")
         }
     }
 
@@ -170,6 +209,7 @@ struct ProjectsView: View {
                 .background(RoundedRectangle(cornerRadius: 18).fill(Theme.gradient))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("new-project")
 
             Button {
                 Task { await createProject(with: []) }
@@ -182,6 +222,7 @@ struct ProjectsView: View {
                 .background(RoundedRectangle(cornerRadius: 18).fill(Theme.raised))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("empty-project")
 
             Button {
                 showProjectImporter = true
@@ -194,6 +235,7 @@ struct ProjectsView: View {
                 .background(RoundedRectangle(cornerRadius: 18).fill(Theme.raised))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("import-project")
         }
     }
 

@@ -24,6 +24,9 @@ struct EditorView: View {
     @State private var fileImport: FileImport?
     @State private var renaming = false
     @State private var newName = ""
+    #if DEBUG
+    @State private var debugSeek = ""
+    #endif
 
     var body: some View {
         VStack(spacing: 0) {
@@ -36,6 +39,17 @@ struct EditorView: View {
             EditorToolbar(model: model, pick: { open($0) }, importFiles: { open(.media) }, importMusic: { open(.music) })
         }
         .background(Theme.background.ignoresSafeArea())
+        .background { shortcuts }
+        .dropDestination(for: URL.self) { urls, _ in
+            // Files dragged in from Files or another app (iPad) go to the main track.
+            let media = urls.filter { $0.isFileURL }
+            guard !media.isEmpty else { return false }
+            Task {
+                let refs = await model.importMedia(media, move: false)
+                model.addToMainTrack(refs)
+            }
+            return true
+        }
         .sheet(item: $model.panel) { panel in
             PanelView(panel: panel, model: model)
                 .presentationDetents(panel.detents)
@@ -90,9 +104,49 @@ struct EditorView: View {
             Button("Salvar") { model.rename(newName) }
         }
         .overlay { busyOverlay }
+        #if DEBUG
+        .overlay(alignment: .topLeading) {
+            // UI tests move the playhead exactly by typing a time in this nearly invisible field.
+            if UITestSeed.scenario != nil {
+                TextField("", text: $debugSeek)
+                    .keyboardType(.decimalPad)
+                    .frame(width: 70, height: 30)
+                    .padding(.top, 62)
+                    .foregroundStyle(.clear)
+                    .accessibilityIdentifier("debug-seek")
+                    .onSubmit {
+                        if let seconds = Double(debugSeek) { model.seek(seconds) }
+                        debugSeek = ""
+                    }
+            }
+        }
+        #endif
         .toast($model.toast)
         .persistentSystemOverlays(.hidden)
         .statusBarHidden()
+    }
+
+    /// Keyboard shortcuts (iPad keyboards, hardware keyboards on iPhone). Invisible buttons own them.
+    private var shortcuts: some View {
+        ZStack {
+            Button("", action: model.togglePlay).keyboardShortcut(.space, modifiers: [])
+            Button("", action: model.undo).keyboardShortcut("z", modifiers: .command)
+            Button("", action: model.redo).keyboardShortcut("z", modifiers: [.command, .shift])
+            Button("", action: model.copySelected).keyboardShortcut("c", modifiers: .command)
+            Button("", action: model.cutSelected).keyboardShortcut("x", modifiers: .command)
+            Button("", action: model.paste).keyboardShortcut("v", modifiers: .command)
+            Button("", action: model.duplicateSelected).keyboardShortcut("d", modifiers: .command)
+            Button("", action: model.deleteSelected).keyboardShortcut(.delete, modifiers: [])
+            Button("", action: model.splitSelected).keyboardShortcut("b", modifiers: .command)
+            Button("", action: model.toggleMarker).keyboardShortcut("m", modifiers: .command)
+            Button("") { model.stepFrame(-1) }.keyboardShortcut(.leftArrow, modifiers: [])
+            Button("") { model.stepFrame(1) }.keyboardShortcut(.rightArrow, modifiers: [])
+            Button("") { model.jumpToMarker(forward: false) }.keyboardShortcut(.leftArrow, modifiers: .command)
+            Button("") { model.jumpToMarker(forward: true) }.keyboardShortcut(.rightArrow, modifiers: .command)
+        }
+        .frame(width: 0, height: 0)
+        .opacity(0)
+        .accessibilityHidden(true)
     }
 
     /// Remembers what a picker is for before showing it (the purpose outlives the presentation).
@@ -119,6 +173,7 @@ struct EditorView: View {
                     .background(Circle().fill(Theme.raised))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("close")
 
             Button {
                 newName = model.project.name
@@ -129,6 +184,7 @@ struct EditorView: View {
                     .lineLimit(1)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("project-name")
 
             Spacer()
 
@@ -162,6 +218,7 @@ struct EditorView: View {
             }
             .buttonStyle(.plain)
             .disabled(model.project.isEmpty)
+            .accessibilityIdentifier("export")
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
@@ -175,6 +232,7 @@ struct EditorView: View {
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
                 .frame(minWidth: 110, alignment: .leading)
+                .accessibilityIdentifier("time-label")
             Spacer()
             Button(action: model.togglePlay) {
                 Image(systemName: model.preview.isPlaying ? "pause.fill" : "play.fill")
@@ -183,6 +241,7 @@ struct EditorView: View {
             }
             .buttonStyle(.plain)
             .disabled(model.project.isEmpty)
+            .accessibilityIdentifier("play")
             Spacer()
             HStack(spacing: 16) {
                 Button(action: model.toggleKeyframe) {
@@ -190,10 +249,13 @@ struct EditorView: View {
                         .foregroundStyle(model.hasKeyframeAtPlayhead ? Theme.accent : .white)
                 }
                 .disabled(model.selectedLocalTime == nil)
+                .accessibilityIdentifier("keyframe")
                 Button(action: model.undo) { Image(systemName: "arrow.uturn.backward") }
                     .disabled(!model.canUndo)
+                    .accessibilityIdentifier("undo")
                 Button(action: model.redo) { Image(systemName: "arrow.uturn.forward") }
                     .disabled(!model.canRedo)
+                    .accessibilityIdentifier("redo")
             }
             .font(.title3)
             .buttonStyle(.plain)

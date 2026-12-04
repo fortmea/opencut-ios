@@ -39,6 +39,17 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.fortmea.OpenCutTests
         GENERATE_INFOPLIST_FILE: YES
+  OpenCutUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [OpenCutUITests]
+    dependencies:
+      - target: OpenCut
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.fortmea.OpenCutUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: OpenCut
 schemes:
   OpenCut:
     build:
@@ -46,3 +57,9 @@ schemes:
         OpenCut: all
     test:
       targets: [OpenCutTests]
+  OpenCutUI:
+    build:
+      targets:
+        OpenCut: all
+    test:
+      targets: [OpenCutUITests]

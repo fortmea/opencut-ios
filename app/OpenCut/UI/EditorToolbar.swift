@@ -18,6 +18,7 @@ struct EditorToolbar: View {
                         .frame(width: 44, height: 56)
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("deselect")
                 Divider().frame(height: 36)
             }
             ScrollView(.horizontal, showsIndicators: false) {
@@ -26,6 +27,7 @@ struct EditorToolbar: View {
                 }
                 .padding(.horizontal, 6)
             }
+            .accessibilityIdentifier("toolbar")
         }
         .frame(height: 68)
         .background(Theme.background)
@@ -89,6 +91,12 @@ struct EditorToolbar: View {
         let hasClips = !model.project.clips.isEmpty
         ToolButton(title: "Selecionar", symbol: "checkmark.circle.badge.plus", isEnabled: !model.project.isEmpty) { model.setMultiSelect(true) }
         ToolButton(title: "Editar", symbol: "scissors", isEnabled: hasClips) { model.selectClipAtPlayhead() }
+        ToolButton(title: "Colar", symbol: "doc.on.clipboard", isEnabled: model.canPaste) { model.paste() }
+        ToolButton(title: "Marcador", symbol: "flag", isOn: model.project.hasMarker(near: model.time), isEnabled: !model.project.isEmpty) { model.toggleMarker() }
+        if !model.project.sortedMarkers.isEmpty {
+            ToolButton(title: "Marcador anterior", symbol: "chevron.left.to.line") { model.jumpToMarker(forward: false) }
+            ToolButton(title: "Próximo marcador", symbol: "chevron.right.to.line") { model.jumpToMarker(forward: true) }
+        }
         Menu {
             Button { importMusic() } label: { Label("Música ou som dos Arquivos", systemImage: "music.note") }
             Button { model.panel = .voiceover } label: { Label("Gravar narração", systemImage: "mic") }
@@ -137,10 +145,15 @@ struct EditorToolbar: View {
         ToolButton(title: "Inverter", symbol: "backward.end.alt", isEnabled: isVideo) { Task { await model.reverseSelected() } }
         ToolButton(title: "Extrair áudio", symbol: "waveform.badge.minus", isEnabled: clip?.media.hasAudio == true) { model.extractAudio() }
         ToolButton(title: "Substituir", symbol: "arrow.triangle.2.circlepath") { pick(.replace) }
+        if !isMain {
+            ToolButton(title: "Camada acima", symbol: "square.3.layers.3d.top.filled") { model.moveSelectedLayer(by: 1) }
+            ToolButton(title: "Camada abaixo", symbol: "square.3.layers.3d.bottom.filled") { model.moveSelectedLayer(by: -1) }
+        }
         if isMain {
             ToolButton(title: "Para trás", symbol: "arrow.left.to.line") { model.moveSelected(by: -1) }
             ToolButton(title: "Para frente", symbol: "arrow.right.to.line") { model.moveSelected(by: 1) }
         }
+        ToolButton(title: "Copiar", symbol: "doc.on.doc") { model.copySelected() }
         ToolButton(title: "Duplicar", symbol: "plus.square.on.square") { model.duplicateSelected() }
         ToolButton(title: "Excluir", symbol: "trash") { model.deleteSelected() }
     }
@@ -153,7 +166,10 @@ struct EditorToolbar: View {
         }
         ToolButton(title: "Animação", symbol: "sparkles.rectangle.stack") { model.panel = .animation }
         ToolButton(title: "Transformar", symbol: "arrow.up.and.down.and.arrow.left.and.right") { model.panel = .transform }
+        ToolButton(title: "Camada acima", symbol: "square.3.layers.3d.top.filled") { model.moveSelectedLayer(by: 1) }
+        ToolButton(title: "Camada abaixo", symbol: "square.3.layers.3d.bottom.filled") { model.moveSelectedLayer(by: -1) }
         ToolButton(title: "Dividir", symbol: "scissors") { model.splitSelected() }
+        ToolButton(title: "Copiar", symbol: "doc.on.doc") { model.copySelected() }
         ToolButton(title: "Duplicar", symbol: "plus.square.on.square") { model.duplicateSelected() }
         ToolButton(title: "Excluir", symbol: "trash") { model.deleteSelected() }
     }
@@ -165,6 +181,7 @@ struct EditorToolbar: View {
         ToolButton(title: "Voz", symbol: "waveform.badge.mic") { model.panel = .voiceEffects }
         ToolButton(title: "Batidas", symbol: "metronome", isOn: model.selectedAudio?.beats != nil) { model.panel = .beats }
         ToolButton(title: "Dividir", symbol: "scissors") { model.splitSelected() }
+        ToolButton(title: "Copiar", symbol: "doc.on.doc") { model.copySelected() }
         ToolButton(title: "Duplicar", symbol: "plus.square.on.square") { model.duplicateSelected() }
         ToolButton(title: "Excluir", symbol: "trash") { model.deleteSelected() }
     }
@@ -192,5 +209,7 @@ struct ToolLabel: View {
         .foregroundStyle(.white)
         .frame(minWidth: 54)
         .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("tool-\(title)")
     }
 }

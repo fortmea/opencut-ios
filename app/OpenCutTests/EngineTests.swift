@@ -350,3 +350,43 @@ struct StabilizerTests {
         #expect(s.correction(at: 9).y == 2)
     }
 }
+
+@Suite("Proxies")
+struct ProxyTests {
+    @Test func onlyLargeVideosNeedOne() {
+        func video(_ w: Double, _ h: Double) -> MediaRef { MediaRef(fileName: "a.mov", kind: .video, width: w, height: h, duration: 1, hasAudio: true) }
+        #expect(MediaProxy.needsProxy(video(3840, 2160)))
+        #expect(MediaProxy.needsProxy(video(2160, 3840)))
+        #expect(!MediaProxy.needsProxy(video(1920, 1080)))
+        var photo = video(4000, 3000)
+        photo.kind = .photo
+        #expect(!MediaProxy.needsProxy(photo))
+    }
+
+    @Test func previewUsesTheProxyOnlyWhenItExists() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let original = folder.appendingPathComponent("v.mov")
+        #expect(MediaProxy.previewURL(for: original) == original)
+        try FileManager.default.createDirectory(at: MediaProxy.folder(in: original), withIntermediateDirectories: true)
+        FileManager.default.createFile(atPath: MediaProxy.proxyURL(for: original).path, contents: Data([0]))
+        #expect(MediaProxy.previewURL(for: original) == MediaProxy.proxyURL(for: original))
+        try? FileManager.default.removeItem(at: folder)
+    }
+}
+
+@Suite("Look thumbnails")
+@MainActor
+struct LookThumbnailTests {
+    @Test func everyFilterEffectAndTransitionHasAPicture() {
+        for preset in FilterLibrary.filters { #expect(LookThumbnails.image(for: .filter(preset.id)) != nil, "\(preset.id)") }
+        for preset in FilterLibrary.effects { #expect(LookThumbnails.image(for: .effect(preset.id)) != nil, "\(preset.id)") }
+        for kind in TransitionKind.allCases { #expect(LookThumbnails.image(for: .transition(kind)) != nil, "\(kind)") }
+    }
+
+    @Test func aFilterChangesThePicture() throws {
+        let plain = try #require(LookThumbnails.image(for: .filter("mono")))
+        let other = try #require(LookThumbnails.image(for: .filter("vivid")))
+        #expect(plain.dataProvider?.data as Data? != other.dataProvider?.data as Data?)
+    }
+}

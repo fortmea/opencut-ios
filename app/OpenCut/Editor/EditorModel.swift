@@ -50,9 +50,26 @@ final class EditorModel {
         self.store = store
         let folder = store.mediaFolder(for: project.id)
         let resolver: (String) -> URL = { name in folder.appendingPathComponent(name) }
-        preview = PreviewPlayer(mediaURL: resolver)
+        // The preview reads lighter proxies of large videos; exports read the originals.
+        preview = PreviewPlayer(mediaURL: { name in MediaProxy.previewURL(for: resolver(name)) })
         exporter = Exporter(mediaURL: resolver, exportsFolder: store.exportsFolder)
         preview.schedule(project, delay: .zero)
+        makeProxies()
+    }
+
+    /// Builds missing proxies in the background, then rebuilds the preview to use them.
+    private func makeProxies(extra: [MediaRef] = []) {
+        let folder = store.mediaFolder(for: project.id)
+        let names = Set((project.allMedia + extra).filter(MediaProxy.needsProxy).map(\.fileName))
+            .filter { !FileManager.default.fileExists(atPath: MediaProxy.proxyURL(for: folder.appendingPathComponent($0)).path) }
+        guard !names.isEmpty else { return }
+        Task { [weak self] in
+            for name in names {
+                try? await MediaProxy.generate(for: folder.appendingPathComponent(name))
+            }
+            guard let self else { return }
+            self.preview.schedule(self.project, delay: .zero)
+        }
     }
 
     var time: Double { preview.currentTime }
@@ -67,6 +84,7 @@ final class EditorModel {
     func edit(_ body: (inout Project) -> Void) {
         var next = project
         body(&next)
+        next.normalizeOverlayLayers()
         guard next != project else { return }
         if !interacting {
             undoStack.append(project)
@@ -258,6 +276,29 @@ final class EditorModel {
 
     // MARK: Transport
 
+    /// Marker at the playhead: adds one, or removes the one there.
+    func toggleMarker() {
+        let at = time
+        var added = false
+        edit { added = $0.toggleMarker(at: at) }
+        toast = added ? "Marcador adicionado." : "Marcador removido."
+    }
+
+    func jumpToMarker(forward: Bool) {
+        guard let target = forward ? project.marker(after: time) : project.marker(before: time) else {
+            toast = "Sem mais marcadores."
+            return
+        }
+        preview.pause()
+        seek(target)
+    }
+
+    /// Moves the playhead by whole frames (paused).
+    func stepFrame(_ frames: Int) {
+        preview.pause()
+        seek(min(max(0, time + Double(frames) / Double(project.export.frameRate)), duration))
+    }
+
     func seek(_ time: Double) {
         preview.seek(to: time)
     }
@@ -283,6 +324,7 @@ final class EditorModel {
                 toast = error.localizedDescription
             }
         }
+        makeProxies(extra: refs)
         return refs
     }
 
@@ -356,11 +398,52 @@ final class EditorModel {
         self.selection = nil
     }
 
+    func copySelected() {
+        guard let selection, let content = project.clipboardContent(of: selection) else { return }
+        store.clipboard = (content, project.id)
+        toast = "Copiado."
+    }
+
+    func cutSelected() {
+        copySelected()
+        if store.clipboard != nil { deleteSelected() }
+    }
+
+    var canPaste: Bool { store.clipboard != nil }
+
+    /// Pastes the clipboard at the playhead, copying its media when it came from another project.
+    func paste() {
+        guard let entry = store.clipboard else { return }
+        if entry.source != project.id {
+            let from = store.mediaFolder(for: entry.source)
+            let to = store.mediaFolder(for: project.id)
+            do {
+                try FileManager.default.createDirectory(at: to, withIntermediateDirectories: true)
+                for name in entry.content.mediaFiles where !FileManager.default.fileExists(atPath: to.appendingPathComponent(name).path) {
+                    try FileManager.default.copyItem(at: from.appendingPathComponent(name), to: to.appendingPathComponent(name))
+                }
+            } catch {
+                toast = "Não foi possível copiar a mídia."
+                return
+            }
+        }
+        let at = time
+        var next: Selection?
+        edit { next = $0.paste(entry.content, at: at) }
+        if let next { selection = next }
+    }
+
     func duplicateSelected() {
         guard let selection else { return }
         var next: Selection?
         edit { next = $0.duplicate(selection) }
         if let next { self.selection = next }
+    }
+
+    /// Moves the selected overlay one layer up (in front) or down.
+    func moveSelectedLayer(by rows: Int) {
+        guard case .overlay(let id) = selection else { return }
+        edit { $0.moveOverlayLayer(id, by: rows) }
     }
 
     func moveSelected(by offset: Int) {
