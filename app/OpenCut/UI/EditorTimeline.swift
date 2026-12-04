@@ -442,6 +442,21 @@ private struct ClipBlock: View {
                     .frame(width: width, height: height)
                     .clipShape(RoundedRectangle(cornerRadius: 6))
                     .overlay { Image(systemName: "rectangle.dashed").foregroundStyle(.white.opacity(0.6)) }
+            } else if let group = clip.compound {
+                // The group's own clips, side by side in proportion to their length.
+                let total = max(0.01, group.clips.reduce(0) { $0 + $1.duration })
+                HStack(spacing: 0) {
+                    ForEach(group.clips) { inner in
+                        if inner.isGapClip {
+                            Theme.mainClip.opacity(0.35).frame(width: width * inner.duration / total, height: height)
+                        } else {
+                            ThumbnailStrip(model: model, media: inner.media, sourceStart: inner.sourceStart, sourceDuration: inner.sourceDuration,
+                                           width: width * inner.duration / total, height: height)
+                        }
+                    }
+                }
+                .frame(width: width, height: height)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
             } else {
                 ThumbnailStrip(model: model, media: clip.media, sourceStart: clip.sourceStart, sourceDuration: clip.sourceDuration,
                                width: width, height: height)
@@ -487,7 +502,9 @@ private struct ClipBlock: View {
             if clip.filter != nil || !clip.effects.isEmpty {
                 badge(nil, symbol: "wand.and.stars")
             }
-            if clip.isPhoto {
+            if clip.isCompound {
+                badge(nil, symbol: "rectangle.3.group.fill")
+            } else if clip.isPhoto {
                 badge(nil, symbol: "photo")
             }
         }

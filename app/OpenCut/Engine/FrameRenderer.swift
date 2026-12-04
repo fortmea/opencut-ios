@@ -115,6 +115,10 @@ struct FrameRenderer {
             image = atOrigin(photo)
         case .text:
             return nil
+        case .nested(let inner):
+            // The group's own clips, transitions and background, drawn like a flat main track. Times are
+            // absolute, so `time` is the item's start plus the local time.
+            image = atOrigin(mainFrame(plan: inner, time: item.start + local, frame: frame).cropped(to: canvasRect))
         }
 
         if !clip.crop.isFull {

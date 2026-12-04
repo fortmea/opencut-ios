@@ -232,6 +232,7 @@ extension Clip {
         try f.fill(&self, \.muted, "muted")
         try f.fill(&self, \.fadeIn, "fadeIn")
         try f.fill(&self, \.isGap, "isGap")
+        try f.fill(&self, \.compound, "compound")
         try f.fill(&self, \.fadeOut, "fadeOut")
         try f.fill(&self, \.crop, "crop")
         try f.fill(&self, \.rotationSteps, "rotationSteps")
@@ -251,6 +252,13 @@ extension Clip {
         try f.fill(&self, \.animationOut, "animationOut")
         try f.fill(&self, \.keyframes, "keyframes")
         try f.fill(&self, \.transitionOut, "transitionOut")
+    }
+}
+
+extension CompoundContent {
+    init(from decoder: Decoder) throws {
+        let f = try decoder.lenient(CompoundContent.self)
+        self.init(clips: try f.need("clips"))
     }
 }
 

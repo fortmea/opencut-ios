@@ -26,6 +26,11 @@ struct EditorToolbar: View {
 
     var body: some View {
         HStack(spacing: 0) {
+            if model.isEditingCompound {
+                ToolButton(title: "Sair do grupo", symbol: "arrow.uturn.backward.circle") { model.exitCompound() }
+                    .padding(.horizontal, 4)
+                Divider().frame(height: 36)
+            }
             if model.selection != nil {
                 Button {
                     model.selection = nil
@@ -160,6 +165,8 @@ struct EditorToolbar: View {
         ToolButton(title: "Som", symbol: "speaker.wave.2", isEnabled: !none, reason: pickFirst) { model.mutePicked(false) }
         ToolButton(title: "Copiar visual", symbol: "paintbrush", isEnabled: model.picked.count > 1, reason: String(localized: "Selecione dois ou mais itens.")) { model.shareLookPicked() }
         ToolButton(title: "Duplicar", symbol: "plus.square.on.square", isEnabled: !none, reason: pickFirst) { model.duplicatePicked() }
+        ToolButton(title: "Agrupar", symbol: "rectangle.3.group", isEnabled: model.canGroupPicked,
+                   reason: String(localized: "Selecione dois ou mais clipes seguidos da faixa principal.")) { model.groupPicked() }
     }
 
     @ViewBuilder
@@ -204,11 +211,18 @@ struct EditorToolbar: View {
         let clip = model.selectedClip
         let isVideo = clip?.media.kind == .video
         let isMain = model.selectedClipIsMain
-        ToolButton(title: "Dividir", symbol: "scissors") { model.splitSelected() }
-        ToolButton(title: "Cortar início", symbol: "align.horizontal.left") { model.trimToPlayhead(keep: .after) }
-        ToolButton(title: "Cortar fim", symbol: "align.horizontal.right") { model.trimToPlayhead(keep: .before) }
+        let isGroup = clip?.isCompound == true
+        let openGroup = String(localized: "Abra o grupo para editar os clipes dentro dele.")
+        if isGroup {
+            ToolButton(title: "Abrir grupo", symbol: "rectangle.3.group.fill") { model.enterCompound() }
+            ToolButton(title: "Desagrupar", symbol: "rectangle.3.group.bubble") { model.ungroupSelected() }
+            ToolGroupDivider()
+        }
+        ToolButton(title: "Dividir", symbol: "scissors", isEnabled: !isGroup, reason: openGroup) { model.splitSelected() }
+        ToolButton(title: "Cortar início", symbol: "align.horizontal.left", isEnabled: !isGroup, reason: openGroup) { model.trimToPlayhead(keep: .after) }
+        ToolButton(title: "Cortar fim", symbol: "align.horizontal.right", isEnabled: !isGroup, reason: openGroup) { model.trimToPlayhead(keep: .before) }
         ToolGroupDivider()
-        ToolButton(title: "Velocidade", symbol: "speedometer") { model.panel = .speed }
+        ToolButton(title: "Velocidade", symbol: "speedometer", isEnabled: !isGroup, reason: openGroup) { model.panel = .speed }
         ToolButton(title: "Volume", symbol: "speaker.wave.2", isEnabled: clip?.media.hasAudio == true, reason: noAudio) { model.panel = .volume }
         ToolButton(title: "Animação", symbol: "sparkles.rectangle.stack") { model.panel = .animation }
         ToolButton(title: "Filtros", symbol: "camera.filters", isOn: clip?.filter != nil) { model.panel = .filters }
@@ -231,8 +245,8 @@ struct EditorToolbar: View {
         }
         ToolButton(title: "Congelar", symbol: "snowflake", isEnabled: isVideo, reason: videoOnly) { Task { await model.freezeFrame() } }
         ToolButton(title: "Inverter", symbol: "backward.end.alt", isEnabled: isVideo, reason: videoOnly) { Task { await model.reverseSelected() } }
-        ToolButton(title: "Extrair áudio", symbol: "waveform.badge.minus", isEnabled: clip?.media.hasAudio == true, reason: noAudio) { model.extractAudio() }
-        ToolButton(title: "Substituir", symbol: "arrow.triangle.2.circlepath") { pick(.replace) }
+        ToolButton(title: "Extrair áudio", symbol: "waveform.badge.minus", isEnabled: clip?.media.hasAudio == true && !isGroup, reason: isGroup ? openGroup : noAudio) { model.extractAudio() }
+        ToolButton(title: "Substituir", symbol: "arrow.triangle.2.circlepath", isEnabled: !isGroup, reason: openGroup) { pick(.replace) }
         ToolGroupDivider()
         if isMain {
             ToolButton(title: "Para trás", symbol: "arrow.left.to.line") { model.moveSelected(by: -1) }

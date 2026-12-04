@@ -46,4 +46,17 @@ With a clip selected, the tool bar shows everything you can do with it.
 <img class="shot" src="{{ '/assets/shots/multiselect-en.png' | relative_url }}" alt="multiselect">
 
 
+### Clip groups
+
+Group joins two or more adjacent main-track clips into one. Tap **Select**, mark the clips and tap **Group**; the group keeps the same length and stays in the same place.
+
+| Tool | What it does |
+|---|---|
+| Group | Joins the marked clips (adjacent, on the main track) into a group |
+| Open group | Shows only the clips inside; every clip tool works there and Undo only covers what was done inside |
+| Exit group | Goes back to the project; everything done inside becomes one single undo step |
+| Ungroup | Gives the clips back; the group's own look (filter, effects, animation, keyframes) is discarded |
+
+With the group selected, Filters, Adjust, Effects, Animation, Transform, keyframes, Mask, Volume and Transition apply to the whole group. Split, Trim, Speed and Replace do not apply to a closed group: open it to edit. Texts, overlays and audio cannot go inside a group, and a group cannot be grouped inside another group.
+
 </div>

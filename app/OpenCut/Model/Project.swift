@@ -273,6 +273,9 @@ struct Clip: Codable, Sendable, Hashable, Identifiable, VisualItem {
     /// A gap on the main track: empty time that shows the canvas background. Nil on ordinary clips
     /// (and in projects saved before gaps existed).
     var isGap: Bool?
+    /// The clips of a compound clip (a group of main-track clips shown as one). Nil on ordinary
+    /// clips and in projects saved before compound clips existed.
+    var compound: CompoundContent?
 
     /// Time on the timeline.
     var duration: Double { sourceDuration / speed }
@@ -280,6 +283,8 @@ struct Clip: Codable, Sendable, Hashable, Identifiable, VisualItem {
     var isPhoto: Bool { media.kind == .photo }
 
     var isGapClip: Bool { isGap == true }
+
+    var isCompound: Bool { compound != nil }
 
     /// An empty stretch of `duration` seconds for the main track. It has no media file.
     static func gap(duration: Double) -> Clip {
@@ -317,6 +322,11 @@ struct Clip: Codable, Sendable, Hashable, Identifiable, VisualItem {
         self.sourceStart = sourceStart
         self.sourceDuration = sourceDuration
     }
+}
+
+/// What a compound clip holds: its own main track, played one clip after another.
+struct CompoundContent: Codable, Sendable, Hashable {
+    var clips: [Clip]
 }
 
 enum TextAlign: String, Codable, Sendable, CaseIterable {
