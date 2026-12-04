@@ -25,6 +25,12 @@ enum UITestSeed {
         return arguments[index + 1]
     }
 
+    static func intArgument(_ name: String) -> Int? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: name), index + 1 < arguments.count else { return nil }
+        return Int(arguments[index + 1])
+    }
+
     static var autosaveDisabled: Bool { ProcessInfo.processInfo.arguments.contains("-UITestNoAutosave") }
 
     /// A new folder, so tests never see each other's projects.
@@ -40,6 +46,7 @@ enum UITestSeed {
     static func run(_ scenario: String, in store: ProjectStore) async -> UUID? {
         // A snap toggle from an earlier test must not leak (a `-snapEnabled` launch argument still wins).
         UserDefaults.standard.removeObject(forKey: EditorModel.snapKey)
+        UserDefaults.standard.removeObject(forKey: "timelineHeight")
         do {
             switch scenario {
             case "library":
@@ -55,7 +62,15 @@ enum UITestSeed {
                 return project.id
             case "basic":
                 try await cached("basic2", in: store) { _ = try await makeBasicProject(named: "Teste", in: store) }
-                return store.summaries.first { $0.name == "Teste" }?.id
+                let id = store.summaries.first { $0.name == "Teste" }?.id
+                // `-UITestLayers N` stacks N more text layers over the first seconds (many-layers tests).
+                if let id, let extra = intArgument("-UITestLayers"), extra > 0, var project = try? store.load(id) {
+                    for index in 0 ..< extra {
+                        project.addOverlay(.text(TextItem(text: "L\(index)", duration: 2)), at: 0)
+                    }
+                    try store.save(project)
+                }
+                return id
             case "reopen":
                 return store.summaries.max(by: { $0.modified < $1.modified })?.id
             default:

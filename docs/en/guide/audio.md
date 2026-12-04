@@ -20,6 +20,8 @@ The **Audio** menu on the tool bar adds:
 
 With an audio item selected you change volume and speed, apply **voice effects** and use **Beats** to detect the rhythm; clip cuts can then be snapped to the beats. **Extract audio** from a video creates a separate audio item and mutes the clip.
 
+**Fades on the timeline:** with an audio item selected and wide enough, two round handles appear on top of the block. Drag the left one for the fade in and the right one for the fade out (up to 5 s; together they never exceed the duration). It is the same setting as the **Fade in** and **Fade out** sliders, in a single undo step.
+
 The first recording asks for microphone access. If you denied it, turn it on in Settings > OpenCut or import an audio file.
 
 Sound plays even with the device on silent, like any video player.

@@ -3540,6 +3540,46 @@
           }
         }
       }
+    },
+    "Posição %lld de %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position %lld of %lld"
+          }
+        }
+      }
+    },
+    "Já está na camada mais alta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already on the top layer."
+          }
+        }
+      }
+    },
+    "Já está na camada mais baixa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already on the bottom layer."
+          }
+        }
+      }
+    },
+    "Altura da linha do tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timeline height"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

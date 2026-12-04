@@ -36,7 +36,6 @@ struct EditorView: View {
                 .frame(maxHeight: .infinity)
             transportBar
             EditorTimeline(model: model, onAddMedia: { open(.mainTrack) })
-                .frame(height: 236)
             EditorToolbar(model: model, pick: { open($0) }, importFiles: { open(.media) }, importMusic: { open(.music) })
         }
         .background(Theme.background.ignoresSafeArea())

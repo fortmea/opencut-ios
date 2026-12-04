@@ -18,6 +18,9 @@ Run: `xcodebuild test -project OpenCut.xcodeproj -scheme OpenCutUI -destination 
 | Timeline | long-press drag: move overlay/audio in time, reorder main clips, not before 0 | TimelineTests | covered |
 | Layers | vertical drag up/down, overlap goes to another layer, layer buttons | TimelineTests | covered |
 | Timeline | transition marker, add-media button | TimelineTests | covered |
+| Timeline | height grip, pinned main track with many layers, selection scrolls into view | TimelineDragTests | covered |
+| Timeline | layer drag drop row/badge/limit toast, edge auto-scroll, reorder marker | TimelineDragTests | covered |
+| Audio | fade in/out handles on the timeline (one undo step, clamp, trim still works) | TimelineDragTests | covered |
 | Preview | tap select overlay/main clip, tap outside deselect | PreviewTests | covered |
 | Preview | drag, pinch, rotate, snap, one undo step, keyframes, play/pause | PreviewTests | covered |
 | Clip tools | split, duplicate, delete, move back/forward, tool set per selection | ClipToolTests | covered |

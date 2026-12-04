@@ -17,6 +17,8 @@ Overlays, texts and stickers sit on **layers** above the main track. The higher 
 <img class="shot" src="{{ '/assets/shots/layers-en.png' | relative_url }}" alt="layers">
 
 - **Press and drag up or down** to change layer.
+- While you drag, the target row is highlighted, and a bar at the top or bottom shows that a new layer will be created there. The row comes from the real finger position, even when rows have different heights.
+- If the item is already alone on the top (or bottom) layer, a message explains it cannot go further.
 - Or use the **Layer up** and **Layer down** buttons on the tool bar.
 - Items that overlap in time never share a layer: the app opens a new layer when needed.
 
