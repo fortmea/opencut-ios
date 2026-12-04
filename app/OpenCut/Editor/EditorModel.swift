@@ -140,6 +140,9 @@ final class EditorModel {
     }
 
     private func scheduleSave() {
+        #if DEBUG
+        if UITestSeed.autosaveDisabled { return }
+        #endif
         saveTask?.cancel()
         saveTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(700))

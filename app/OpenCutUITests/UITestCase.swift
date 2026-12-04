@@ -16,7 +16,7 @@ class UITestCase: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["-UITestScenario", scenario, "-AppleLanguages", "(\(language))", "-AppleLocale", language.replacingOccurrences(of: "-", with: "_")] + arguments
         app.launch()
-        if scenario == "basic" || scenario == "blank" {
+        if scenario == "basic" || scenario == "blank" || scenario == "reopen" {
             XCTAssertTrue(el("timeline").waitForExistence(timeout: 60), "the editor did not open")
         }
         if scenario == "basic" { XCTAssertTrue(el("clip-2").waitForExistence(timeout: 30)) }

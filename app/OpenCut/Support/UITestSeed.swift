@@ -7,7 +7,11 @@ import Foundation
 ///
 /// Scenarios: `library` (two projects, stays on the project list), `empty` (nothing),
 /// `blank` (opens an empty project), `basic` (opens a project with three clips, an overlay clip,
-/// a text, a sticker and music).
+/// a text, a sticker and music), `reopen` (opens the newest project already in the documents folder).
+///
+/// Launch arguments: `-UITestDocuments <name>` keeps the documents folder between launches (so a
+/// test can terminate the app and start it again); `-UITestNoAutosave` turns the 0.7 s autosave off,
+/// so only the explicit saves (leaving the foreground, closing) can persist an edit.
 enum UITestSeed {
     static var scenario: String? {
         let arguments = ProcessInfo.processInfo.arguments
@@ -15,9 +19,18 @@ enum UITestSeed {
         return arguments[index + 1]
     }
 
+    static var persistentDocumentsName: String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-UITestDocuments"), index + 1 < arguments.count else { return nil }
+        return arguments[index + 1]
+    }
+
+    static var autosaveDisabled: Bool { ProcessInfo.processInfo.arguments.contains("-UITestNoAutosave") }
+
     /// A new folder, so tests never see each other's projects.
     static func freshDocuments() -> URL {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("uitest-\(UUID().uuidString)", isDirectory: true)
+        let name = persistentDocumentsName.map { "uitest-keep-\($0)" } ?? "uitest-\(UUID().uuidString)"
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(name, isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
     }
@@ -41,6 +54,8 @@ enum UITestSeed {
             case "basic":
                 try await cached("basic2", in: store) { _ = try await makeBasicProject(named: "Teste", in: store) }
                 return store.summaries.first { $0.name == "Teste" }?.id
+            case "reopen":
+                return store.summaries.max(by: { $0.modified < $1.modified })?.id
             default:
                 return nil
             }

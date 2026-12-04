@@ -20,6 +20,10 @@ pt: /guide/troubleshooting/
 
 **The device gets warm when exporting 4K.** That is normal: the export uses the processor and the video encoder for several minutes. Prefer 1080p for long videos.
 
+**The microphone or captions ask for permission and I denied it.** Turn it on in Settings > OpenCut (Microphone, Speech Recognition). Without the microphone you can still import a recording as an audio file. Before asking for a permission, OpenCut saves the project.
+
+**A project does not open or seems to have gone back a step.** On every save OpenCut keeps the previous version as a backup and uses it automatically if the project file is damaged. A project made by a newer version of OpenCut is neither opened nor changed.
+
 **I want to start over.** Delete the project in the library (press and hold the card). The media copied into it is removed; the originals in your library do not change.
 
 

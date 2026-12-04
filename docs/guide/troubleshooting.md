@@ -20,6 +20,10 @@ en_url: /en/guide/troubleshooting/
 
 **O aparelho esquenta ao exportar em 4K.** É normal: a exportação usa o processador e o codificador de vídeo por vários minutos. Prefira 1080p para vídeos longos.
 
+**O microfone ou as legendas pedem permissão e eu neguei.** Ative em Ajustes > OpenCut (Microfone, Reconhecimento de Fala). Sem o microfone, você ainda pode importar uma gravação como arquivo de áudio. Antes de pedir uma permissão, o OpenCut salva o projeto.
+
+**O projeto não abre ou parece ter voltado um passo.** A cada gravação o OpenCut guarda a versão anterior como cópia de segurança e a usa sozinho se o arquivo do projeto estiver danificado. Um projeto criado por uma versão mais nova do OpenCut não é aberto nem alterado.
+
 **Quero começar de novo.** Exclua o projeto na biblioteca (segure o cartão). As mídias copiadas para ele são apagadas; os originais na galeria não mudam.
 
 
