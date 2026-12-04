@@ -134,4 +134,30 @@ final class TimelineDragTests: UITestCase {
         wait("the audio was not trimmed", until: { self.number("audio-0", "dur") < dur - 0.5 })
         XCTAssertEqual(number("audio-0", "fadeOut"), 0, accuracy: 0.01, "a trim must not touch the fade")
     }
+
+    // MARK: Pinch
+
+    func testPinchOnTheTimelineSelectsNothing() {
+        launch("basic")
+        XCTAssertFalse(el("deselect").exists)
+        el("timeline").pinch(withScale: 1.6, velocity: 0.8)
+        wait("the zoom did not change", until: { self.zoom > 70 })
+        for id in ["clip-0", "clip-1", "clip-2"] { XCTAssertFalse(isSelected(id), "\(id) was selected by a pinch") }
+        XCTAssertFalse(el("deselect").exists, "a pinch must not select anything")
+        el("timeline").pinch(withScale: 0.5, velocity: -0.8)
+        XCTAssertFalse(el("deselect").exists, "a pinch must not select anything")
+    }
+
+    // MARK: Leading trim of audio
+
+    func testAudioLeadingTrimHandleTrimsTheStart() {
+        launch("basic")
+        select("audio-0")
+        seek(to: 0)  // the handle of a block at 0 sits under the playhead; elsewhere it is off screen
+        let start = number("audio-0", "start")
+        let dur = number("audio-0", "dur")
+        trim("trim-leading", by: 60)
+        wait("the leading trim changed nothing \(fields("audio-0"))", until: { self.number("audio-0", "dur") < dur - 0.5 })
+        XCTAssertGreaterThan(number("audio-0", "start"), start + 0.5)
+    }
 }

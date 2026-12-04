@@ -22,7 +22,7 @@ With an audio item selected you change volume and speed, apply **voice effects**
 
 On a **music** item, turn on **Lower under voice** in the volume panel: it goes down by itself while other sound plays (clips with sound, voice-overs, text to speech, overlays) and comes back afterwards. **Amount** sets how much it drops.
 
-**Fades on the timeline:** with an audio item selected and wide enough, two round handles appear on top of the block. Drag the left one for the fade in and the right one for the fade out (up to 5 s; together they never exceed the duration). It is the same setting as the **Fade in** and **Fade out** sliders, in a single undo step.
+**Fades on the timeline:** with an audio item selected and wide enough, two round handles appear on top of the block, at the end of the dark fade wedge (with no fade they sit slightly inside the edges so they never get in the way of trimming). Drag the left one for the fade in and the right one for the fade out (up to 5 s; together they never exceed the duration). It is the same setting as the **Fade in** and **Fade out** sliders, in a single undo step.
 
 The first recording asks for microphone access. If you denied it, turn it on in Settings > OpenCut or import an audio file.
 

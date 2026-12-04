@@ -22,7 +22,7 @@ Com um áudio selecionado você muda volume e velocidade, aplica **efeitos de vo
 
 Em uma **música**, ligue **Abaixar sob a voz** no painel de volume: ela diminui sozinha enquanto há fala ou outro som (clipes com som, narrações, textos para fala, sobreposições) e volta depois. **Quanto abaixar** ajusta a redução.
 
-**Fade na linha do tempo:** com um áudio selecionado e largo o bastante, duas bolinhas aparecem no alto do bloco. Arraste a da esquerda para o fade de entrada e a da direita para o de saída (até 5 s; os dois nunca passam da duração). É o mesmo ajuste dos controles **Aparecer gradualmente** e **Sumir gradualmente**, num único passo de desfazer.
+**Fade na linha do tempo:** com um áudio selecionado e largo o bastante, duas bolinhas aparecem no alto do bloco, no fim da cunha escura do fade (com fade zero ficam um pouco para dentro das bordas, para não atrapalhar o ajuste das pontas). Arraste a da esquerda para o fade de entrada e a da direita para o de saída (até 5 s; os dois nunca passam da duração). É o mesmo ajuste dos controles **Aparecer gradualmente** e **Sumir gradualmente**, num único passo de desfazer.
 
 A primeira gravação pede acesso ao microfone. Se você negou, ative em Ajustes > OpenCut ou importe um arquivo de áudio.
 

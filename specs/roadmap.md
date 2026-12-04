@@ -69,3 +69,7 @@ proxy queue, project recovery and lenient decoding, caption/voice robustness, th
 reports, flexible timeline height and pinned main track, layer drag feedback, edge auto-scroll, fade handles,
 two-column panels, accessibility, toolbar groups, selection cycling, iPad/landscape layout.
 Not done: compound clips; device-only checks (`specs/pipeline/2026-12-05/03-dev-*.md`, "device-only").
+
+## Cycle 2026-12-06
+
+- 040 [Interface polish](040-interface-polish/spec.md): Rótulos curtos nas ferramentas (sem sobreposição em inglês), pinça não seleciona clipe, alça de início do áudio recortável, alça de fade no fim da cunha, paisagem no iPhone testada.; built, host + UI tests.
