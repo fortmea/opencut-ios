@@ -146,6 +146,8 @@ struct EditorView: View {
             Button("", action: model.duplicateSelected).keyboardShortcut("d", modifiers: .command)
             Button("", action: model.deleteSelected).keyboardShortcut(.delete, modifiers: [])
             Button("", action: model.splitSelected).keyboardShortcut("b", modifiers: .command)
+            Button("") { model.trimToPlayhead(keep: .after) }.keyboardShortcut("[", modifiers: .command)
+            Button("") { model.trimToPlayhead(keep: .before) }.keyboardShortcut("]", modifiers: .command)
             Button("", action: model.toggleMarker).keyboardShortcut("m", modifiers: .command)
             Button("") { model.stepFrame(-1) }.keyboardShortcut(.leftArrow, modifiers: [])
             Button("") { model.stepFrame(1) }.keyboardShortcut(.rightArrow, modifiers: [])

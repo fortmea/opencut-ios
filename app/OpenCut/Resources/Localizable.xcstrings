@@ -771,6 +771,26 @@
         }
       }
     },
+    "Cortar fim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trim end at playhead"
+          }
+        }
+      }
+    },
+    "Cortar início": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trim start to playhead"
+          }
+        }
+      }
+    },
     "Cristal": {
       "localizations": {
         "en": {
@@ -797,6 +817,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Script"
+          }
+        }
+      }
+    },
+    "Cursor fora do item.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playhead is outside the item."
           }
         }
       }
@@ -961,12 +991,12 @@
         }
       }
     },
-    "Deslize a linha do tempo para mover o ponto de reprodução, que fica sempre no centro. Pince para dar zoom.\nToque num bloco para selecioná-lo; toque de novo para soltar. Arraste as bordas de um bloco selecionado para aparar.\nSegure e arraste um bloco para movê-lo no tempo ou reordenar os clipes da trilha principal.\nO botão Marcador põe uma bandeira na régua; use os botões de marcador anterior e próximo para pular entre elas.": {
+    "Deslize a linha do tempo para mover o ponto de reprodução, que fica sempre no centro. Pince para dar zoom.\nToque num bloco para selecioná-lo; toque de novo para soltar. Arraste as bordas de um bloco selecionado para aparar.\nSegure e arraste um bloco para movê-lo no tempo ou reordenar os clipes da trilha principal.\nO botão Marcador põe uma bandeira na régua; use os botões de marcador anterior e próximo para pular entre elas.\nAo mover ou aparar blocos, as bordas são atraídas (ímã) para o ponto de reprodução, marcadores e bordas de outros itens; desligue em Ímã.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Swipe the timeline to move the playhead, which always stays in the centre. Pinch to zoom.\nTap a block to select it; tap again to deselect. Drag the edges of a selected block to trim.\nPress and drag a block to move it in time or to reorder the clips of the main track.\nThe Marker button puts a flag on the ruler; use the previous and next marker buttons to jump between them."
+            "value": "Swipe the timeline to move the playhead, which always stays in the centre. Pinch to zoom.\nTap a block to select it; tap again to deselect. Drag the edges of a selected block to trim.\nPress and drag a block to move it in time or to reorder the clips of the main track.\nThe Marker button puts a flag on the ruler; use the previous and next marker buttons to jump between them.\nWhen you move or trim blocks, their edges snap to the playhead, markers and the edges of other items; turn it off with Snap."
           }
         }
       }
@@ -1041,12 +1071,12 @@
         }
       }
     },
-    "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez.": {
+    "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez.\nCortar início e Cortar fim apagam o que vem antes ou depois do ponto de reprodução (⌘[ e ⌘]); valem também para sobreposições, textos e áudio.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Split cuts the clip at the playhead. Duplicate, Copy, Paste and Delete work on any item; copy and paste also work between projects.\nSpeed goes from 0.1x to 10x and has curves such as Hero and Jump. Volume, Animation, Filters, Adjust, Effects, Crop, Mask, Chroma key and Remove background are on the tool bar.\nStabilise, Freeze and Reverse take a few seconds on long clips.\nSelect opens multi-select, to apply one action to several clips at once."
+            "value": "Split cuts the clip at the playhead. Duplicate, Copy, Paste and Delete work on any item; copy and paste also work between projects.\nSpeed goes from 0.1x to 10x and has curves such as Hero and Jump. Volume, Animation, Filters, Adjust, Effects, Crop, Mask, Chroma key and Remove background are on the tool bar.\nStabilise, Freeze and Reverse take a few seconds on long clips.\nSelect opens multi-select, to apply one action to several clips at once.\nTrim start and Trim end remove what comes before or after the playhead (⌘[ and ⌘]); they also work on overlays, texts and audio."
           }
         }
       }
@@ -3497,6 +3527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Audio ready"
+          }
+        }
+      }
+    },
+    "Ímã": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snap"
           }
         }
       }

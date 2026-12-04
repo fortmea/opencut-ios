@@ -94,6 +94,7 @@ struct EditorToolbar: View {
         ToolButton(title: "Selecionar", symbol: "checkmark.circle.badge.plus", isEnabled: !model.project.isEmpty) { model.setMultiSelect(true) }
         ToolButton(title: "Editar", symbol: "scissors", isEnabled: hasClips) { model.selectClipAtPlayhead() }
         ToolButton(title: "Colar", symbol: "doc.on.clipboard", isEnabled: model.canPaste) { model.paste() }
+        ToolButton(title: "Ímã", symbol: "magnet", isOn: model.snapEnabled) { model.snapEnabled.toggle() }
         ToolButton(title: "Marcador", symbol: "flag", isOn: model.project.hasMarker(near: model.time), isEnabled: !model.project.isEmpty) { model.toggleMarker() }
         if !model.project.sortedMarkers.isEmpty {
             ToolButton(title: "Marcador anterior", symbol: "chevron.left.to.line") { model.jumpToMarker(forward: false) }
@@ -124,6 +125,8 @@ struct EditorToolbar: View {
         let isVideo = clip?.media.kind == .video
         let isMain = model.selectedClipIsMain
         ToolButton(title: "Dividir", symbol: "scissors") { model.splitSelected() }
+        ToolButton(title: "Cortar início", symbol: "align.horizontal.left") { model.trimToPlayhead(keep: .after) }
+        ToolButton(title: "Cortar fim", symbol: "align.horizontal.right") { model.trimToPlayhead(keep: .before) }
         ToolButton(title: "Velocidade", symbol: "speedometer") { model.panel = .speed }
         ToolButton(title: "Volume", symbol: "speaker.wave.2", isEnabled: clip?.media.hasAudio == true) { model.panel = .volume }
         ToolButton(title: "Animação", symbol: "sparkles.rectangle.stack") { model.panel = .animation }
@@ -155,6 +158,9 @@ struct EditorToolbar: View {
             ToolButton(title: "Para trás", symbol: "arrow.left.to.line") { model.moveSelected(by: -1) }
             ToolButton(title: "Para frente", symbol: "arrow.right.to.line") { model.moveSelected(by: 1) }
         }
+        if !isMain {
+            ToolButton(title: "Ímã", symbol: "magnet", isOn: model.snapEnabled) { model.snapEnabled.toggle() }
+        }
         ToolButton(title: "Copiar", symbol: "doc.on.doc") { model.copySelected() }
         ToolButton(title: "Duplicar", symbol: "plus.square.on.square") { model.duplicateSelected() }
         ToolButton(title: "Excluir", symbol: "trash") { model.deleteSelected() }
@@ -171,6 +177,9 @@ struct EditorToolbar: View {
         ToolButton(title: "Camada acima", symbol: "square.3.layers.3d.top.filled") { model.moveSelectedLayer(by: 1) }
         ToolButton(title: "Camada abaixo", symbol: "square.3.layers.3d.bottom.filled") { model.moveSelectedLayer(by: -1) }
         ToolButton(title: "Dividir", symbol: "scissors") { model.splitSelected() }
+        ToolButton(title: "Cortar início", symbol: "align.horizontal.left") { model.trimToPlayhead(keep: .after) }
+        ToolButton(title: "Cortar fim", symbol: "align.horizontal.right") { model.trimToPlayhead(keep: .before) }
+        ToolButton(title: "Ímã", symbol: "magnet", isOn: model.snapEnabled) { model.snapEnabled.toggle() }
         ToolButton(title: "Copiar", symbol: "doc.on.doc") { model.copySelected() }
         ToolButton(title: "Duplicar", symbol: "plus.square.on.square") { model.duplicateSelected() }
         ToolButton(title: "Excluir", symbol: "trash") { model.deleteSelected() }
@@ -183,6 +192,9 @@ struct EditorToolbar: View {
         ToolButton(title: "Voz", symbol: "waveform.badge.mic") { model.panel = .voiceEffects }
         ToolButton(title: "Batidas", symbol: "metronome", isOn: model.selectedAudio?.beats != nil) { model.panel = .beats }
         ToolButton(title: "Dividir", symbol: "scissors") { model.splitSelected() }
+        ToolButton(title: "Cortar início", symbol: "align.horizontal.left") { model.trimToPlayhead(keep: .after) }
+        ToolButton(title: "Cortar fim", symbol: "align.horizontal.right") { model.trimToPlayhead(keep: .before) }
+        ToolButton(title: "Ímã", symbol: "magnet", isOn: model.snapEnabled) { model.snapEnabled.toggle() }
         ToolButton(title: "Copiar", symbol: "doc.on.doc") { model.copySelected() }
         ToolButton(title: "Duplicar", symbol: "plus.square.on.square") { model.duplicateSelected() }
         ToolButton(title: "Excluir", symbol: "trash") { model.deleteSelected() }

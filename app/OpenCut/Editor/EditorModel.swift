@@ -37,6 +37,17 @@ final class EditorModel {
     private(set) var picked: [Selection] = []
     /// Timeline zoom.
     var pixelsPerSecond: Double = 60
+    /// Whether moving and trimming on the timeline snaps to edges, markers and the playhead. A user
+    /// setting (UserDefaults), not part of the project.
+    var snapEnabled: Bool = (UserDefaults.standard.object(forKey: EditorModel.snapKey) as? Bool) ?? true {
+        didSet {
+            UserDefaults.standard.set(snapEnabled, forKey: Self.snapKey)
+            if !snapEnabled { snapGuide = nil }
+        }
+    }
+    static let snapKey = "snapEnabled"
+    /// Time of the candidate an edge is snapped to right now (for the guide line and the haptic).
+    var snapGuide: Double?
     /// A short message shown over the editor.
     var toast: String?
     /// A long task in progress, with a description.
@@ -409,6 +420,47 @@ final class EditorModel {
             edit { id = $0.splitClip(at: at) }
             if id == nil { toast = "Nada para dividir no cursor." }
         }
+    }
+
+    /// Cuts the head ("cut start") or the tail ("cut end") of the selected item at the playhead.
+    func trimToPlayhead(keep: TrimKeep) {
+        guard let selection else { return }
+        let at = time
+        var done = false
+        edit { done = $0.trim(selection, keep: keep, at: at) }
+        if !done { toast = "Cursor fora do item." }
+    }
+
+    // MARK: Snapping
+
+    /// Snap candidates for dragging the item `id`, captured when the drag begins.
+    func snapCandidates(excluding id: UUID?) -> [Double] {
+        project.snapCandidates(excluding: id, playhead: time)
+    }
+
+    /// A time pulled to a candidate when snapping is on; sets `snapGuide`.
+    func snapped(_ time: Double, to candidates: [Double]) -> Double {
+        guard snapEnabled,
+              let hit = Timeline.snap(time, candidates: candidates, threshold: Timeline.snapThreshold(pixelsPerSecond: pixelsPerSecond))
+        else {
+            snapGuide = nil
+            return time
+        }
+        snapGuide = hit
+        return hit
+    }
+
+    /// The start of an item of `duration` seconds moved to `start`, with either edge pulled to a candidate.
+    func snappedStart(_ start: Double, duration: Double, to candidates: [Double]) -> Double {
+        guard snapEnabled,
+              let hit = Timeline.snapSpan(start: start, duration: duration, candidates: candidates,
+                                          threshold: Timeline.snapThreshold(pixelsPerSecond: pixelsPerSecond))
+        else {
+            snapGuide = nil
+            return start
+        }
+        snapGuide = hit.guide
+        return hit.start
     }
 
     func deleteSelected() {

@@ -52,6 +52,16 @@ struct EditorTimeline: View {
                         .frame(width: contentWidth, height: 18)
                     ScrollView(.vertical, showsIndicators: false) {
                         tracks(contentWidth: contentWidth)
+                            .overlay(alignment: .topLeading) {
+                                if let guide = model.snapGuide {
+                                    Rectangle()
+                                        .fill(Theme.accent)
+                                        .frame(width: 1.5)
+                                        .offset(x: guide * pps - 0.75)
+                                        .allowsHitTesting(false)
+                                        .accessibilityIdentifier("snap-guide")
+                                }
+                            }
                             .padding(.leading, Self.handleOverhang)
                             .padding(.bottom, 10)
                     }
@@ -69,6 +79,7 @@ struct EditorTimeline: View {
                 )
             }
             .scrollPosition($position)
+            .sensoryFeedback(.alignment, trigger: model.snapGuide) { _, new in new != nil }
             .accessibilityIdentifier("timeline")
             .accessibilityValue(String(format: "time=%.3f;zoom=%.2f;clips=%d;overlays=%d;audio=%d;duration=%.3f;markers=%d", model.time, model.pixelsPerSecond,
                                        model.project.clips.count, model.project.overlays.count, model.project.audio.count, model.duration,
@@ -482,6 +493,9 @@ private struct OverlayBlock: View {
     @State private var moveOffset: CGFloat = 0
     @State private var liftOffset: CGFloat = 0
     @State private var moving = false
+    /// Snap candidates and the (snapped) start of the move in progress; captured when it begins.
+    @State private var candidates: [Double] = []
+    @State private var moveStart: Double?
 
     private var isSelected: Bool { model.isSelected(.overlay(item.id)) }
 
@@ -542,13 +556,20 @@ private struct OverlayBlock: View {
                     if !moving {
                         moving = true
                         model.selection = .overlay(item.id)
+                        candidates = model.snapCandidates(excluding: item.id)
                     }
-                    moveOffset = drag?.translation.width ?? 0
+                    // Always from the raw translation, so the snapped value never feeds back into the drag.
+                    let raw = max(0, item.start + Double(drag?.translation.width ?? 0) / pps)
+                    let start = model.snappedStart(raw, duration: item.duration, to: candidates)
+                    moveStart = start
+                    moveOffset = CGFloat((start - item.start) * pps)
                     liftOffset = drag?.translation.height ?? 0
                 }
             }
             .onEnded { _ in
-                let newStart = max(0, item.start + Double(moveOffset) / pps)
+                let newStart = max(0, moveStart ?? item.start)
+                moveStart = nil
+                model.snapGuide = nil
                 // Dragging up or down by a row moves the item to the layer above or below.
                 let pitch = Double(height + EditorTimeline.rowSpacing)
                 let rows = Int((-Double(liftOffset) / pitch).rounded())
@@ -569,9 +590,12 @@ private struct OverlayBlock: View {
             model.preview.pause()
             model.beginInteraction()
             OverlayOrigin.item = item
+            OverlayOrigin.candidates = model.snapCandidates(excluding: item.id)
         case .changed:
             guard let original = OverlayOrigin.item else { return }
-            let seconds = Double(delta) / pps
+            // The dragged edge is pulled to a candidate; computed from the raw translation each time.
+            let edgeTime = edge == .leading ? original.start : original.end
+            let seconds = model.snapped(edgeTime + Double(delta) / pps, to: OverlayOrigin.candidates) - edgeTime
             let id = item.id
             model.edit { project in
                 project.updateOverlay(id) { overlay in
@@ -600,6 +624,7 @@ private struct OverlayBlock: View {
             }
         case .ended:
             OverlayOrigin.item = nil
+            model.snapGuide = nil
             model.endInteraction()
         }
     }
@@ -608,11 +633,13 @@ private struct OverlayBlock: View {
 @MainActor
 private enum OverlayOrigin {
     static var item: OverlayItem?
+    static var candidates: [Double] = []
 }
 
 @MainActor
 private enum AudioOrigin {
     static var item: AudioItem?
+    static var candidates: [Double] = []
 }
 
 private struct AudioBlock: View {
@@ -622,6 +649,8 @@ private struct AudioBlock: View {
     let height: CGFloat
     @State private var moveOffset: CGFloat = 0
     @State private var moving = false
+    @State private var candidates: [Double] = []
+    @State private var moveStart: Double?
     @State private var peaks: [Float] = []
 
     private var isSelected: Bool { model.isSelected(.audio(item.id)) }
@@ -682,12 +711,18 @@ private struct AudioBlock: View {
                     if !moving {
                         moving = true
                         model.selection = .audio(item.id)
+                        candidates = model.snapCandidates(excluding: item.id)
                     }
-                    moveOffset = drag?.translation.width ?? 0
+                    let raw = max(0, item.start + Double(drag?.translation.width ?? 0) / pps)
+                    let start = model.snappedStart(raw, duration: item.duration, to: candidates)
+                    moveStart = start
+                    moveOffset = CGFloat((start - item.start) * pps)
                 }
             }
             .onEnded { _ in
-                let newStart = max(0, item.start + Double(moveOffset) / pps)
+                let newStart = max(0, moveStart ?? item.start)
+                moveStart = nil
+                model.snapGuide = nil
                 moving = false
                 moveOffset = 0
                 let id = item.id
@@ -701,9 +736,11 @@ private struct AudioBlock: View {
             model.preview.pause()
             model.beginInteraction()
             AudioOrigin.item = item
+            AudioOrigin.candidates = model.snapCandidates(excluding: item.id)
         case .changed:
             guard let original = AudioOrigin.item else { return }
-            let seconds = Double(delta) / pps
+            let edgeTime = edge == .leading ? original.start : original.end
+            let seconds = model.snapped(edgeTime + Double(delta) / pps, to: AudioOrigin.candidates) - edgeTime
             let id = item.id
             model.edit { project in
                 switch edge {
@@ -718,6 +755,7 @@ private struct AudioBlock: View {
             }
         case .ended:
             AudioOrigin.item = nil
+            model.snapGuide = nil
             model.endInteraction()
         }
     }

@@ -996,3 +996,234 @@ struct InteractionTests {
         model.close()
     }
 }
+
+@Suite("Snapping and trim to playhead")
+struct SnappingTests {
+    private func clipProject() -> (Project, UUID) {
+        var project = Project(name: "t")
+        let clip = Clip(media: video(duration: 10), sourceStart: 1, sourceDuration: 4)
+        project.clips = [clip]
+        return (project, clip.id)
+    }
+
+    // MARK: Snap
+
+    @Test func snapNearestWithinThreshold() {
+        #expect(Timeline.snap(2.05, candidates: [1, 2, 3], threshold: 0.1) == 2)
+        #expect(Timeline.snap(2.04, candidates: [2.1, 2.0, 3], threshold: 0.1) == 2.0)
+        // Equidistant: the earlier candidate wins, whatever the order.
+        #expect(Timeline.snap(2.5, candidates: [3, 2], threshold: 0.6) == 2)
+        #expect(Timeline.snap(2, candidates: [2.1, 1.9, 1.95], threshold: 0.2) == 1.95)
+    }
+
+    @Test func snapOutsideThresholdIsNil() {
+        #expect(Timeline.snap(2.2, candidates: [2, 3], threshold: 0.1) == nil)
+    }
+
+    @Test func snapNoCandidates() {
+        #expect(Timeline.snap(2, candidates: [], threshold: 1) == nil)
+        #expect(Timeline.snapSpan(start: 1, duration: 2, candidates: [], threshold: 1) == nil)
+    }
+
+    @Test func snapSpanSnapsEitherEdge() throws {
+        // The start is 0.05 from 3; the end (5.05) is far from everything.
+        let head = try #require(Timeline.snapSpan(start: 3.05, duration: 2, candidates: [3, 9], threshold: 0.1))
+        #expect(head.start == 3 && head.guide == 3)
+        // The end (4.98) is 0.02 from 5, the start (2.98) is 0.12 from 3 (too far).
+        let tail = try #require(Timeline.snapSpan(start: 2.98, duration: 2, candidates: [3.1, 5], threshold: 0.1))
+        #expect(abs(tail.start - 3) < 1e-9 && tail.guide == 5)
+    }
+
+    @Test func snapExcludesDraggedItem() {
+        var project = Project(name: "t")
+        let a = OverlayItem(start: 2, content: .text(TextItem(text: "a", duration: 1)))
+        let b = OverlayItem(start: 7, content: .text(TextItem(text: "b", duration: 1)))
+        project.overlays = [a, b]
+        let candidates = project.snapCandidates(excluding: a.id, playhead: 0)
+        #expect(!candidates.contains(2))
+        #expect(!candidates.contains(3))
+        #expect(candidates.contains(7) && candidates.contains(8))
+    }
+
+    @Test func snapCandidatesIncludeMarkersEdgesPlayhead() {
+        var project = Project(name: "t")
+        project.clips = [Clip(media: video(), sourceDuration: 2), Clip(media: video(), sourceDuration: 3)]
+        project.markers = [1.25]
+        let overlay = OverlayItem(start: 4, content: .text(TextItem(text: "x", duration: 1.2)))
+        project.overlays = [overlay]
+        var music = AudioItem(media: video(), role: .music, start: 6, sourceStart: 1, sourceDuration: 3)
+        music.beats = [0.5, 1.5, 2.5, 9]
+        project.audio = [music]
+        let all = project.snapCandidates(excluding: nil, playhead: 3.3)
+        for expected in [0, 3.3, 1.25, 2, 5, 4, 5.2, 6, 9, 6.5, 7.5] {
+            #expect(all.contains { abs($0 - expected) < 1e-9 }, "missing \(expected)")
+        }
+        // Beats outside the used part of the source (0.5 and 9) are not candidates.
+        #expect(!all.contains { abs($0 - 5.5) < 1e-9 }) // the beat at 0.5 is before the used part of the source
+        // Excluding the dragged audio drops its edges and beats.
+        let without = project.snapCandidates(excluding: music.id, playhead: 0)
+        #expect(!without.contains(6.5) && !without.contains(7.5))
+    }
+
+    @Test func snapThresholdScalesWithZoom() {
+        let near = Timeline.snapThreshold(pixelsPerSecond: 60)
+        let far = Timeline.snapThreshold(pixelsPerSecond: 120)
+        #expect(abs(near * 60 - 8) < 1e-9)
+        #expect(abs(far * 120 - 8) < 1e-9)
+        #expect(abs(near - 2 * far) < 1e-9)
+    }
+
+    // MARK: Trim
+
+    @Test func trimKeepAfterConstantSpeed() throws {
+        var (project, id) = clipProject()
+        project.clips[0].speed = 2 // 4 s of source = 2 s on the timeline
+        let after = project
+        let ok6967 = project.trim(.clip(id), keep: .after, at: 0.5)
+        #expect(ok6967)
+        let clip = project.clips[0]
+        #expect(abs(clip.duration - 1.5) < 1e-9)
+        #expect(abs(clip.sourceStart - 2) < 1e-9) // 1 + 0.5 s * speed 2
+        #expect(abs(clip.sourceDuration - 3) < 1e-9)
+        #expect(clip.id == id && clip.speed == 2)
+        var before = after
+        let ok9478 = before.trim(.clip(id), keep: .before, at: 0.5)
+        #expect(ok9478)
+        #expect(abs(before.clips[0].duration - 0.5) < 1e-9)
+        #expect(before.clips[0].sourceStart == 1)
+    }
+
+    @Test func trimKeepBeforeSpeedCurve() throws {
+        var (project, id) = clipProject()
+        project.clips[0].speedCurve = .montage
+        let original = project.clips[0]
+        let local = original.duration * 0.25
+        let cut = original.sourceOffset(atLocal: local)
+        var after = project
+        let ok6543 = after.trim(.clip(id), keep: .before, at: local)
+        #expect(ok6543)
+        #expect(after.clips[0].speedCurve == nil)
+        #expect(abs(after.clips[0].sourceDuration - cut) < 1e-9)
+        #expect(abs(after.clips[0].duration - local) < 1e-9)
+        var tail = project
+        let ok6101 = tail.trim(.clip(id), keep: .after, at: local)
+        #expect(ok6101)
+        #expect(abs(tail.clips[0].sourceStart - (original.sourceStart + cut)) < 1e-9)
+        #expect(abs(tail.clips[0].sourceDuration - (original.sourceDuration - cut)) < 1e-9)
+        #expect(abs(tail.clips[0].duration - (original.duration - local)) < 1e-9)
+    }
+
+    @Test func trimMainTrackClosesTheGap() {
+        var project = Project(name: "t")
+        let a = Clip(media: video(duration: 5), sourceDuration: 3)
+        let b = Clip(media: video(duration: 5), sourceDuration: 2)
+        project.clips = [a, b]
+        let ok6319 = project.trim(.clip(a.id), keep: .after, at: 1)
+        #expect(ok6319)
+        #expect(Timeline.starts(of: project.clips) == [0, 2])
+        #expect(Timeline.mainDuration(of: project.clips) == 4)
+    }
+
+    @Test func trimPhoto() {
+        var project = Project(name: "t")
+        let still = Clip(media: photo(), sourceDuration: 4)
+        project.clips = [still]
+        let ok5035 = project.trim(.clip(still.id), keep: .after, at: 1)
+        #expect(ok5035)
+        #expect(project.clips[0].sourceStart == 0)
+        #expect(abs(project.clips[0].duration - 3) < 1e-9)
+        let ok6328 = project.trim(.clip(still.id), keep: .before, at: 1)
+        #expect(ok6328)
+        #expect(abs(project.clips[0].duration - 1) < 1e-9)
+        #expect(project.clips[0].sourceStart == 0)
+    }
+
+    @Test func trimOverlayKeepAfterShiftsKeyframes() throws {
+        var project = Project(name: "t")
+        var clip = Clip(media: video(duration: 10), sourceDuration: 4)
+        clip.keyframes = [
+            Keyframe(time: 0.5, transform: Transform(x: 0), opacity: 1),
+            Keyframe(time: 1.5, transform: Transform(x: 1), opacity: 0.5),
+            Keyframe(time: 3, transform: Transform(x: 2), opacity: 0),
+        ]
+        project.addOverlay(.clip(clip), at: 2)
+        let id = clip.id
+        var after = project
+        let ok8446 = after.trim(.overlay(id), keep: .after, at: 3)
+        #expect(ok8446) // 1 s into the item
+        let item = try #require(after.overlays.first)
+        #expect(abs(item.start - 3) < 1e-9)
+        #expect(abs(item.duration - 3) < 1e-9)
+        let frames = try #require(item.clip?.keyframes)
+        // A keyframe at 0 holds the look at the cut (halfway between x=0 and x=1 eased: 0.5), then the later two, shifted.
+        #expect(frames.count == 3)
+        #expect(frames[0].time == 0)
+        #expect(abs(frames[0].transform.x - 0.5) < 1e-6)
+        #expect(abs(frames[1].time - 0.5) < 1e-9)
+        #expect(abs(frames[2].time - 2) < 1e-9)
+        // Keeping the head drops the later keyframes.
+        var before = project
+        let ok1683 = before.trim(.overlay(id), keep: .before, at: 3)
+        #expect(ok1683)
+        #expect(before.overlays[0].start == 2)
+        #expect(abs(before.overlays[0].duration - 1) < 1e-9)
+        #expect(before.overlays[0].clip?.keyframes.count == 1)
+        // Texts too.
+        var text = Project(name: "t")
+        let item2 = OverlayItem(start: 1, content: .text(TextItem(text: "t", duration: 3)))
+        text.overlays = [item2]
+        let ok3946 = text.trim(.overlay(item2.id), keep: .after, at: 2)
+        #expect(ok3946)
+        #expect(text.overlays[0].start == 2)
+        #expect(abs(text.overlays[0].duration - 2) < 1e-9)
+    }
+
+    @Test func trimAudio() {
+        var project = Project(name: "t")
+        var item = AudioItem(media: video(duration: 10), role: .music, start: 2, sourceStart: 1, sourceDuration: 6)
+        item.speed = 2 // 3 s on the timeline
+        project.audio = [item]
+        var after = project
+        let ok7032 = after.trim(.audio(item.id), keep: .after, at: 3)
+        #expect(ok7032) // 1 s in
+        #expect(after.audio[0].start == 3)
+        #expect(abs(after.audio[0].sourceStart - 3) < 1e-9)
+        #expect(abs(after.audio[0].sourceDuration - 4) < 1e-9)
+        #expect(abs(after.audio[0].end - 5) < 1e-9)
+        var before = project
+        let ok5643 = before.trim(.audio(item.id), keep: .before, at: 3)
+        #expect(ok5643)
+        #expect(before.audio[0].start == 2)
+        #expect(abs(before.audio[0].duration - 1) < 1e-9)
+    }
+
+    @Test func trimOutsidePlayheadIsNoOp() {
+        var (project, id) = clipProject()
+        let original = project
+        let ok3568 = project.trim(.clip(id), keep: .after, at: -1)
+        #expect(!ok3568)
+        let ok6580 = project.trim(.clip(id), keep: .before, at: 9)
+        #expect(!ok6580)
+        let ok6378 = project.trim(.clip(id), keep: .after, at: 0.02)
+        #expect(!ok6378) // within 1/30 s of the start
+        let ok9266 = project.trim(.clip(id), keep: .before, at: 3.98)
+        #expect(!ok9266) // within 1/30 s of the end
+        let ok9745 = project.trim(.transition(id), keep: .after, at: 1)
+        #expect(!ok9745)
+        #expect(project == original)
+    }
+
+    @MainActor
+    @Test func trimToPlayheadIsOneUndoStepAndToastsOutside() {
+        let (store, base) = makeStore()
+        defer { try? FileManager.default.removeItem(at: base) }
+        let (project, id) = clipProject()
+        let model = EditorModel(project: project, store: store, permissions: FakePermissions())
+        model.selection = .clip(id)
+        model.trimToPlayhead(keep: .after) // playhead 0: on the edge, no-op
+        #expect(model.project == project)
+        #expect(model.toast == "Cursor fora do item.")
+        #expect(!model.canUndo)
+        model.close()
+    }
+}

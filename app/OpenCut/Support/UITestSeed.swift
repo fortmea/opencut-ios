@@ -38,6 +38,8 @@ enum UITestSeed {
     /// Creates what the scenario needs. Returns the project to open, if any.
     @MainActor
     static func run(_ scenario: String, in store: ProjectStore) async -> UUID? {
+        // A snap toggle from an earlier test must not leak (a `-snapEnabled` launch argument still wins).
+        UserDefaults.standard.removeObject(forKey: EditorModel.snapKey)
         do {
             switch scenario {
             case "library":
