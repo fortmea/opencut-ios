@@ -9,7 +9,7 @@ enum ClipboardContent: Sendable, Hashable {
     /// Media files (names inside a project's `Media` folder) the content needs.
     var mediaFiles: [String] {
         switch self {
-        case .clip(let clip): [clip.media.fileName]
+        case .clip(let clip): clip.mediaRefs.map(\.fileName)
         case .overlay(let item): item.clip.map { [$0.media.fileName] } ?? []
         case .audio(let item): [item.media.fileName]
         }

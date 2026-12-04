@@ -335,6 +335,7 @@ extension Clip {
             "vol=\(String(format: "%.2f", volume))", "blend=\(blend.rawValue)", "animIn=\(animationIn.kind.rawValue)",
             "animOut=\(animationOut.kind.rawValue)", "stab=\(stabilization == nil ? 0 : 1)",
             "transition=\(transitionOut?.kind.rawValue ?? "")", "fadeIn=\(String(format: "%.1f", fadeIn))",
+            "group=\(compound?.clips.count ?? 0)",
         ].joined(separator: ";")
     }
 }

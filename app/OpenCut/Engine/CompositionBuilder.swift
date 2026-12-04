@@ -29,11 +29,21 @@ struct TimelineStructure: Equatable {
     var duration: Double = 0
 
     init(project: Project) {
-        let starts = Timeline.starts(of: project.clips)
-        for (index, clip) in project.clips.enumerated() where clip.media.kind == .video {
-            spans.append(Span(file: clip.media.fileName, start: starts[index], sourceStart: clip.sourceStart,
-                              sourceDuration: clip.sourceDuration, speed: clip.speed, curve: clip.speedCurve, lane: index % 2))
+        var groups = 0
+        func addMain(_ clips: [Clip], at base: Double, lane: Int) {
+            let starts = Timeline.starts(of: clips)
+            for (index, clip) in clips.enumerated() {
+                if let content = clip.compound {
+                    // Each compound has its own pair of lanes (as in the builder's own tracks).
+                    groups += 1
+                    addMain(content.clips, at: base + starts[index], lane: 1000 + groups * 2)
+                } else if clip.media.kind == .video {
+                    spans.append(Span(file: clip.media.fileName, start: base + starts[index], sourceStart: clip.sourceStart,
+                                      sourceDuration: clip.sourceDuration, speed: clip.speed, curve: clip.speedCurve, lane: lane + index % 2))
+                }
+            }
         }
+        addMain(project.clips, at: 0, lane: 0)
         let lanes = Timeline.overlayLanes(project.overlays).media
         for item in project.overlays {
             guard let clip = item.clip, clip.media.kind == .video else { continue }
@@ -149,45 +159,66 @@ final class CompositionBuilder {
         // Where other sound plays: what music items duck under.
         var sound: [(start: Double, end: Double)] = []
 
-        // Main track: clips alternate between two tracks so transitions can overlap.
-        var mainVideo: [AVMutableCompositionTrack] = []
-        var mainAudio: [AVMutableCompositionTrack] = []
-        let starts = Timeline.starts(of: project.clips)
-        for (index, clip) in project.clips.enumerated() {
-            let start = starts[index]
-            let transitionIn = index > 0 ? Timeline.transitionDuration(after: index - 1, in: project.clips) : 0
-            let transitionOut = Timeline.transitionDuration(after: index, in: project.clips)
-            let url = mediaURL(clip.media.fileName)
-            // A gap has no pixels: it draws as the canvas background.
-            var source = clip.isGapClip ? PlanSource.text : PlanSource.image(url)
-            if clip.media.kind == .video {
-                let loaded = try await load(url)
-                if let video = loaded.video {
-                    while mainVideo.count <= index % 2 { mainVideo.append(try addTrack(.video)) }
-                    let track = mainVideo[index % 2]
-                    ends[track.trackID] = try place(video, clip: clip, sourceLength: loaded.duration, at: start, into: track,
-                                                    end: ends[track.trackID] ?? .zero, what: "o clipe \(index + 1)")
-                    source = .track(track.trackID, orientation: clip.media.orientation)
+        // Main track: clips alternate between two tracks so transitions can overlap. A compound clip
+        // places its own clips the same way, on a pair of tracks of its own, and draws them as a
+        // nested plan.
+        func placeMain(_ clips: [Clip], at base: Double, gain: Double, muted groupMuted: Bool,
+                       edgeFadeIn: Double, edgeFadeOut: Double, label: String) async throws -> [PlanVisual] {
+            var visuals: [PlanVisual] = []
+            var mainVideo: [AVMutableCompositionTrack] = []
+            var mainAudio: [AVMutableCompositionTrack] = []
+            let starts = Timeline.starts(of: clips)
+            for (index, clip) in clips.enumerated() {
+                let start = base + starts[index]
+                let transitionIn = index > 0 ? Timeline.transitionDuration(after: index - 1, in: clips) : 0
+                let transitionOut = Timeline.transitionDuration(after: index, in: clips)
+                let url = mediaURL(clip.media.fileName)
+                // A gap has no pixels: it draws as the canvas background.
+                var source = clip.isGapClip ? PlanSource.text : PlanSource.image(url)
+                if let content = clip.compound {
+                    let inner = try await placeMain(content.clips, at: start, gain: gain * clip.volume, muted: groupMuted || clip.muted,
+                                                    edgeFadeIn: max(clip.fadeIn, transitionIn, index == 0 ? edgeFadeIn : 0),
+                                                    edgeFadeOut: max(clip.fadeOut, transitionOut, index == clips.count - 1 ? edgeFadeOut : 0),
+                                                    label: "\(label)\(index + 1).")
+                    var nested = RenderPlan(background: plan.background)
+                    nested.luts = plan.luts
+                    nested.main = inner
+                    source = .nested(nested)
                 }
-                if let audio = loaded.audio {
-                    while mainAudio.count <= index % 2 { mainAudio.append(try addTrack(.audio)) }
-                    let track = mainAudio[index % 2]
-                    ends[track.trackID] = try place(audio, clip: clip, sourceLength: loaded.duration, at: start, into: track,
-                                                    end: ends[track.trackID] ?? .zero, what: "o som do clipe \(index + 1)")
-                    if !clip.muted, clip.volume > 0.01 { sound.append((start, start + clip.duration)) }
-                    if let parameters = parameters(for: track) {
-                        Self.setVolume(parameters, start: start, duration: clip.duration, volume: clip.muted ? 0 : clip.volume,
-                                       fadeIn: max(clip.fadeIn, transitionIn), fadeOut: max(clip.fadeOut, transitionOut))
+                if clip.media.kind == .video, !clip.isCompound {
+                    let loaded = try await load(url)
+                    if let video = loaded.video {
+                        while mainVideo.count <= index % 2 { mainVideo.append(try addTrack(.video)) }
+                        let track = mainVideo[index % 2]
+                        ends[track.trackID] = try place(video, clip: clip, sourceLength: loaded.duration, at: start, into: track,
+                                                        end: ends[track.trackID] ?? .zero, what: "o clipe \(label)\(index + 1)")
+                        source = .track(track.trackID, orientation: clip.media.orientation)
+                    }
+                    if let audio = loaded.audio {
+                        while mainAudio.count <= index % 2 { mainAudio.append(try addTrack(.audio)) }
+                        let track = mainAudio[index % 2]
+                        ends[track.trackID] = try place(audio, clip: clip, sourceLength: loaded.duration, at: start, into: track,
+                                                        end: ends[track.trackID] ?? .zero, what: "o som do clipe \(label)\(index + 1)")
+                        let audible = !clip.muted && !groupMuted
+                        let volume = audible ? clip.volume * gain : 0
+                        if audible, volume > 0.01 { sound.append((start, start + clip.duration)) }
+                        if let parameters = parameters(for: track) {
+                            Self.setVolume(parameters, start: start, duration: clip.duration, volume: volume,
+                                           fadeIn: max(clip.fadeIn, transitionIn, index == 0 ? edgeFadeIn : 0),
+                                           fadeOut: max(clip.fadeOut, transitionOut, index == clips.count - 1 ? edgeFadeOut : 0))
+                        }
                     }
                 }
+                var transition: ClipTransition?
+                if index > 0, transitionIn > 0, let kind = clips[index - 1].transitionOut?.kind {
+                    transition = ClipTransition(kind: kind, duration: transitionIn)
+                }
+                visuals.append(PlanVisual(id: clip.id, start: start, end: start + clip.duration, source: source,
+                                          content: .clip(clip), transitionIn: transition))
             }
-            var transition: ClipTransition?
-            if index > 0, transitionIn > 0, let kind = project.clips[index - 1].transitionOut?.kind {
-                transition = ClipTransition(kind: kind, duration: transitionIn)
-            }
-            plan.main.append(PlanVisual(id: clip.id, start: start, end: start + clip.duration, source: source,
-                                        content: .clip(clip), transitionIn: transition))
+            return visuals
         }
+        plan.main = try await placeMain(project.clips, at: 0, gain: 1, muted: false, edgeFadeIn: 0, edgeFadeOut: 0, label: "")
 
         // Media overlays: one track per lane.
         let lanes = Timeline.overlayLanes(project.overlays)

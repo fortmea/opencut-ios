@@ -32,7 +32,12 @@ final class EditorModel {
             if panel != .export, panel != .canvas, panel?.follows(selectionKind) != true { panel = nil }
         }
     }
-    var panel: Panel?
+    var panel: Panel? {
+        didSet {
+            // Exporting always uses the whole project, not the inside of a group.
+            if panel == .export, compoundSession != nil { exitCompound() }
+        }
+    }
     /// "Select several" mode: taps on timeline items add or remove them from `picked`.
     private(set) var multiSelect = false
     private(set) var picked: [Selection] = []
@@ -57,6 +62,8 @@ final class EditorModel {
 
     @ObservationIgnored private var undoStack: [Project] = []
     @ObservationIgnored private var redoStack: [Project] = []
+    /// Set while editing inside a compound clip: `project` is then the group's own timeline.
+    private(set) var compoundSession: CompoundSession?
     private(set) var canUndo = false
     private(set) var canRedo = false
     @ObservationIgnored private var interacting = false
@@ -125,6 +132,16 @@ final class EditorModel {
     func edit(_ body: (inout Project) -> Void) {
         var next = project
         body(&next)
+        if compoundSession != nil, !next.overlays.isEmpty || !next.audio.isEmpty {
+            // A group holds only clips: texts, overlays and sound stay outside of it.
+            next.overlays = []
+            next.audio = []
+            toast = String(localized: "Textos, sobreposições e áudio ficam fora do grupo.")
+            Task { [weak self] in
+                guard let self, let selection = self.selection, !self.project.exists(selection) else { return }
+                self.selection = nil
+            }
+        }
         next.normalizeOverlayLayers()
         guard next != project else { return }
         if !interacting {
@@ -201,7 +218,7 @@ final class EditorModel {
 
     func saveNow() {
         do {
-            try store.save(project)
+            try store.save(fullProject)
         } catch {
             toast = String(localized: "Não foi possível salvar: \(error.localizedDescription)")
         }
@@ -220,12 +237,12 @@ final class EditorModel {
             Task {
                 await importVoiceTake(take)
                 saveNow()
-                store.removeUnusedMedia(of: project)
+                store.removeUnusedMedia(of: fullProject)
             }
             return
         }
         saveNow()
-        store.removeUnusedMedia(of: project)
+        store.removeUnusedMedia(of: fullProject)
     }
 
     func rename(_ name: String) {
@@ -451,7 +468,7 @@ final class EditorModel {
 
     /// Replaces the media of the selected clip, keeping its place and settings.
     func replaceSelected(with ref: MediaRef) {
-        guard ref.kind != .audio, let id = selectedClip?.id else { return }
+        guard ref.kind != .audio, let id = selectedClip?.id, selectedClip?.isCompound != true else { return }
         edit { project in
             project.updateClip(id) { clip in
                 let length = ref.kind == .photo ? clip.sourceDuration : min(clip.sourceDuration, ref.duration)
@@ -1085,6 +1102,104 @@ final class EditorModel {
 
     func setBackground(_ background: CanvasBackground) {
         edit { $0.canvas.background = background }
+    }
+
+    // MARK: Compound clips
+
+    /// What editing inside a compound clip needs to come back: the project as it was, the outer undo
+    /// history (the group has its own while it is open) and the compound's id.
+    struct CompoundSession {
+        let outer: Project
+        let clipID: UUID
+        let undo: [Project]
+        let redo: [Project]
+    }
+
+    var isEditingCompound: Bool { compoundSession != nil }
+
+    /// The whole project: `project` itself, or the outer project with the open group's edits merged in.
+    var fullProject: Project {
+        guard let session = compoundSession else { return project }
+        return session.outer.mergingCompoundEdit(project, clipID: session.clipID)
+    }
+
+    /// Whether the picked items are contiguous main clips that can be grouped.
+    var canGroupPicked: Bool {
+        guard !isEditingCompound, picked.count >= 2 else { return false }
+        var copy = project
+        return copy.group(pickedClipIDs) != nil
+    }
+
+    private var pickedClipIDs: [UUID] {
+        picked.compactMap { if case .clip(let id) = $0 { id } else { nil } }
+    }
+
+    func groupPicked() {
+        guard !isEditingCompound else {
+            toast = String(localized: "Não é possível agrupar dentro de um grupo.")
+            return
+        }
+        let ids = pickedClipIDs
+        var made: UUID?
+        if ids.count == picked.count { edit { made = $0.group(ids) } }
+        guard let made else {
+            toast = String(localized: "Selecione dois ou mais clipes seguidos da faixa principal.")
+            return
+        }
+        setMultiSelect(false)
+        selection = .clip(made)
+    }
+
+    func ungroupSelected() {
+        guard case .clip(let id) = selection, selectedClip?.isCompound == true else { return }
+        let hadLook = selectedClip?.hasOwnLook == true
+        var ids: [UUID]?
+        edit { ids = $0.ungroup(id) }
+        guard ids != nil else { return }
+        selection = nil
+        if hadLook { toast = String(localized: "O visual do grupo foi descartado.") }
+    }
+
+    /// Opens the selected compound clip: the timeline then shows its clips, with their own undo history.
+    func enterCompound() {
+        guard compoundSession == nil, case .clip(let id) = selection, let view = project.compoundView(of: id) else { return }
+        endDanglingInteraction()
+        multiSelectOff()
+        compoundSession = CompoundSession(outer: project, clipID: id, undo: undoStack, redo: redoStack)
+        undoStack = []
+        redoStack = []
+        selection = nil
+        project = view
+        updateUndoFlags()
+        preview.schedule(project, delay: .zero)
+        seek(0)
+    }
+
+    /// Goes back to the project. The group's edits become one undo step.
+    func exitCompound() {
+        guard let session = compoundSession else { return }
+        endDanglingInteraction()
+        var merged = session.outer.mergingCompoundEdit(project, clipID: session.clipID)
+        selection = nil
+        compoundSession = nil
+        undoStack = session.undo
+        redoStack = session.redo
+        var unchanged = merged
+        unchanged.modified = session.outer.modified
+        if unchanged != session.outer {
+            undoStack.append(session.outer)
+            if undoStack.count > 100 { undoStack.removeFirst() }
+            redoStack.removeAll()
+        } else {
+            merged = session.outer
+        }
+        apply(merged)
+        if project.clipIndex(session.clipID) != nil { selection = .clip(session.clipID) }
+        seek(project.start(ofClip: session.clipID) ?? 0)
+    }
+
+    private func multiSelectOff() {
+        if multiSelect { setMultiSelect(false) }
     }
 
     func showBusy(_ text: String?) {

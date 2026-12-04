@@ -3951,6 +3951,96 @@
         }
       }
     },
+    "Agrupar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group"
+          }
+        }
+      }
+    },
+    "Desagrupar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungroup"
+          }
+        }
+      }
+    },
+    "Abrir grupo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open group"
+          }
+        }
+      }
+    },
+    "Sair do grupo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exit group"
+          }
+        }
+      }
+    },
+    "Não é possível agrupar dentro de um grupo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A group cannot be grouped inside another group."
+          }
+        }
+      }
+    },
+    "Selecione dois ou mais clipes seguidos da faixa principal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select two or more adjacent clips of the main track."
+          }
+        }
+      }
+    },
+    "O visual do grupo foi descartado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The group's look was discarded."
+          }
+        }
+      }
+    },
+    "Abra o grupo para editar os clipes dentro dele." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the group to edit the clips inside it."
+          }
+        }
+      }
+    },
+    "Textos, sobreposições e áudio ficam fora do grupo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texts, overlays and audio stay outside the group."
+          }
+        }
+      }
+    },
     "Linear" : {
       "localizations" : {
         "en" : {

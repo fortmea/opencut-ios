@@ -9,6 +9,8 @@ enum PlanSource: Sendable, Hashable {
     case image(URL)
     /// Rendered text.
     case text
+    /// A compound clip: the frame of its own plan (its clips, with their transitions, over the canvas background).
+    case nested(RenderPlan)
 }
 
 /// One visual item placed in time, as the compositor sees it.

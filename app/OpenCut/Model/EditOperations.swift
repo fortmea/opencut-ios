@@ -14,7 +14,7 @@ enum Selection: Hashable, Sendable {
 extension Project {
     /// Every media file the project uses.
     var allMedia: [MediaRef] {
-        clips.map(\.media) + overlays.compactMap { $0.clip?.media } + audio.map(\.media)
+        clips.flatMap(\.mediaRefs) + overlays.compactMap { $0.clip?.media } + audio.map(\.media)
     }
 
     // MARK: Lookup
@@ -192,6 +192,7 @@ extension Project {
 
     /// Two halves of a clip cut `local` seconds (timeline time) after its start.
     static func split(_ clip: Clip, atLocal local: Double) -> (Clip, Clip)? {
+        guard !clip.isCompound else { return nil }
         guard local >= Timeline.minimumDuration, clip.duration - local >= Timeline.minimumDuration else { return nil }
         let sourceCut = clip.sourceOffset(atLocal: local)
         var left = clip
@@ -230,6 +231,7 @@ extension Project {
     }
 
     static func trimmed(_ clip: Clip, sourceStart: Double, sourceDuration: Double) -> Clip {
+        guard !clip.isCompound else { return clip }
         var clip = clip
         let minimum = Timeline.minimumDuration * clip.speed
         if clip.isPhoto {
@@ -250,6 +252,7 @@ extension Project {
     mutating func setSpeed(_ id: UUID, _ speed: Double) {
         let speed = Motion.clamp(speed, 0.1, 10)
         updateClip(id) { clip in
+            guard !clip.isCompound else { return }
             let ratio = clip.speed / speed
             clip.speed = speed
             clip.keyframes = clip.keyframes.map { var k = $0; k.time *= ratio; return k }
@@ -404,7 +407,7 @@ extension Project {
     /// Moves a clip's sound to its own audio track and mutes the clip.
     @discardableResult
     mutating func extractAudio(fromClip id: UUID) -> UUID? {
-        guard let clip = clip(id), clip.media.hasAudio else { return nil }
+        guard let clip = clip(id), clip.media.hasAudio, !clip.isCompound else { return nil }
         let begin: Double
         if let main = start(ofClip: id) {
             begin = main
