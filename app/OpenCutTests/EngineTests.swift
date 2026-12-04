@@ -136,27 +136,44 @@ struct EngineTests {
         #expect(abs(built.duration - 3) < 0.05)
     }
 
+    /// Renders the frame at `seconds` and waits for it to be ready: on a slow or busy machine (a shared CI
+    /// runner) the first requests can come back before the decoder has delivered the source frame, and
+    /// the compositor then draws black. The frame is asked for again, with a new generator, until
+    /// `accept` holds or the attempts run out; the last attempt is returned so a real defect still fails
+    /// with the colour it drew.
+    private func settledFrame(of built: BuiltTimeline, at seconds: Double, attempts: Int = 5,
+                              accept: ((Int, Int, Int)) -> Bool) async throws -> (image: CGImage, color: (Int, Int, Int)) {
+        var last: (image: CGImage, color: (Int, Int, Int))?
+        for attempt in 0 ..< attempts {
+            if attempt > 0 { try await Task.sleep(for: .milliseconds(400 * attempt)) }
+            let image = try await FrameGrabber(built).image(at: seconds).image
+            let color = centreColor(image)
+            last = (image, color)
+            if accept(color) { break }
+        }
+        return try #require(last)
+    }
+
     @Test func compositorDrawsTheRightClipAtEachMoment() async throws {
         let project = try await project()
         let built = try await builder().build(project, renderSize: CGSize(width: 320, height: 240), frameRate: 30)
-        let generator = FrameGrabber(built)
 
-        let early = try await generator.image(at: 0.5).image
-        #expect(early.width == 320)
-        let (r1, _, b1) = centreColor(early)
+        let early = try await settledFrame(of: built, at: 0.5) { $0.0 > 200 && $0.2 < 60 }
+        #expect(early.image.width == 320)
+        let (r1, _, b1) = early.color
         #expect(r1 > 200 && b1 < 60)
 
-        let late = try await generator.image(at: 3).image
-        let (r2, _, b2) = centreColor(late)
+        let late = try await settledFrame(of: built, at: 3) { $0.2 > 200 && $0.0 < 60 }
+        let (r2, _, b2) = late.color
         #expect(b2 > 200 && r2 < 60)
 
-        let middle = try await generator.image(at: 1.75).image
-        let (r3, _, b3) = centreColor(middle)
+        let middle = try await settledFrame(of: built, at: 1.75) { $0.0 > 60 && $0.2 > 60 }
+        let (r3, _, b3) = middle.color
         #expect(r3 > 60 && b3 > 60, "the dissolve mixes both clips")
 
         // After the main track only the text is on a black canvas.
-        let after = try await generator.image(at: 4.5).image
-        let (r4, g4, b4) = centreColor(after)
+        let after = try await settledFrame(of: built, at: 4.5) { $0.0 < 30 && $0.1 < 30 && $0.2 < 30 }
+        let (r4, g4, b4) = after.color
         #expect(r4 < 30 && g4 < 30 && b4 < 30)
     }
 

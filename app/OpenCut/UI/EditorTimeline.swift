@@ -1,29 +1,5 @@
 import SwiftUI
 
-/// Images and waveforms for timeline blocks, kept while the app runs.
-@MainActor
-final class TimelineMediaCache {
-    static let shared = TimelineMediaCache()
-    var frames: [String: [SendableImage]] = [:]
-    var waveforms: [String: [Float]] = [:]
-
-    /// Keeps a finished result; a cancelled task's partial or empty result is dropped so the
-    /// block is generated again the next time it is shown. Returns whether it was stored.
-    @discardableResult
-    func storeFrames(_ result: [SendableImage], for key: String, cancelled: Bool) -> Bool {
-        guard !cancelled, !result.isEmpty else { return false }
-        frames[key] = result
-        return true
-    }
-
-    @discardableResult
-    func storeWaveform(_ result: [Float], for key: String, cancelled: Bool) -> Bool {
-        guard !cancelled, !result.isEmpty else { return false }
-        waveforms[key] = result
-        return true
-    }
-}
-
 /// The multi-track timeline. The playhead stays in the middle; scrolling moves the time.
 struct EditorTimeline: View {
     let model: EditorModel

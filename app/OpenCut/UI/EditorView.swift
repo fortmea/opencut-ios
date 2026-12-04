@@ -78,8 +78,9 @@ struct EditorView: View {
             pickPurpose = nil
             Task {
                 model.showBusy("Importando…")
-                let urls = await PickedFile.load(items)
-                let refs = await model.importMedia(urls, move: true)
+                let picked = await PickedFile.load(items)
+                let refs = await model.importMedia(picked.urls, move: true)
+                if let note = PickResult.skippedMessage(picked.failures) { model.toast = note }
                 switch purpose {
                 case .mainTrack: model.addToMainTrack(refs)
                 case .overlay: if let first = refs.first { model.addOverlay(first) }
@@ -303,6 +304,11 @@ struct EditorView: View {
                         ProgressView()
                     }
                     Text(LocalizedStringKey(busy)).font(.footnote)
+                    if model.busyCancellable {
+                        Button("Cancelar") { model.cancelBusy() }
+                            .buttonStyle(.bordered)
+                            .accessibilityIdentifier("busy-cancel")
+                    }
                 }
                 .padding(24)
                 .background(RoundedRectangle(cornerRadius: 16).fill(Theme.panel))

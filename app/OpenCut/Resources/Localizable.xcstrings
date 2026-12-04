@@ -21,6 +21,26 @@
         }
       }
     },
+    "%lld arquivo(s) de mídia não foram encontrados e ficaram fora do pacote.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld media file(s) were not found and are left out of the package."
+          }
+        }
+      }
+    },
+    "%lld arquivo(s) não puderam ser importados.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld file(s) could not be imported."
+          }
+        }
+      }
+    },
     "%lld batidas marcadas.": {
       "localizations": {
         "en": {
@@ -107,6 +127,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The copied media no longer exists."
+          }
+        }
+      }
+    },
+    "A pasta do projeto e as mídias dela serão apagadas. Isso não pode ser desfeito.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project folder and its media will be deleted. This cannot be undone."
           }
         }
       }
@@ -791,6 +821,16 @@
         }
       }
     },
+    "Criado por uma versão mais nova do OpenCut. Atualize o app para abri-lo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made by a newer version of OpenCut. Update the app to open it."
+          }
+        }
+      }
+    },
     "Cristal": {
       "localizations": {
         "en": {
@@ -1371,6 +1411,16 @@
         }
       }
     },
+    "Excluir este projeto danificado?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this damaged project?"
+          }
+        }
+      }
+    },
     "Excluir este projeto?": {
       "localizations": {
         "en": {
@@ -1661,6 +1711,16 @@
         }
       }
     },
+    "Gravação interrompida pelo sistema. O trecho gravado foi mantido.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording interrupted by the system. What was recorded was kept."
+          }
+        }
+      }
+    },
     "Grave": {
       "localizations": {
         "en": {
@@ -1797,6 +1857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Automatic captions"
+          }
+        }
+      }
+    },
+    "Legendas canceladas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captions cancelled."
           }
         }
       }
@@ -2281,6 +2351,26 @@
         }
       }
     },
+    "Não foi possível criar a cópia leve de %lld vídeo(s); a prévia usa o original.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not make the light copy of %lld video(s); the preview uses the original."
+          }
+        }
+      }
+    },
+    "Não foi possível excluir: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not delete: %@"
+          }
+        }
+      }
+    },
     "Não foi possível ler o arquivo.": {
       "localizations": {
         "en": {
@@ -2301,6 +2391,26 @@
         }
       }
     },
+    "Não foi possível recuperar: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not recover: %@"
+          }
+        }
+      }
+    },
+    "Não foi possível renomear: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not rename: %@"
+          }
+        }
+      }
+    },
     "Não foi possível salvar: %@": {
       "localizations": {
         "en": {
@@ -2311,12 +2421,42 @@
         }
       }
     },
+    "Não há mídia para recuperar neste projeto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no media to recover in this project."
+          }
+        }
+      }
+    },
     "O aparelho não gerou áudio para esta voz. Baixe a voz em Ajustes > Acessibilidade > Conteúdo Falado.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The device produced no audio for this voice. Download the voice in Settings > Accessibility > Spoken Content."
+          }
+        }
+      }
+    },
+    "O arquivo do projeto está danificado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project file is damaged."
+          }
+        }
+      }
+    },
+    "O arquivo do projeto sumiu; só restaram as mídias.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project file is gone; only the media is left."
           }
         }
       }
@@ -2377,6 +2517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What should be spoken"
+          }
+        }
+      }
+    },
+    "O reconhecimento de fala demorou demais e foi interrompido. Tente de novo ou com um trecho menor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speech recognition took too long and was stopped. Try again or with a shorter part."
           }
         }
       }
@@ -2601,12 +2751,52 @@
         }
       }
     },
+    "Projeto que não abre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A project that will not open"
+          }
+        }
+      }
+    },
+    "Projeto que não abre: ele aparece na biblioteca com os botões Recuperar (refaz o projeto a partir das mídias que sobraram) e Excluir.\nLegendas: o botão Cancelar interrompe o reconhecimento; se demorar demais, ele para sozinho.\nNarração: se uma ligação ou outro app interromper a gravação, o trecho gravado é mantido; fechar o editor durante a gravação também guarda o que foi gravado.\nExportar: o app confere o espaço livre antes de começar e apaga o arquivo incompleto se a exportação falhar ou for cancelada.\nImportar: se algum arquivo não puder ser lido, o app avisa; se nenhum puder, o projeto não é criado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A project that will not open: it shows in the library with Recover (rebuilds the project from the media that is left) and Delete buttons.\nCaptions: the Cancel button stops the recognition; if it takes too long it stops by itself.\nVoice-over: if a call or another app interrupts the recording, what was recorded is kept; closing the editor during a recording also keeps it.\nExport: the app checks the free space before it starts and deletes the incomplete file if the export fails or is cancelled.\nImport: if a file cannot be read the app says so; if none can be read, the project is not created."
+          }
+        }
+      }
+    },
+    "Projeto recuperado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recovered project"
+          }
+        }
+      }
+    },
     "Projeto “%@” importado.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Project “%@” imported."
+          }
+        }
+      }
+    },
+    "Projeto “%@” recuperado a partir das mídias.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project “%@” recovered from its media."
           }
         }
       }
@@ -2757,6 +2947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crop"
+          }
+        }
+      }
+    },
+    "Recuperar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recover"
           }
         }
       }
@@ -2991,6 +3191,16 @@
         }
       }
     },
+    "Se algo der errado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If something goes wrong"
+          }
+        }
+      }
+    },
     "Selecionar": {
       "localizations": {
         "en": {
@@ -3027,6 +3237,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No account, no server and nothing uploaded. Your videos never leave the device."
+          }
+        }
+      }
+    },
+    "Sem espaço para exportar: são necessários cerca de %@ livres e há %@. Libere espaço e tente de novo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough space to export: about %@ free is needed and there is %@. Free some space and try again."
           }
         }
       }

@@ -12,6 +12,8 @@ struct OpenCutApp: App {
         #else
         _store = State(initialValue: ProjectStore())
         #endif
+        // Package exports, caption sound and voice takes of an earlier run are not needed any more.
+        ProjectStore.cleanTemporaryFiles()
         // The preview must be heard with the silent switch on, like any video player.
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
         try? AVAudioSession.sharedInstance().setActive(true)

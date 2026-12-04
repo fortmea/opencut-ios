@@ -19,12 +19,14 @@ enum CaptionError: LocalizedError {
     case denied
     case unavailable
     case noSpeech
+    case timedOut
 
     var errorDescription: String? {
         switch self {
         case .denied: "Sem permissão para reconhecimento de fala. Ative em Ajustes > OpenCut."
         case .unavailable: "O reconhecimento de fala no dispositivo não está disponível para este idioma."
         case .noSpeech: "Nenhuma fala encontrada."
+        case .timedOut: "O reconhecimento de fala demorou demais e foi interrompido. Tente de novo ou com um trecho menor."
         }
     }
 }
@@ -55,26 +57,80 @@ enum Captioner {
     }
 
     /// Recognises the words in an audio file, with their times.
-    static func words(in url: URL, locale: Locale) async throws -> [HeardWord] {
-        guard let recognizer = SFSpeechRecognizer(locale: locale), recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else {
+    static func words(in url: URL, locale: Locale, audioSeconds: Double = 0) async throws -> [HeardWord] {
+        guard let found = SFSpeechRecognizer(locale: locale), found.isAvailable, found.supportsOnDeviceRecognition else {
             throw CaptionError.unavailable
         }
-        let request = SFSpeechURLRecognitionRequest(url: url)
-        request.requiresOnDeviceRecognition = true
-        request.shouldReportPartialResults = false
-        request.addsPunctuation = true
-        let once = Once()
-        return try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<[HeardWord], Error>) in
-            recognizer.recognitionTask(with: request) { result, error in
+        let made = SFSpeechURLRecognitionRequest(url: url)
+        made.requiresOnDeviceRecognition = true
+        made.shouldReportPartialResults = false
+        made.addsPunctuation = true
+        // Used once, by the one `start` call below.
+        nonisolated(unsafe) let recognizer = found
+        nonisolated(unsafe) let request = made
+        return try await recognize(timeout: timeout(forAudioSeconds: audioSeconds)) { deliver in
+            nonisolated(unsafe) let task = recognizer.recognitionTask(with: request) { result, error in
                 if let result, result.isFinal {
-                    let words = result.bestTranscription.segments.map {
+                    deliver(.finished(result.bestTranscription.segments.map {
                         HeardWord(text: $0.substring, start: $0.timestamp, duration: $0.duration)
-                    }
-                    if once.claim() { continuation.resume(returning: words) }
+                    }))
                 } else if let error {
-                    if once.claim() { continuation.resume(throwing: error) }
+                    deliver(.failed(error))
+                }
+                // Neither a final result nor an error (a cancelled or empty run): nothing to deliver;
+                // the timeout ends the wait.
+            }
+            return RecognitionHandle { task.cancel() }
+        }
+    }
+
+    /// How long to wait for the recogniser: generous (it can be slower than real time on an old
+    /// device) but finite, so a silent failure cannot leave the busy overlay up for good.
+    static func timeout(forAudioSeconds seconds: Double) -> Duration {
+        .seconds(max(30, seconds * 2 + 30))
+    }
+
+    enum RecognitionEvent: Sendable {
+        case finished([HeardWord])
+        case failed(any Error)
+    }
+
+    /// Something that can stop a recognition in progress.
+    final class RecognitionHandle: @unchecked Sendable {
+        private let onCancel: @Sendable () -> Void
+        init(_ onCancel: @escaping @Sendable () -> Void) { self.onCancel = onCancel }
+        func cancel() { onCancel() }
+    }
+
+    /// Waits for the first event of a recognition. Cancelling the calling task cancels the recognition
+    /// and throws `CancellationError`; when nothing arrives within `timeout` it is cancelled and
+    /// `CaptionError.timedOut` is thrown. `start` begins the recognition and returns its handle; the
+    /// recogniser may call `deliver` from any thread, any number of times (only the first counts).
+    static func recognize(timeout: Duration,
+                          start: @Sendable (@escaping @Sendable (RecognitionEvent) -> Void) throws -> RecognitionHandle) async throws -> [HeardWord] {
+        let waiter = RecognitionWaiter()
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<[HeardWord], Error>) in
+                waiter.install(continuation)
+                let timer = Task {
+                    try? await Task.sleep(for: timeout)
+                    waiter.finish(.failure(CaptionError.timedOut))
+                }
+                waiter.onFinish { timer.cancel() }
+                do {
+                    let handle = try start { event in
+                        switch event {
+                        case .finished(let words): waiter.finish(.success(words))
+                        case .failed(let error): waiter.finish(.failure(error))
+                        }
+                    }
+                    waiter.attach(handle)
+                } catch {
+                    waiter.finish(.failure(error))
                 }
             }
+        } onCancel: {
+            waiter.finish(.failure(CancellationError()))
         }
     }
 
@@ -119,6 +175,69 @@ enum Captioner {
         }
         session.audioMix = built.audioMix
         try await session.export(to: url, as: .m4a)
+    }
+}
+
+/// Resumes one continuation exactly once, whichever of the result, the timeout or a cancellation
+/// comes first, even when one of them happens before the continuation is installed.
+final class RecognitionWaiter: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<[HeardWord], Error>?
+    private var outcome: Result<[HeardWord], Error>?
+    private var handle: Captioner.RecognitionHandle?
+    private var finishers: [@Sendable () -> Void] = []
+
+    func install(_ continuation: CheckedContinuation<[HeardWord], Error>) {
+        lock.lock()
+        if let outcome {
+            lock.unlock()
+            continuation.resume(with: outcome)
+            return
+        }
+        self.continuation = continuation
+        lock.unlock()
+    }
+
+    func attach(_ handle: Captioner.RecognitionHandle) {
+        lock.lock()
+        if outcome != nil {
+            lock.unlock()
+            handle.cancel()
+            return
+        }
+        self.handle = handle
+        lock.unlock()
+    }
+
+    func onFinish(_ body: @escaping @Sendable () -> Void) {
+        lock.lock()
+        if outcome != nil {
+            lock.unlock()
+            body()
+            return
+        }
+        finishers.append(body)
+        lock.unlock()
+    }
+
+    func finish(_ result: Result<[HeardWord], Error>) {
+        lock.lock()
+        guard outcome == nil else {
+            lock.unlock()
+            return
+        }
+        outcome = result
+        let continuation = continuation
+        self.continuation = nil
+        let handle = handle
+        self.handle = nil
+        let finishers = finishers
+        self.finishers = []
+        lock.unlock()
+        // A normal finish needs no cancel, but cancelling a finished task is harmless.
+        handle?.cancel()
+        finishers.forEach { $0() }
+        continuation?.resume(with: result)
     }
 }
 
