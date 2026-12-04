@@ -1,0 +1,1 @@
+- 2026-12-05 Charter set: 6 parallel squads over the 27-item backlog; ripple as separate action; compound clips and device batch out.
