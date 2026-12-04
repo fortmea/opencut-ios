@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import Testing
 @testable import OpenCut
@@ -883,5 +884,19 @@ struct DataSafetyTests {
         #expect(project.overlays.count == 2)
         #expect(project.audio.count == 1)
         #expect(project.markers == [1.5, 3])
+    }
+
+    @Test func cancelledOrEmptyThumbnailsAreNotCached() throws {
+        let cache = TimelineMediaCache()
+        let context = try #require(CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                             space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        let image = SendableImage(image: try #require(context.makeImage()))
+        #expect(!cache.storeFrames([image], for: "a", cancelled: true))
+        #expect(!cache.storeFrames([], for: "a", cancelled: false))
+        #expect(cache.frames["a"] == nil)
+        #expect(cache.storeFrames([image], for: "a", cancelled: false))
+        #expect(cache.frames["a"]?.count == 1)
+        #expect(!cache.storeWaveform([0.1], for: "w", cancelled: true))
+        #expect(cache.storeWaveform([0.1], for: "w", cancelled: false))
     }
 }

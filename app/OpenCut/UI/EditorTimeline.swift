@@ -6,6 +6,22 @@ final class TimelineMediaCache {
     static let shared = TimelineMediaCache()
     var frames: [String: [SendableImage]] = [:]
     var waveforms: [String: [Float]] = [:]
+
+    /// Keeps a finished result; a cancelled task's partial or empty result is dropped so the
+    /// block is generated again the next time it is shown. Returns whether it was stored.
+    @discardableResult
+    func storeFrames(_ result: [SendableImage], for key: String, cancelled: Bool) -> Bool {
+        guard !cancelled, !result.isEmpty else { return false }
+        frames[key] = result
+        return true
+    }
+
+    @discardableResult
+    func storeWaveform(_ result: [Float], for key: String, cancelled: Bool) -> Bool {
+        guard !cancelled, !result.isEmpty else { return false }
+        waveforms[key] = result
+        return true
+    }
 }
 
 /// The multi-track timeline. The playhead stays in the middle; scrolling moves the time.
@@ -622,7 +638,7 @@ private struct AudioBlock: View {
                 return
             }
             let values = await MediaTools.waveform(of: model.mediaURL(item.media))
-            TimelineMediaCache.shared.waveforms[key] = values
+            TimelineMediaCache.shared.storeWaveform(values, for: key, cancelled: Task.isCancelled)
             peaks = values
         }
     }
@@ -723,7 +739,7 @@ private struct ThumbnailStrip: View {
             } else {
                 result = await MediaTools.frames(of: url, from: sourceStart, duration: sourceDuration, count: count, height: height * 2)
             }
-            TimelineMediaCache.shared.frames[key] = result
+            TimelineMediaCache.shared.storeFrames(result, for: key, cancelled: Task.isCancelled)
             images = result
         }
     }
