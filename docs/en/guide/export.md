@@ -17,6 +17,9 @@ pt: /guide/export/
 <img class="shot" src="{{ '/assets/shots/panel-export-en.png' | relative_url }}" alt="panel-export">
 
 - **Export audio only** creates an `.m4a` file.
+- The shortcuts at the top (**Social media**, **YouTube 1080p60**, **YouTube 4K**, **Quick**, **Small file**) set resolution, frame rate and codec at once.
+- **Export GIF** makes a 480 px animation at 12 frames per second, at most 15 s from the start.
+- **Save current frame** creates a PNG of the playhead; in the share sheet choose **Save Image** to put it in your library.
 - The file is also in **Files > On My iPhone > OpenCut > Exports**; you can save it to your library or share it.
 - Videos above 1920 px use a light copy in the preview only, to stay smooth. The export always uses the original.
 

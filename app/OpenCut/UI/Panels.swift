@@ -156,6 +156,18 @@ private struct VolumePanel: View {
                     ValueSlider(title: "Volume", value: model.audioBinding(\.volume, fallback: 1), range: 0 ... 2, format: percent, neutral: 1, model: model)
                     ValueSlider(title: "Aparecer gradualmente", value: model.audioBinding(\.fadeIn, fallback: 0), range: 0 ... 5, format: seconds, neutral: 0, model: model)
                     ValueSlider(title: "Sumir gradualmente", value: model.audioBinding(\.fadeOut, fallback: 0), range: 0 ... 5, format: seconds, neutral: 0, model: model)
+                    if model.selectedAudio?.role == .music {
+                        Toggle("Abaixar sob a voz", isOn: Binding(
+                            get: { model.selectedAudio?.ducking != nil },
+                            set: { on in model.updateSelectedAudio { $0.ducking = on ? AudioDucking() : nil } }))
+                            .accessibilityIdentifier("ducking-toggle")
+                        if let ducking = model.selectedAudio?.ducking {
+                            ValueSlider(title: "Quanto abaixar",
+                                        value: Binding(get: { ducking.amount },
+                                                       set: { value in model.updateSelectedAudio { $0.ducking?.amount = value } }),
+                                        range: AudioDucking.range, format: percent, model: model)
+                        }
+                    }
                 } else {
                     Toggle("Sem som", isOn: model.clipBinding(\.muted, fallback: false))
                     ValueSlider(title: "Volume", value: model.clipBinding(\.volume, fallback: 1), range: 0 ... 2, format: percent, neutral: 1, model: model)
@@ -251,6 +263,7 @@ private struct FiltersPanel: View {
     let model: EditorModel
 
     private var filter: FilterSetting? { model.selectedClip?.filter }
+    @State private var showLUTImporter = false
 
     var body: some View {
         PanelContainer(title: "Filtros", model: model) {
@@ -265,6 +278,15 @@ private struct FiltersPanel: View {
                                 model.updateSelectedClip { $0.filter = FilterSetting(id: preset.id, intensity: $0.filter?.intensity ?? 1) }
                             }
                         }
+                        ForEach(model.project.luts ?? []) { lut in
+                            ChoiceTile(title: lut.name, symbol: "cube", isSelected: filter?.id == lut.filterID) {
+                                model.updateSelectedClip { $0.filter = FilterSetting(id: lut.filterID, intensity: $0.filter?.intensity ?? 1) }
+                            }
+                        }
+                        ChoiceTile(title: "Importar .cube", symbol: "square.and.arrow.down", isSelected: false) {
+                            showLUTImporter = true
+                        }
+                        .accessibilityIdentifier("import-lut")
                     }
                 }
                 if filter != nil {
@@ -281,6 +303,10 @@ private struct FiltersPanel: View {
                 }
                 .font(.footnote)
             }
+        }
+        .fileImporter(isPresented: $showLUTImporter,
+                      allowedContentTypes: [UTType(filenameExtension: "cube"), .plainText, .data].compactMap { $0 }) { result in
+            if case .success(let url) = result { model.importLUT(url) }
         }
     }
 }
@@ -1024,6 +1050,8 @@ private struct VoiceoverPanel: View {
 
 private struct ExportPanel: View {
     let model: EditorModel
+    @State private var frameURL: URL?
+    @State private var savingFrame = false
 
     private var exporter: Exporter { model.exporter }
 
@@ -1056,6 +1084,21 @@ private struct ExportPanel: View {
                     .buttonStyle(.bordered)
                     .disabled(model.project.clips.isEmpty && model.project.audio.isEmpty)
                     .accessibilityIdentifier("export-audio")
+                    Button {
+                        model.saveNow()
+                        exporter.startGIF(model.project)
+                    } label: {
+                        Label("Exportar GIF", systemImage: "photo.on.rectangle.angled")
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 6)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(model.project.isEmpty)
+                    .accessibilityIdentifier("export-gif")
+                    Text("O GIF tem 480 px, 12 quadros por segundo e no máximo 15 s do início.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    frameButton
                 case .preparing:
                     ProgressView("Preparando…").frame(maxWidth: .infinity)
                 case .exporting(let progress):
@@ -1069,7 +1112,8 @@ private struct ExportPanel: View {
                 case .finished(let url):
                     VStack(spacing: 14) {
                         Image(systemName: "checkmark.circle.fill").font(.system(size: 44)).foregroundStyle(.green)
-                        Text(url.pathExtension == "m4a" ? LocalizedStringKey("Áudio pronto") : LocalizedStringKey("Vídeo pronto")).font(.headline)
+                        Text(url.pathExtension == "m4a" ? LocalizedStringKey("Áudio pronto")
+                             : url.pathExtension == "gif" ? LocalizedStringKey("GIF pronto") : LocalizedStringKey("Vídeo pronto")).font(.headline)
                         Text("Salvo também em Arquivos > No Meu iPhone > OpenCut > Exports.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -1082,7 +1126,7 @@ private struct ExportPanel: View {
                         }
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("export-share")
-                        if url.pathExtension != "m4a" {
+                        if url.pathExtension == "mp4" {
                             Text("Na folha que abrir, escolha “Salvar Vídeo” para colocar na galeria.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
@@ -1097,8 +1141,62 @@ private struct ExportPanel: View {
         }
     }
 
+    @ViewBuilder
+    private var frameButton: some View {
+        if let frameURL {
+            ShareLink(item: frameURL) {
+                Label("Compartilhar o quadro", systemImage: "square.and.arrow.up")
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("frame-share")
+            Text("Na folha que abrir, escolha “Salvar Imagem” para colocar na galeria.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        Button {
+            savingFrame = true
+            frameURL = nil
+            model.saveNow()
+            Task {
+                defer { savingFrame = false }
+                do {
+                    frameURL = try await exporter.frame(of: model.project, at: model.time)
+                } catch {
+                    model.toast = error.localizedDescription
+                }
+            }
+        } label: {
+            Label(savingFrame ? "Gerando…" : "Salvar quadro atual", systemImage: "camera")
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
+        }
+        .buttonStyle(.bordered)
+        .disabled(savingFrame || model.project.isEmpty)
+        .accessibilityIdentifier("export-frame")
+    }
+
     private var settings: some View {
         VStack(alignment: .leading, spacing: 14) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(ExportPreset.allCases) { preset in
+                        let selected = ExportPreset.matching(model.project.export) == preset
+                        Button { model.edit { $0.export = preset.settings } } label: {
+                            Text(LocalizedStringKey(preset.title))
+                                .font(.footnote.weight(.medium))
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(Capsule().fill(selected ? Theme.accent : Theme.raised))
+                                .foregroundStyle(selected ? Color.black : Color.white)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                        .accessibilityIdentifier("preset-\(preset.rawValue)")
+                    }
+                }
+            }
             Picker("Resolução", selection: Binding(get: { model.project.export.resolution },
                                                   set: { value in model.edit { $0.export.resolution = value } })) {
                 ForEach(ExportResolution.allCases, id: \.self) { Text($0.label).tag($0) }

@@ -242,6 +242,7 @@ final class ProjectStore {
         used.formUnion(project.overlays.compactMap(\.clip?.media.fileName))
         used.formUnion(project.audio.map(\.media.fileName))
         used.remove("")  // gap clips have no file
+        used.formUnion((project.luts ?? []).map(\.id))
         return used
     }
 
@@ -388,6 +389,7 @@ final class ProjectStore {
         var used = Set(project.clips.map(\.media.fileName))
         used.formUnion(project.overlays.compactMap(\.clip?.media.fileName))
         used.formUnion(project.audio.map(\.media.fileName))
+        used.formUnion((project.luts ?? []).map(\.id))
         if let entry = clipboard, entry.source == project.id {
             used.formUnion(entry.content.mediaFiles)
         }

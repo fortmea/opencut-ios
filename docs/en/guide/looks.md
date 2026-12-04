@@ -17,6 +17,7 @@ Filters, effects and transitions show a **thumbnail of the result** before you a
 <img class="shot" src="{{ '/assets/shots/panel-filters-en.png' | relative_url }}" alt="panel-filters">
 
 - **Filters**: 19 looks with adjustable intensity. **Apply to all clips** copies it to the whole project.
+- **Import .cube**: in the filters panel, brings in a LUT look (1D or 3D) from a `.cube` file. A copy is kept inside the project and the look appears next to the other filters, with the same adjustable intensity.
 - **Effects**: 20 effects that can be combined; tap again to remove.
 - **Transitions**: 20 kinds, chosen from the marker between two clips, with adjustable duration.
 - **Animation** in and out for any item.

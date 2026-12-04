@@ -33,6 +33,8 @@ struct RenderPlan: Sendable, Hashable {
     /// Drawn in order, after the main track (media overlays first, then texts).
     var overlays: [PlanVisual] = []
     var background: CanvasBackground = .color(.black)
+    /// Imported look files by `ImportedLUT.id`.
+    var luts: [String: URL] = [:]
 }
 
 /// The instruction carried by the video composition: one covering the whole timeline.

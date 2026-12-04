@@ -3850,6 +3850,246 @@
           }
         }
       }
+    },
+    "Exportar GIF" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export GIF"
+          }
+        }
+      }
+    },
+    "O GIF tem 480 px, 12 quadros por segundo e no máximo 15 s do início." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The GIF is 480 px, 12 frames per second and at most 15 s from the start."
+          }
+        }
+      }
+    },
+    "GIF pronto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GIF ready"
+          }
+        }
+      }
+    },
+    "Compartilhar o quadro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share the frame"
+          }
+        }
+      }
+    },
+    "Na folha que abrir, escolha “Salvar Imagem” para colocar na galeria." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the sheet that opens, choose “Save Image” to put it in your library."
+          }
+        }
+      }
+    },
+    "Salvar quadro atual" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save current frame"
+          }
+        }
+      }
+    },
+    "Gerando…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generating…"
+          }
+        }
+      }
+    },
+    "Redes sociais" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Social media"
+          }
+        }
+      }
+    },
+    "YouTube 1080p60" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube 1080p60"
+          }
+        }
+      }
+    },
+    "YouTube 4K" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YouTube 4K"
+          }
+        }
+      }
+    },
+    "Rápido" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick"
+          }
+        }
+      }
+    },
+    "Arquivo pequeno" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Small file"
+          }
+        }
+      }
+    },
+    "Importar .cube" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import .cube"
+          }
+        }
+      }
+    },
+    "Abaixar sob a voz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower under voice"
+          }
+        }
+      }
+    },
+    "Quanto abaixar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount"
+          }
+        }
+      }
+    },
+    "O arquivo .cube está vazio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The .cube file is empty."
+          }
+        }
+      }
+    },
+    "O arquivo .cube não tem o tamanho da tabela." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The .cube file has no table size."
+          }
+        }
+      }
+    },
+    "O tamanho da tabela .cube não é suportado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The .cube table size is not supported."
+          }
+        }
+      }
+    },
+    "O arquivo .cube está incompleto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The .cube file is incomplete."
+          }
+        }
+      }
+    },
+    "O arquivo .cube tem um número inválido." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The .cube file has an invalid number."
+          }
+        }
+      }
+    },
+    "Não foi possível criar o GIF." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not create the GIF."
+          }
+        }
+      }
+    },
+    "No menu Áudio você adiciona música de Arquivos, grava uma narração ou transforma texto em fala.\nSelecione um áudio para mudar volume, velocidade, aplicar efeitos de voz ou marcar as batidas, que servem para alinhar os cortes ao ritmo.\nExtrair áudio separa o som de um clipe de vídeo.\nEm uma música, Abaixar sob a voz reduz o volume sempre que há fala ou outro som (clipes com som, narrações, sobreposições); Quanto abaixar ajusta a redução." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Audio menu adds music from Files, records a voice-over or turns text into speech.\nSelect an audio item to change volume and speed, apply voice effects or mark the beats, which help line cuts up with the rhythm.\nExtract audio separates the sound of a video clip.\nOn a music item, Lower under voice reduces the volume whenever other sound plays (clips with sound, voice-overs, overlays); Amount sets how much it drops."
+          }
+        }
+      }
+    },
+    "Filtros e Efeitos mostram uma miniatura do resultado. Toque num efeito de novo para tirá-lo; vários efeitos podem ser combinados.\nToque no marcador entre dois clipes para escolher uma transição e a duração dela.\nMistura combina uma sobreposição com o que está embaixo, como no modo Multiplicar.\nEm Filtros, Importar .cube adiciona ao projeto um look LUT de 1D ou 3D, que você aplica como qualquer filtro." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filters and Effects show a thumbnail of the result. Tap an effect again to remove it; several effects can be combined.\nTap the marker between two clips to choose a transition and its duration.\nBlend combines an overlay with what is underneath, like Multiply.\nIn Filters, Import .cube adds a 1D or 3D LUT look to the project, which you apply like any filter."
+          }
+        }
+      }
+    },
+    "Exportar abre o painel de exportação. Escolha a resolução (480p a 4K) e os quadros por segundo, e toque em Exportar vídeo. Mantenha o app aberto até terminar.\nExportar só o áudio gera um arquivo .m4a.\nO arquivo fica também em Arquivos > No Meu iPhone > OpenCut > Exports, e você pode salvá-lo na galeria ou compartilhar.\nVídeos muito grandes usam uma cópia leve na prévia para ficarem fluidos, mas a exportação usa sempre o original.\nOs atalhos de resolução (Redes sociais, YouTube, Rápido…) ajustam resolução, quadros e codec de uma vez. Exportar GIF gera uma animação de 480 px com até 15 s do início, e Salvar quadro atual cria uma imagem PNG do ponto de reprodução para compartilhar ou salvar na galeria." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export opens the export panel. Choose the resolution (480p to 4K) and frames per second, and tap Export video. Keep the app open until it finishes.\nExport audio only creates an .m4a file.\nThe file is also in Files > On My iPhone > OpenCut > Exports, and you can save it to your library or share it.\nVery large videos use a light copy in the preview to stay smooth, but the export always uses the original.\nThe presets (Social media, YouTube, Quick…) set resolution, frame rate and codec at once. Export GIF makes a 480 px animation of up to 15 s from the start, and Save current frame creates a PNG of the playhead to share or save to your library."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

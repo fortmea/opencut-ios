@@ -38,7 +38,7 @@ final class Compositor: NSObject, AVVideoCompositing, @unchecked Sendable {
             return
         }
         let size = request.renderContext.size
-        let renderer = FrameRenderer(size: size, caches: caches)
+        let renderer = FrameRenderer(size: size, caches: caches, luts: instruction.plan.luts)
         let image = renderer.render(plan: instruction.plan, time: request.compositionTime.seconds) { trackID in
             request.sourceFrame(byTrackID: trackID)
         }
@@ -67,6 +67,7 @@ final class RenderCaches: @unchecked Sendable {
     private var photos: [URL: CIImage] = [:]
     private var texts: [TextKey: CIImage] = [:]
     private var cubes: [ChromaKey: Data] = [:]
+    private var luts: [URL: (size: Int, data: Data)?] = [:]
     let segmenter = Segmenter()
 
     /// A photo, upright and at most 4096 pixels on its long side.
@@ -110,6 +111,26 @@ final class RenderCaches: @unchecked Sendable {
         texts[key] = image
         lock.unlock()
         return image
+    }
+
+
+    /// An imported look read from its `.cube` file (cached, also when it fails to read).
+    func lut(_ url: URL) -> (size: Int, data: Data)? {
+        lock.lock()
+        if let cached = luts[url] {
+            lock.unlock()
+            return cached
+        }
+        lock.unlock()
+        var loaded: (size: Int, data: Data)?
+        if let text = try? String(contentsOf: url, encoding: .utf8), let table = try? CubeLUT.parse(text) {
+            loaded = (table.cubeSize, table.cubeData())
+        }
+        lock.lock()
+        if luts.count > 8 { luts.removeAll() }
+        luts[url] = .some(loaded)
+        lock.unlock()
+        return loaded
     }
 
     func chromaCube(_ key: ChromaKey) -> Data {
