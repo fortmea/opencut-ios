@@ -46,7 +46,7 @@ struct ToolButton: View {
                 Image(systemName: symbol)
                     .font(.system(size: 19, weight: .regular))
                     .frame(height: 24)
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.system(size: 10.5, weight: .medium))
                     .lineLimit(1)
                     .fixedSize()
@@ -73,7 +73,7 @@ struct ValueSlider: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack {
-                Text(title).font(.footnote).foregroundStyle(.secondary)
+                Text(LocalizedStringKey(title)).font(.footnote).foregroundStyle(.secondary)
                 Spacer()
                 Text(format(value)).font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
                 if let neutral, abs(value - neutral) > 0.0001 {
@@ -145,7 +145,7 @@ struct ChoiceTile: View {
                     .frame(width: 58, height: 58)
                     .background(RoundedRectangle(cornerRadius: 12).fill(Theme.raised))
                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(isSelected ? Theme.accent : .clear, lineWidth: 2.5))
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.caption2)
                     .lineLimit(1)
                     .foregroundStyle(isSelected ? Theme.accent : Color.white)
@@ -165,7 +165,7 @@ struct PanelContainer<Content: View>: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                Text(title).font(.headline)
+                Text(LocalizedStringKey(title)).font(.headline)
                 Spacer()
                 Button {
                     model.panel = nil
@@ -195,7 +195,7 @@ extension View {
     func toast(_ message: Binding<String?>) -> some View {
         overlay(alignment: .top) {
             if let text = message.wrappedValue {
-                Text(text)
+                Text(LocalizedStringKey(text))
                     .font(.footnote.weight(.medium))
                     .padding(.horizontal, 14)
                     .padding(.vertical, 10)

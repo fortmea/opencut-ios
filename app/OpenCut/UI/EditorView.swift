@@ -8,8 +8,10 @@ enum PickPurpose: Equatable {
 }
 
 /// What the file importer is open for.
-enum FileImport: Equatable {
+enum FileImport: Equatable, Identifiable {
     case media, music
+
+    var id: Self { self }
 }
 
 /// The editor: preview, transport, timeline, contextual tool bar and tool panels.
@@ -20,7 +22,6 @@ struct EditorView: View {
     @State private var pickPurpose: PickPurpose?
     @State private var activePurpose: PickPurpose = .mainTrack
     @State private var fileImport: FileImport?
-    @State private var activeFileImport: FileImport = .media
     @State private var renaming = false
     @State private var newName = ""
 
@@ -64,24 +65,24 @@ struct EditorView: View {
                 }
             }
         }
-        // One file importer only: SwiftUI honours a single `.fileImporter` per view.
-        .fileImporter(isPresented: Binding(get: { fileImport != nil }, set: { if !$0 { fileImport = nil } }),
-                      allowedContentTypes: activeFileImport == .music ? [.audio, .movie] : [.movie, .image],
-                      allowsMultipleSelection: activeFileImport == .media) { result in
-            guard case .success(let urls) = result else { return }
-            let purpose = activeFileImport
-            Task {
-                let refs = await model.importMedia(urls, move: false)
-                switch purpose {
-                case .media:
-                    model.addToMainTrack(refs)
-                case .music:
-                    if var first = refs.first {
-                        if first.kind == .video { first.kind = .audio }
-                        model.addMusic(first)
+        .sheet(item: $fileImport) { purpose in
+            DocumentPicker(types: purpose == .music ? [.audio, .movie] : [.movie, .image], allowsMultiple: purpose == .media) { urls in
+                fileImport = nil
+                guard !urls.isEmpty else { return }
+                Task {
+                    let refs = await model.importMedia(urls, move: true)
+                    switch purpose {
+                    case .media:
+                        model.addToMainTrack(refs)
+                    case .music:
+                        if var first = refs.first {
+                            if first.kind == .video { first.kind = .audio }
+                            model.addMusic(first)
+                        }
                     }
                 }
             }
+            .ignoresSafeArea()
         }
         .alert("Nome do projeto", isPresented: $renaming) {
             TextField("Nome", text: $newName)
@@ -101,7 +102,6 @@ struct EditorView: View {
     }
 
     private func open(_ purpose: FileImport) {
-        activeFileImport = purpose
         fileImport = purpose
     }
 
@@ -215,7 +215,7 @@ struct EditorView: View {
                     } else {
                         ProgressView()
                     }
-                    Text(busy).font(.footnote)
+                    Text(LocalizedStringKey(busy)).font(.footnote)
                 }
                 .padding(24)
                 .background(RoundedRectangle(cornerRadius: 16).fill(Theme.panel))

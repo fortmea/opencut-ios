@@ -30,6 +30,17 @@ struct PickedFile: Transferable, Sendable {
     }
 }
 
+/// The system share sheet for a file or folder.
+struct ShareSheet: UIViewControllerRepresentable {
+    let url: URL
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: [url], applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
 /// The first screen: create a project from the gallery, open, rename, duplicate or delete one.
 struct ProjectsView: View {
     @Environment(ProjectStore.self) private var store
@@ -41,6 +52,8 @@ struct ProjectsView: View {
     @State private var deleting: ProjectSummary?
     @State private var preparing = false
     @State private var message: String?
+    @State private var showProjectImporter = false
+    @State private var sharedPackage: SharedPackage?
 
     private let columns = [GridItem(.adaptive(minimum: 150, maximum: 240), spacing: 14)]
 
@@ -64,7 +77,7 @@ struct ProjectsView: View {
                         }
                     }
                     if let error = store.loadError {
-                        Label(error, systemImage: "exclamationmark.triangle")
+                        Label(LocalizedStringKey(error), systemImage: "exclamationmark.triangle")
                             .font(.footnote)
                             .foregroundStyle(.orange)
                     }
@@ -107,6 +120,22 @@ struct ProjectsView: View {
                             .background(RoundedRectangle(cornerRadius: 16).fill(Theme.panel))
                     }
                 }
+            }
+            .fileImporter(isPresented: $showProjectImporter, allowedContentTypes: [.package, .folder]) { result in
+                switch result {
+                case .success(let url):
+                    do {
+                        let project = try store.importPackage(url)
+                        message = String(localized: "Projeto “\(project.name)” importado.")
+                    } catch {
+                        message = error.localizedDescription
+                    }
+                case .failure(let error):
+                    message = error.localizedDescription
+                }
+            }
+            .sheet(item: $sharedPackage) { package in
+                ShareSheet(url: package.url)
             }
             .toast($message)
         }
@@ -153,6 +182,18 @@ struct ProjectsView: View {
                 .background(RoundedRectangle(cornerRadius: 18).fill(Theme.raised))
             }
             .buttonStyle(.plain)
+
+            Button {
+                showProjectImporter = true
+            } label: {
+                VStack(spacing: 6) {
+                    Image(systemName: "square.and.arrow.down").font(.title2)
+                    Text("Importar").font(.caption)
+                }
+                .frame(width: 76, height: 76)
+                .background(RoundedRectangle(cornerRadius: 18).fill(Theme.raised))
+            }
+            .buttonStyle(.plain)
         }
     }
 
@@ -189,6 +230,15 @@ struct ProjectsView: View {
         } label: {
             Label("Duplicar", systemImage: "plus.square.on.square")
         }
+        Button {
+            do {
+                sharedPackage = SharedPackage(url: try store.exportPackage(summary.id))
+            } catch {
+                message = error.localizedDescription
+            }
+        } label: {
+            Label("Exportar projeto", systemImage: "square.and.arrow.up")
+        }
         Button(role: .destructive) {
             deleting = summary
         } label: {
@@ -200,7 +250,7 @@ struct ProjectsView: View {
         do {
             editor = EditorModel(project: try store.load(id), store: store)
         } catch {
-            message = "Não foi possível abrir: \(error.localizedDescription)"
+            message = String(localized: "Não foi possível abrir: \(error.localizedDescription)")
         }
     }
 
@@ -222,6 +272,11 @@ struct ProjectsView: View {
             message = error.localizedDescription
         }
     }
+}
+
+struct SharedPackage: Identifiable {
+    let id = UUID()
+    let url: URL
 }
 
 extension EditorModel: Identifiable {

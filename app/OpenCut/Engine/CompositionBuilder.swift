@@ -21,6 +21,7 @@ struct TimelineStructure: Equatable {
         let sourceStart: Double
         let sourceDuration: Double
         let speed: Double
+        let curve: SpeedCurve?
         let lane: Int
     }
 
@@ -31,18 +32,18 @@ struct TimelineStructure: Equatable {
         let starts = Timeline.starts(of: project.clips)
         for (index, clip) in project.clips.enumerated() where clip.media.kind == .video {
             spans.append(Span(file: clip.media.fileName, start: starts[index], sourceStart: clip.sourceStart,
-                              sourceDuration: clip.sourceDuration, speed: clip.speed, lane: index % 2))
+                              sourceDuration: clip.sourceDuration, speed: clip.speed, curve: clip.speedCurve, lane: index % 2))
         }
         let lanes = Timeline.overlayLanes(project.overlays).media
         for item in project.overlays {
             guard let clip = item.clip, clip.media.kind == .video else { continue }
             spans.append(Span(file: clip.media.fileName, start: item.start, sourceStart: clip.sourceStart,
-                              sourceDuration: clip.sourceDuration, speed: clip.speed, lane: 10 + (lanes[item.id] ?? 0)))
+                              sourceDuration: clip.sourceDuration, speed: clip.speed, curve: clip.speedCurve, lane: 10 + (lanes[item.id] ?? 0)))
         }
         let audioLanes = Timeline.audioLanes(project.audio)
         for item in project.audio {
             spans.append(Span(file: item.media.fileName, start: item.start, sourceStart: item.sourceStart,
-                              sourceDuration: item.sourceDuration, speed: item.speed, lane: 100 + (audioLanes[item.id] ?? 0)))
+                              sourceDuration: item.sourceDuration, speed: item.speed, curve: nil, lane: 100 + (audioLanes[item.id] ?? 0)))
         }
         duration = Timeline.duration(of: project)
     }
@@ -230,7 +231,7 @@ final class CompositionBuilder {
             let lane = audioLanes[item.id] ?? 0
             if audioTracks[lane] == nil { audioTracks[lane] = try addTrack(.audio) }
             guard let track = audioTracks[lane] else { continue }
-            ends[track.trackID] = try place(audio, sourceStart: item.sourceStart, sourceDuration: item.sourceDuration, speed: item.speed,
+            ends[track.trackID] = try place(audio, sourceStart: item.sourceStart, slices: [(item.sourceDuration, item.speed)],
                                             sourceLength: loaded.duration, at: item.start, into: track,
                                             end: ends[track.trackID] ?? .zero, what: "um áudio")
             if let parameters = parameters(for: track) {
@@ -261,17 +262,19 @@ final class CompositionBuilder {
 
     private func place(_ source: AVAssetTrack, clip: Clip, sourceLength: CMTime, at start: Double,
                        into track: AVMutableCompositionTrack, end: CMTime, what: String) throws -> CMTime {
-        try place(source, sourceStart: clip.sourceStart, sourceDuration: clip.sourceDuration, speed: clip.speed,
+        try place(source, sourceStart: clip.sourceStart, slices: clip.speedSlices,
                   sourceLength: sourceLength, at: start, into: track, end: end, what: what)
     }
 
-    /// Inserts `sourceDuration` seconds of `source` at `start`, stretched by `speed`, after `end`
-    /// (where the track's content ends). Gaps are filled with empty time. Returns the new end.
-    private func place(_ source: AVAssetTrack, sourceStart: Double, sourceDuration: Double, speed: Double,
+    /// Inserts the source range made of `slices` (each a length in source seconds and the speed it
+    /// plays at) at `start`, after `end` (where the track's content ends). Gaps are filled with
+    /// empty time. Returns the new end.
+    private func place(_ source: AVAssetTrack, sourceStart: Double, slices: [(length: Double, speed: Double)],
                        sourceLength: CMTime, at start: Double, into track: AVMutableCompositionTrack,
                        end: CMTime, what: String) throws -> CMTime {
         let available = max(0, sourceLength.seconds - sourceStart)
-        let length = min(sourceDuration, available)
+        let wanted = slices.reduce(0) { $0 + $1.length }
+        let length = min(wanted, available)
         guard length > 0.01 else { return end }
         let range = CMTimeRange(start: Self.time(sourceStart), duration: Self.time(length))
         var at = Self.time(start)
@@ -286,10 +289,23 @@ final class CompositionBuilder {
         } catch {
             throw BuildError.insert(what, error)
         }
-        guard abs(speed - 1) > 0.0001 else { return at + range.duration }
-        let stretched = Self.time(length / speed)
-        track.scaleTimeRange(CMTimeRange(start: at, duration: range.duration), toDuration: stretched)
-        return at + stretched
+        if slices.count == 1, abs(slices[0].speed - 1) < 0.0001 { return at + range.duration }
+        // Stretch from the last part to the first, so the parts before it have not moved yet.
+        let shrink = length / wanted
+        var starts: [Double] = []
+        var offset = 0.0
+        for slice in slices {
+            starts.append(offset)
+            offset += slice.length * shrink
+        }
+        var total = 0.0
+        for (index, slice) in slices.enumerated().reversed() {
+            let part = slice.length * shrink
+            let from = at + Self.time(starts[index])
+            track.scaleTimeRange(CMTimeRange(start: from, duration: Self.time(part)), toDuration: Self.time(part / slice.speed))
+            total += part / slice.speed
+        }
+        return at + Self.time(total)
     }
 
     /// Volume of one segment of an audio track, with fades.

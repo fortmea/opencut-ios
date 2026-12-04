@@ -6,7 +6,7 @@ A feature-rich video editor for iPhone and iPad, inspired by CapCut, that runs *
 no account, no server, no network code. Installed by sideloading the unsigned `OpenCut.ipa` from this
 repository's CI. Rules: `.specify/memory/constitution.md`. Progress: `specs/roadmap.md`.
 
-Status (2026-12-03): features 001–023 built; host tests run in CI; **untested on device** (device batch 1:
+Status (2026-12-03): features 001–032 built; host tests run in CI; **untested on device** (device batch 1:
 `specs/004-render-engine/quickstart.md`).
 
 ## Architecture

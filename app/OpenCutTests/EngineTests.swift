@@ -125,6 +125,17 @@ struct EngineTests {
         #expect(built.composition.tracks(withMediaType: .video).count == 3)
     }
 
+    @Test func speedCurvesKeepTheCompositionLength() async throws {
+        var project = try await project()
+        project.overlays = []
+        project.clips[0].transitionOut = nil
+        project.clips[0].speed = 2
+        project.clips[0].speedCurve = .bullet
+        // 2 s of source at 2x average = 1 s, then 2 s of the second clip.
+        let built = try await builder().build(project, renderSize: CGSize(width: 160, height: 120), frameRate: 30)
+        #expect(abs(built.duration - 3) < 0.05)
+    }
+
     @Test func compositorDrawsTheRightClipAtEachMoment() async throws {
         let project = try await project()
         let built = try await builder().build(project, renderSize: CGSize(width: 320, height: 240), frameRate: 30)
@@ -156,6 +167,7 @@ struct EngineTests {
         project.clips[0].adjust = Adjustments(brightness: 0.2, contrast: 0.2, saturation: 0.2, exposure: 0.1, warmth: 0.3, tint: 0.1,
                                               vibrance: 0.2, highlights: -0.2, shadows: 0.2, sharpen: 0.3, vignette: 0.4, fade: 0.2)
         project.clips[0].chromaKey = ChromaKey()
+        project.clips[0].mask = ClipMask(kind: .mirror)
         project.clips[0].crop = Crop(x: 0.1, y: 0.1, width: 0.8, height: 0.8)
         project.clips[0].rotationSteps = 1
         project.clips[0].flipH = true
@@ -174,6 +186,27 @@ struct EngineTests {
             let image = FilterLibrary.apply(FilterSetting(id: preset.id), to: CIImage(color: .red).cropped(to: CGRect(x: 0, y: 0, width: 8, height: 8)))
             #expect(image.extent.width == 8, "filter \(preset.id)")
         }
+    }
+
+    @Test func masksKeepTheShapeAndHideTheRest() throws {
+        let extent = CGRect(x: 0, y: 0, width: 100, height: 100)
+        let red = CIImage(color: CIColor(red: 1, green: 0, blue: 0)).cropped(to: extent)
+        let context = CIContext()
+        func alpha(_ image: CIImage, _ x: Int, _ y: Int) -> UInt8 {
+            var pixel = [UInt8](repeating: 0, count: 4)
+            context.render(image, toBitmap: &pixel, rowBytes: 4, bounds: CGRect(x: x, y: y, width: 1, height: 1),
+                           format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB))
+            return pixel[3]
+        }
+        for kind in MaskKind.allCases {
+            var mask = ClipMask(kind: kind, x: kind == .linear ? 0.2 : 0, size: 0.4, feather: 0)
+            let masked = Masker.apply(mask, to: red)
+            #expect(alpha(masked, 50, 50) > 250, "\(kind) keeps the centre")
+            mask.invert = true
+            #expect(alpha(Masker.apply(mask, to: red), 50, 50) < 5, "\(kind) inverted hides the centre")
+        }
+        let circle = Masker.apply(ClipMask(kind: .circle, size: 0.4, feather: 0), to: red)
+        #expect(alpha(circle, 2, 2) < 5)
     }
 
     @Test func exportsAPlayableMovie() async throws {
@@ -199,5 +232,121 @@ struct EngineTests {
         let size = try await track.load(.naturalSize)
         #expect(size.height == 480)
         #expect(size.width == 640)
+    }
+}
+
+struct AudioEffectTests {
+    /// A caf with `quiet` seconds of faint noise followed by `loud` seconds of a 440 Hz tone.
+    private func makeSound(quiet: Int, loud: Int) throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("fx-\(UUID().uuidString).caf")
+        let format = try #require(AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 44_100, channels: 2, interleaved: false))
+        let file = try AVAudioFile(forWriting: url, settings: format.settings, commonFormat: .pcmFormatFloat32, interleaved: false)
+        let frames = 44_100 * (quiet + loud)
+        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(frames)))
+        buffer.frameLength = AVAudioFrameCount(frames)
+        for channel in 0 ..< 2 {
+            let samples = try #require(buffer.floatChannelData?[channel])
+            for index in 0 ..< frames {
+                samples[index] = index < 44_100 * quiet
+                    ? Float.random(in: -0.01 ... 0.01)
+                    : 0.5 * sin(Float(index) * 2 * .pi * 440 / 44_100)
+            }
+        }
+        try file.write(from: buffer)
+        return url
+    }
+
+    private func level(_ url: URL, from: Double, to: Double) throws -> Float {
+        let file = try AVAudioFile(forReading: url)
+        let start = AVAudioFramePosition(from * 44_100)
+        let count = AVAudioFrameCount(min(Double(file.length), to * 44_100) - Double(start))
+        file.framePosition = start
+        let buffer = try #require(AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: count))
+        try file.read(into: buffer, frameCount: count)
+        let samples = try #require(buffer.floatChannelData?[0])
+        var sum: Float = 0
+        for index in 0 ..< Int(buffer.frameLength) { sum += samples[index] * samples[index] }
+        return (sum / Float(buffer.frameLength)).squareRoot()
+    }
+
+    @Test func everyEffectKeepsTheLength() async throws {
+        let source = try makeSound(quiet: 1, loud: 1)
+        defer { try? FileManager.default.removeItem(at: source) }
+        for effect in VoiceEffect.allCases {
+            let target = FileManager.default.temporaryDirectory.appendingPathComponent("out-\(UUID().uuidString).caf")
+            defer { try? FileManager.default.removeItem(at: target) }
+            try await AudioEffects.process(source, effect: effect, to: target)
+            let length = try AVAudioFile(forReading: target).length
+            #expect(abs(length - 88_200) < 2_000, "\(effect.rawValue)")
+            #expect(try level(target, from: 1.2, to: 1.8) > 0.05, "\(effect.rawValue) keeps the sound")
+        }
+    }
+
+    @Test func noiseReductionQuietsTheNoiseButNotTheVoice() async throws {
+        let source = try makeSound(quiet: 1, loud: 1)
+        let target = FileManager.default.temporaryDirectory.appendingPathComponent("out-\(UUID().uuidString).caf")
+        defer {
+            try? FileManager.default.removeItem(at: source)
+            try? FileManager.default.removeItem(at: target)
+        }
+        try await AudioEffects.process(source, effect: .noiseReduction, to: target)
+        let before = try level(source, from: 0.3, to: 0.9)
+        let after = try level(target, from: 0.3, to: 0.9)
+        #expect(after < before * 0.3, "noise \(before) -> \(after)")
+        #expect(try level(target, from: 1.2, to: 1.8) > 0.25)
+    }
+}
+
+struct StabilizerTests {
+    /// A noisy picture, optionally moved `dx` pixels right and `dy` pixels up.
+    private func picture(dx: Int, dy: Int) throws -> CGImage {
+        let width = 160
+        let height = 120
+        var seed: UInt32 = 12345
+        var base = [UInt8](repeating: 0, count: (width + 40) * (height + 40))
+        for index in base.indices {
+            seed = seed &* 1_664_525 &+ 1_013_904_223
+            base[index] = UInt8(truncatingIfNeeded: seed >> 24)
+        }
+        var pixels = [UInt8](repeating: 0, count: width * height)
+        for y in 0 ..< height {
+            for x in 0 ..< width {
+                // Row 0 of the bitmap is the top; moving up by dy means sampling lower rows.
+                pixels[y * width + x] = base[(y + 20 + dy) * (width + 40) + (x + 20 - dx)]
+            }
+        }
+        let provider = try #require(CGDataProvider(data: Data(pixels) as CFData))
+        return try #require(CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: width,
+                                    space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGBitmapInfo(rawValue: 0),
+                                    provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent))
+    }
+
+    @Test func measuresWhichWayThePictureMoved() throws {
+        let still = try picture(dx: 0, dy: 0)
+        let moved = try picture(dx: 8, dy: 0)
+        let shift = try Stabilizer.shift(from: still, to: moved)
+        #expect(abs(shift.0 - 8.0 / 160) < 0.01, "x \(shift.0)")
+        #expect(abs(shift.1) < 0.01)
+        let up = try Stabilizer.shift(from: still, to: picture(dx: 0, dy: 6))
+        #expect(abs(up.1 - 6.0 / 120) < 0.01, "y \(up.1)")
+    }
+
+    @Test func correctionsPullTheFramesBackToTheSmoothPath() {
+        // A steady drift plus a jerk: after correcting, the jerk is mostly removed.
+        var shifts = [(Double, Double)](repeating: (0.001, 0), count: 60)
+        shifts[30] = (0.05, 0)
+        shifts[31] = (-0.05, 0)
+        let corrections = Stabilizer.corrections(forShifts: shifts, window: 10)
+        #expect(corrections.count == 60)
+        // At the jerk the frame is displaced by +0.05 from the smooth path, so it must move back (negative).
+        #expect(corrections[30].x < -0.02)
+        #expect(abs(corrections[10].x) < 0.01)
+    }
+
+    @Test func correctionInterpolatesAndHoldsAtTheEnds() {
+        let s = ClipStabilization(start: 2, rate: 10, zoom: 1.1, corrections: [Correction(x: 0, y: 0), Correction(x: 1, y: 2)])
+        #expect(s.correction(at: 0).x == 0)
+        #expect(abs(s.correction(at: 2.05).x - 0.5) < 1e-6)
+        #expect(s.correction(at: 9).y == 2)
     }
 }

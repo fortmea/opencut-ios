@@ -15,7 +15,7 @@ enum MediaError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unsupported(let name): "Formato não suportado: \(name)"
+        case .unsupported(let name): String(localized: "Formato não suportado: \(name)")
         case .unreadable: "Não foi possível ler o arquivo."
         case .noVideo: "O arquivo não tem vídeo."
         }

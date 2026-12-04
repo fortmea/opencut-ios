@@ -87,7 +87,7 @@ final class ProjectStore {
             result.append(Self.summary(of: project))
         }
         summaries = result.sorted { $0.modified > $1.modified }
-        loadError = failures > 0 ? "\(failures) projeto(s) não puderam ser lidos." : nil
+        loadError = failures > 0 ? String(localized: "\(failures) projeto(s) não puderam ser lidos.") : nil
     }
 
     static func summary(of project: Project) -> ProjectSummary {
@@ -116,7 +116,7 @@ final class ProjectStore {
 
     func create() throws -> Project {
         let count = summaries.count + 1
-        let project = Project(name: "Projeto \(count)")
+        let project = Project(name: String(localized: "Projeto \(count)"))
         try FileManager.default.createDirectory(at: mediaFolder(for: project.id), withIntermediateDirectories: true)
         try save(project)
         return project
@@ -141,11 +141,70 @@ final class ProjectStore {
         var project = try load(id)
         let source = folder(for: id)
         project.id = UUID()
-        project.name += " (cópia)"
+        project.name += String(localized: " (cópia)")
         project.created = Date()
         project.modified = Date()
         try FileManager.default.copyItem(at: source, to: folder(for: project.id))
         try save(project)
+        return project
+    }
+
+    // MARK: Packages
+
+    /// The file type of an exported project: a folder with `project.json` and `Media/`.
+    static let packageExtension = "opencutproj"
+
+    /// Copies the project into a package in the temporary folder, ready to share.
+    func exportPackage(_ id: UUID) throws -> URL {
+        let project = try load(id)
+        let manager = FileManager.default
+        let safeName = project.name.components(separatedBy: CharacterSet(charactersIn: "/:\\")).joined(separator: "-")
+        let folder = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let target = folder.appendingPathComponent("\(safeName).\(Self.packageExtension)", isDirectory: true)
+        try manager.createDirectory(at: target, withIntermediateDirectories: true)
+        try Self.encode(project).write(to: target.appendingPathComponent("project.json"))
+        let media = target.appendingPathComponent("Media", isDirectory: true)
+        try manager.createDirectory(at: media, withIntermediateDirectories: true)
+        var used = Set(project.clips.map(\.media.fileName))
+        used.formUnion(project.overlays.compactMap(\.clip?.media.fileName))
+        used.formUnion(project.audio.map(\.media.fileName))
+        for name in used {
+            let source = mediaURL(project: id, fileName: name)
+            guard manager.fileExists(atPath: source.path) else { continue }
+            try manager.copyItem(at: source, to: media.appendingPathComponent(name))
+        }
+        return target
+    }
+
+    /// Adds an exported package as a new project (new identity, so it never overwrites one).
+    @discardableResult
+    func importPackage(_ url: URL) throws -> Project {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let manager = FileManager.default
+        guard let data = try? Data(contentsOf: url.appendingPathComponent("project.json")) else {
+            throw PackageError.notAProject
+        }
+        var project: Project
+        do { project = try Self.decode(data) } catch { throw PackageError.notAProject }
+        guard project.version <= Project.currentVersion else { throw PackageError.newerVersion }
+        project.id = UUID()
+        project.created = Date()
+        project.modified = Date()
+        let target = folder(for: project.id)
+        try manager.createDirectory(at: target, withIntermediateDirectories: true)
+        do {
+            let media = url.appendingPathComponent("Media", isDirectory: true)
+            if manager.fileExists(atPath: media.path) {
+                try manager.copyItem(at: media, to: mediaFolder(for: project.id))
+            } else {
+                try manager.createDirectory(at: mediaFolder(for: project.id), withIntermediateDirectories: true)
+            }
+            try save(project)
+        } catch {
+            try? manager.removeItem(at: target)
+            throw error
+        }
         return project
     }
 
@@ -158,6 +217,17 @@ final class ProjectStore {
         let files = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
         for file in files where !used.contains(file) {
             try? FileManager.default.removeItem(at: folder.appendingPathComponent(file))
+        }
+    }
+}
+
+enum PackageError: LocalizedError {
+    case notAProject, newerVersion
+
+    var errorDescription: String? {
+        switch self {
+        case .notAProject: "Este item não é um projeto do OpenCut."
+        case .newerVersion: "Este projeto foi criado por uma versão mais nova do OpenCut."
         }
     }
 }

@@ -5,7 +5,7 @@ import Observation
 /// The tool panels shown under the preview.
 enum Panel: String, Identifiable, Sendable {
     case speed, volume, animation, filters, adjust, effects, text, transition
-    case canvas, background, export, captions, stickers, transform, crop, chromaKey, blend, voiceover
+    case canvas, background, export, captions, stickers, transform, crop, chromaKey, blend, voiceover, mask, speech, voiceEffects, beats
 
     var id: String { rawValue }
 }
@@ -26,6 +26,9 @@ final class EditorModel {
         didSet { if selection != oldValue, panel != .export, panel != .canvas { panel = nil } }
     }
     var panel: Panel?
+    /// "Select several" mode: taps on timeline items add or remove them from `picked`.
+    private(set) var multiSelect = false
+    private(set) var picked: [Selection] = []
     /// Timeline zoom.
     var pixelsPerSecond: Double = 60
     /// A short message shown over the editor.
@@ -105,6 +108,7 @@ final class EditorModel {
         project = next
         project.modified = Date()
         if let selection, !project.exists(selection) { self.selection = nil }
+        picked.removeAll { !project.exists($0) }
         updateUndoFlags()
         preview.schedule(project)
         scheduleSave()
@@ -128,7 +132,7 @@ final class EditorModel {
         do {
             try store.save(project)
         } catch {
-            toast = "Não foi possível salvar: \(error.localizedDescription)"
+            toast = String(localized: "Não foi possível salvar: \(error.localizedDescription)")
         }
     }
 
@@ -185,7 +189,51 @@ final class EditorModel {
     }
 
     func select(_ newSelection: Selection?) {
+        if multiSelect, let newSelection {
+            if let index = picked.firstIndex(of: newSelection) { picked.remove(at: index) } else { picked.append(newSelection) }
+            return
+        }
         selection = selection == newSelection ? nil : newSelection
+    }
+
+    func isSelected(_ item: Selection) -> Bool {
+        selection == item || picked.contains(item)
+    }
+
+    /// Turns the "select several" mode on or off.
+    func setMultiSelect(_ on: Bool) {
+        multiSelect = on
+        picked = []
+        if on { selection = nil }
+    }
+
+    func deletePicked() {
+        let items = picked
+        edit { $0.delete(items) }
+        picked = []
+    }
+
+    func duplicatePicked() {
+        let items = picked
+        var copies: [Selection] = []
+        edit { copies = $0.duplicate(items) }
+        picked = copies
+    }
+
+    func setSpeedPicked(_ speed: Double) {
+        let items = picked
+        edit { $0.setSpeed(speed, for: items) }
+    }
+
+    func mutePicked(_ muted: Bool) {
+        let items = picked
+        edit { $0.setMuted(muted, for: items) }
+    }
+
+    func shareLookPicked() {
+        let items = picked
+        edit { $0.shareLook(of: items) }
+        toast = "Visual do primeiro item copiado para os outros."
     }
 
     /// Selects the main clip under the playhead (for "Editar" with nothing selected).
@@ -345,7 +393,7 @@ final class EditorModel {
             return
         }
         let local = Motion.clamp(time - start, 0, clip.duration)
-        let sourceTime = clip.sourceStart + local * clip.speed
+        let sourceTime = clip.sourceStart + clip.sourceOffset(atLocal: local)
         busy = "Congelando quadro…"
         defer { busy = nil }
         do {
@@ -365,6 +413,33 @@ final class EditorModel {
                 edit { $0.addOverlay(.clip(still), at: at) }
             }
             selection = selectedClipIsMain || selection == nil ? .clip(still.id) : .overlay(still.id)
+        } catch {
+            toast = error.localizedDescription
+        }
+    }
+
+    /// Measures the selected video's shake and steadies it; with it already on, turns it off.
+    func toggleStabilization() async {
+        guard let clip = selectedClip, clip.media.kind == .video else {
+            toast = "Selecione um clipe de vídeo."
+            return
+        }
+        let id = clip.id
+        if clip.stabilization != nil {
+            edit { $0.updateClip(id) { $0.stabilization = nil } }
+            return
+        }
+        busy = "Analisando o movimento…"
+        busyProgress = 0
+        defer {
+            busy = nil
+            busyProgress = nil
+        }
+        do {
+            let result = try await Stabilizer.analyse(mediaURL(clip.media), start: clip.sourceStart, duration: clip.sourceDuration) { value in
+                Task { @MainActor [weak self] in self?.busyProgress = value }
+            }
+            edit { $0.updateClip(id) { $0.stabilization = result } }
         } catch {
             toast = error.localizedDescription
         }
@@ -452,10 +527,84 @@ final class EditorModel {
                     project.addOverlay(.text(item), at: line.start)
                 }
             }
-            toast = "\(lines.count) legendas criadas."
+            toast = String(localized: "\(lines.count) legendas criadas.")
         } catch {
             toast = error.localizedDescription
         }
+    }
+
+    // MARK: Text to speech
+
+    /// Speaks `text` with a system voice and adds it as a voice-over at the playhead.
+    func addSpeech(_ text: String, voiceID: String?, rate: Float) async {
+        busy = "Gerando fala no dispositivo…"
+        defer { busy = nil }
+        do {
+            let file = try await TextToSpeech.render(text, voiceID: voiceID, rate: rate)
+            let refs = await importMedia([file], move: true)
+            guard var ref = refs.first else { return }
+            ref.displayName = "Fala"
+            var id: UUID?
+            let at = time
+            edit { id = $0.addAudio(ref, role: .voiceover, at: at) }
+            if let id { selection = .audio(id) }
+            panel = nil
+        } catch {
+            toast = error.localizedDescription
+        }
+    }
+
+    /// Replaces the selected audio's file with a processed copy (effect or noise reduction).
+    func applyVoiceEffect(_ effect: VoiceEffect) async {
+        guard let item = selectedAudio else { return }
+        let id = item.id
+        busy = String(localized: "Aplicando efeito de áudio…")
+        defer { busy = nil }
+        let folder = store.mediaFolder(for: project.id)
+        let target = folder.appendingPathComponent("\(UUID().uuidString).caf")
+        do {
+            try await AudioEffects.process(mediaURL(item.media), effect: effect, to: target)
+            var ref = try await MediaImporter.probe(target, kind: .audio)
+            ref.displayName = item.media.displayName
+            edit { $0.updateAudio(id) { $0.media = ref } }
+        } catch {
+            try? FileManager.default.removeItem(at: target)
+            toast = error.localizedDescription
+        }
+    }
+
+    /// Finds the beats of the selected audio and marks them on the timeline.
+    func findBeats() async {
+        guard let item = selectedAudio else { return }
+        let id = item.id
+        busy = "Procurando batidas…"
+        defer { busy = nil }
+        do {
+            let beats = try await BeatDetector.beats(in: mediaURL(item.media))
+            guard !beats.isEmpty else {
+                toast = "Nenhuma batida clara encontrada."
+                return
+            }
+            edit { $0.updateAudio(id) { $0.beats = beats } }
+            toast = String(localized: "\(beats.count) batidas marcadas.")
+        } catch {
+            toast = error.localizedDescription
+        }
+    }
+
+    func clearBeats() {
+        updateSelectedAudio { $0.beats = nil }
+    }
+
+    /// Moves the cuts between main-track clips onto the beats of the selected audio.
+    func snapCutsToBeats() {
+        guard let beats = selectedAudio?.timelineBeats, !beats.isEmpty else {
+            toast = "Marque as batidas da música primeiro."
+            return
+        }
+        var moved = 0
+        edit { moved = $0.snapCuts(to: beats) }
+        toast = moved == 0 ? String(localized: "Nenhum corte pôde ser movido.") : String(localized: "\(moved) corte(s) alinhados às batidas.")
     }
 
     // MARK: Voice-over

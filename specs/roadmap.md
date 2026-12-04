@@ -35,15 +35,15 @@ testes no host passam · `device` confirmada num aparelho pelo dono
 | 021 | [Congelar quadro e inverter](021-freeze-reverse/spec.md): Congelar o quadro do cursor por 3 s e inverter um clipe (sem som). | 003 | built | [lote 1](004-render-engine/quickstart.md) |
 | 022 | [Exportar](022-export/spec.md): MP4 em 480p–4K, 24–60 fps, H.264 ou HEVC; salvar na galeria, compartilhar e manter em Arquivos. | 004 | built | [lote 1](004-render-engine/quickstart.md) |
 | 023 | [Integração contínua e releases](023-ci/spec.md): CI em `macos-26`: XcodeGen, testes no simulador, IPA não assinado; tags `v*` publicam release. | — | built | [lote 1](004-render-engine/quickstart.md) |
-| 024 | Curvas de velocidade (montagem, herói, bala…) | — | — | — |
-| 025 | Máscaras (círculo, retângulo, linear, espelho) | — | — | — |
-| 026 | Efeitos de voz e redução de ruído (AVAudioEngine offline) | — | — | — |
-| 027 | Marcar batidas da música e encaixar cortes | — | — | — |
-| 028 | Texto para fala (AVSpeechSynthesizer, no aparelho) | — | — | — |
-| 029 | Interface em inglês (String Catalog) | — | — | — |
-| 030 | Estabilização (Vision registration) | — | — | — |
-| 031 | Seleção múltipla e edição em lote | — | — | — |
-| 032 | Exportar/importar projeto como pacote | — | — | — |
+| 024 | [Curvas de velocidade](024-speed-curves/spec.md): Montagem, herói, bala, acelera e desacelera sobre um clipe de vídeo; a velocidade do clipe é a média, então a duração não muda. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 025 | [Máscaras](025-masks/spec.md): Círculo, retângulo, linear e espelho, com posição, tamanho, suavização, rotação e inverter. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 026 | [Efeitos de voz e redução de ruído](026-voice-effects/spec.md): Agudo, grave, robô, eco, salão, telefone e redução de ruído, renderizados offline com AVAudioEngine; o arquivo mantém a duração. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 027 | [Marcar batidas e encaixar cortes](027-beat-markers/spec.md): Detecta batidas de uma música no aparelho, mostra marcas no áudio e move o fim de cada clipe da faixa principal para a batida mais próxima. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 028 | [Texto para fala](028-text-to-speech/spec.md): Fala com as vozes do sistema, gerada no aparelho e inserida como narração no cursor. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 029 | [Interface em inglês](029-english-ui/spec.md): String Catalog com português (desenvolvimento) e inglês; o sistema escolhe pelo idioma do aparelho. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 030 | [Estabilização](030-stabilization/spec.md): Mede o movimento da câmera com o registro de imagens do Vision, suaviza o caminho e move/amplia cada quadro (10%) para compensar. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 031 | [Seleção múltipla e edição em lote](031-multi-select/spec.md): Modo Selecionar: toques marcam vários itens; excluir, duplicar, velocidade, silenciar e copiar o visual do primeiro para os outros. | — | built | [lote 1](004-render-engine/quickstart.md) |
+| 032 | [Exportar e importar projeto como pacote](032-project-package/spec.md): Pasta .opencutproj (project.json + Media) compartilhável; importar cria um projeto novo, sem sobrescrever. | — | built | [lote 1](004-render-engine/quickstart.md) |
 
 ## Fora do escopo
 

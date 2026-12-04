@@ -133,10 +133,17 @@ extension Project {
     /// Two halves of a clip cut `local` seconds (timeline time) after its start.
     static func split(_ clip: Clip, atLocal local: Double) -> (Clip, Clip)? {
         guard local >= Timeline.minimumDuration, clip.duration - local >= Timeline.minimumDuration else { return nil }
-        let sourceCut = local * clip.speed
+        let sourceCut = clip.sourceOffset(atLocal: local)
         var left = clip
         var right = clip
         right.id = UUID()
+        if clip.speedCurve != nil {
+            // Each half keeps the average speed it had, so the cut stays where it was on the timeline.
+            left.speedCurve = nil
+            right.speedCurve = nil
+            left.speed = sourceCut / local
+            right.speed = (clip.sourceDuration - sourceCut) / (clip.duration - local)
+        }
         left.sourceDuration = sourceCut
         right.sourceStart = clip.sourceStart + (clip.isPhoto ? 0 : sourceCut)
         right.sourceDuration = clip.sourceDuration - sourceCut
@@ -306,6 +313,32 @@ extension Project {
         }
     }
 
+    /// Moves the end of each main-track clip to the nearest beat (the last clip stays as it is), so
+    /// cuts land on the music. A clip whose new length would be under `minimum` seconds, or longer
+    /// than its media allows, keeps its length. Returns how many cuts moved.
+    @discardableResult
+    mutating func snapCuts(to beats: [Double], minimum: Double = 0.4) -> Int {
+        guard clips.count > 1, !beats.isEmpty else { return 0 }
+        var moved = 0
+        var begin = 0.0
+        for index in 0 ..< clips.count - 1 {
+            let clip = clips[index]
+            let end = begin + clip.duration
+            var next = end
+            if let beat = beats.min(by: { abs($0 - end) < abs($1 - end) }) {
+                let length = beat - begin
+                let fits = clip.isPhoto || clip.sourceStart + length * clip.speed <= clip.media.duration + 1e-6
+                if length >= minimum, fits { next = beat }
+            }
+            if abs(next - end) > 1e-6 {
+                clips[index] = Self.trimmed(clip, sourceStart: clip.sourceStart, sourceDuration: (next - begin) * clip.speed)
+                moved += 1
+            }
+            begin += clips[index].duration
+        }
+        return moved
+    }
+
     /// Moves a clip's sound to its own audio track and mutes the clip.
     @discardableResult
     mutating func extractAudio(fromClip id: UUID) -> UUID? {
@@ -364,6 +397,57 @@ extension Project {
         case .overlay(let id): duplicateOverlay(id).map { .overlay($0) }
         case .audio(let id): duplicateAudio(id).map { .audio($0) }
         case .transition: nil
+        }
+    }
+
+    // MARK: Several items at once
+
+    /// Deletes every selected item.
+    mutating func delete(_ selections: [Selection]) {
+        for selection in selections { delete(selection) }
+    }
+
+    /// Duplicates every selected item; returns the new selections.
+    mutating func duplicate(_ selections: [Selection]) -> [Selection] {
+        selections.compactMap { duplicate($0) }
+    }
+
+    /// Sets the speed of every selected clip and audio item.
+    mutating func setSpeed(_ speed: Double, for selections: [Selection]) {
+        for selection in selections {
+            switch selection {
+            case .clip(let id), .overlay(let id), .audio(let id): setSpeed(id, speed)
+            case .transition: break
+            }
+        }
+    }
+
+    /// Mutes (or unmutes) every selected clip and audio item.
+    mutating func setMuted(_ muted: Bool, for selections: [Selection]) {
+        for selection in selections {
+            switch selection {
+            case .clip(let id), .overlay(let id): updateClip(id) { $0.muted = muted }
+            case .audio(let id): updateAudio(id) { $0.volume = muted ? 0 : 1 }
+            case .transition: break
+            }
+        }
+    }
+
+    /// Copies the look (filter, adjustments, effects) of the first selected clip to the other clips.
+    mutating func shareLook(of selections: [Selection]) {
+        let ids = selections.compactMap { selection -> UUID? in
+            switch selection {
+            case .clip(let id), .overlay(let id): clip(id) != nil ? id : nil
+            default: nil
+            }
+        }
+        guard let first = ids.first, let source = clip(first) else { return }
+        for id in ids.dropFirst() {
+            updateClip(id) {
+                $0.filter = source.filter
+                $0.adjust = source.adjust
+                $0.effects = source.effects
+            }
         }
     }
 

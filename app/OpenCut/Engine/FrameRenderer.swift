@@ -104,6 +104,9 @@ struct FrameRenderer {
             if let orientation = CGImagePropertyOrientation(rawValue: orientation), orientation != .up {
                 image = atOrigin(image.oriented(orientation))
             }
+            if let stabilization = clip.stabilization {
+                image = Stabilizer.apply(stabilization, to: image, sourceTime: clip.sourceStart + clip.sourceOffset(atLocal: local))
+            }
         case .image(let url):
             guard let photo = caches.photo(url) else { return nil }
             image = atOrigin(photo)
@@ -137,6 +140,9 @@ struct FrameRenderer {
         }
         if clip.removeBackground {
             image = caches.segmenter.cutOut(image)
+        }
+        if let mask = clip.mask {
+            image = Masker.apply(mask, to: image)
         }
         if let filter = clip.filter {
             image = FilterLibrary.apply(filter, to: image)

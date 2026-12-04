@@ -109,6 +109,74 @@ struct ChromaKey: Codable, Sendable, Hashable {
     var softness: Double = 0.08
 }
 
+enum MaskKind: String, Codable, Sendable, CaseIterable {
+    case circle, rectangle, linear, mirror
+}
+
+/// A shape that hides part of a clip. `x`/`y` move its centre (fractions of the picture),
+/// `size` is its size (a fraction of the picture), `feather` softens the edge, `rotation` is in degrees.
+struct ClipMask: Codable, Sendable, Hashable {
+    var kind: MaskKind = .circle
+    var x: Double = 0
+    var y: Double = 0
+    var size: Double = 0.6
+    var feather: Double = 0.2
+    var rotation: Double = 0
+    var invert = false
+}
+
+/// A speed shape over a clip's source range (as in "montage" or "hero" in other editors). The
+/// clip's `speed` stays its average speed, so its length on the timeline does not change.
+enum SpeedCurve: String, Codable, Sendable, CaseIterable {
+    case montage, hero, bullet, flashIn, flashOut
+
+    static let steps = 16
+
+    /// Relative speed in each of `steps` equal parts of the source (only the ratios matter).
+    var multipliers: [Double] {
+        (0 ..< Self.steps).map { index in
+            let u = (Double(index) + 0.5) / Double(Self.steps)
+            switch self {
+            case .montage: return 0.5 + 2.5 * sin(.pi * u)
+            case .hero: return 1.5 - 1.2 * exp(-pow((u - 0.5) / 0.12, 2))
+            case .bullet: return 3 - 2.8 * exp(-pow((u - 0.5) / 0.18, 2))
+            case .flashIn: return 0.3 + 2.7 * u * u
+            case .flashOut: return 3 - 2.7 * u * u
+            }
+        }
+    }
+}
+
+/// How much to move a frame to steady it, in fractions of its size (x right, y up).
+struct Correction: Codable, Sendable, Hashable {
+    var x: Float
+    var y: Float
+}
+
+/// Measured corrections for a clip's source video, one every `1 / rate` seconds from `start`.
+struct ClipStabilization: Codable, Sendable, Hashable {
+    var start: Double
+    var rate: Double
+    var zoom: Double
+    var corrections: [Correction]
+
+    /// The correction at a time in the source, interpolated; the ends repeat outside the measured range.
+    func correction(at sourceTime: Double) -> (x: Double, y: Double) {
+        guard let first = corrections.first else { return (0, 0) }
+        let position = (sourceTime - start) * rate
+        if position <= 0 { return (Double(first.x), Double(first.y)) }
+        let index = Int(position)
+        guard index + 1 < corrections.count else {
+            let last = corrections[corrections.count - 1]
+            return (Double(last.x), Double(last.y))
+        }
+        let t = Float(position - Double(index))
+        let a = corrections[index]
+        let b = corrections[index + 1]
+        return (Double(a.x + (b.x - a.x) * t), Double(a.y + (b.y - a.y) * t))
+    }
+}
+
 enum TransitionKind: String, Codable, Sendable, CaseIterable {
     case dissolve, fadeBlack, fadeWhite, wipeLeft, wipeRight, wipeUp, wipeDown
     case slideLeft, slideRight, slideUp, slideDown, zoomIn, zoomOut, spin, blur, flash, bars, copyMachine, mod, glitch
@@ -165,6 +233,7 @@ struct Clip: Codable, Sendable, Hashable, Identifiable, VisualItem {
     /// Seconds of source used (for photos, the time on screen at speed 1).
     var sourceDuration: Double
     var speed: Double = 1
+    var speedCurve: SpeedCurve?
     var volume: Double = 1
     var muted = false
     var fadeIn: Double = 0
@@ -183,6 +252,8 @@ struct Clip: Codable, Sendable, Hashable, Identifiable, VisualItem {
     var adjust = Adjustments()
     var effects: [EffectSetting] = []
     var chromaKey: ChromaKey?
+    var mask: ClipMask?
+    var stabilization: ClipStabilization?
     var removeBackground = false
     var animationIn = ItemAnimation()
     var animationOut = ItemAnimation()
@@ -194,6 +265,28 @@ struct Clip: Codable, Sendable, Hashable, Identifiable, VisualItem {
     var duration: Double { sourceDuration / speed }
 
     var isPhoto: Bool { media.kind == .photo }
+
+    /// The source range cut into parts that each play at one speed. Without a curve, one part.
+    var speedSlices: [(length: Double, speed: Double)] {
+        guard let curve = speedCurve, !isPhoto else { return [(sourceDuration, speed)] }
+        let multipliers = curve.multipliers
+        let normal = Double(multipliers.count) / multipliers.reduce(0) { $0 + 1 / $1 }
+        return multipliers.map { (sourceDuration / Double(multipliers.count), speed * $0 / normal) }
+    }
+
+    /// Seconds into the source range reached `local` seconds into the clip on the timeline.
+    func sourceOffset(atLocal local: Double) -> Double {
+        var remaining = max(0, local)
+        var offset = 0.0
+        for slice in speedSlices {
+            let time = slice.length / slice.speed
+            if remaining <= time { return offset + remaining * slice.speed }
+            remaining -= time
+            offset += slice.length
+        }
+        return sourceDuration
+    }
+
     var hasAudibleSound: Bool { media.hasAudio && !muted && volume > 0 }
 
     init(media: MediaRef, sourceStart: Double = 0, sourceDuration: Double) {
@@ -292,9 +385,17 @@ struct AudioItem: Codable, Sendable, Hashable, Identifiable {
     var volume: Double = 1
     var fadeIn: Double = 0
     var fadeOut: Double = 0
+    /// Beat times in seconds of the source file, once analysed.
+    var beats: [Double]?
 
     var duration: Double { sourceDuration / speed }
     var end: Double { start + duration }
+
+    /// Beats that fall inside the item, as times on the timeline.
+    var timelineBeats: [Double] {
+        (beats ?? []).filter { $0 >= sourceStart && $0 <= sourceStart + sourceDuration }
+            .map { start + ($0 - sourceStart) / speed }
+    }
 }
 
 // MARK: - Canvas and export

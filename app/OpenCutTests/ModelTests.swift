@@ -390,3 +390,115 @@ struct HelperTests {
         #expect(abs(size.width - CGFloat(image.width)) <= 1)
     }
 }
+
+@MainActor
+struct PackageTests {
+    @Test func exportedProjectImportsAsANewProject() throws {
+        let base = FileManager.default.temporaryDirectory.appendingPathComponent("pkg-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: base) }
+        let store = ProjectStore(documents: base)
+        var project = try store.create()
+        let media = MediaRef(fileName: "a.mov", kind: .video, width: 10, height: 10, duration: 2, hasAudio: false)
+        project.clips = [Clip(media: media, sourceDuration: 2)]
+        try store.save(project)
+        try Data("x".utf8).write(to: store.mediaURL(project: project.id, fileName: "a.mov"))
+
+        let package = try store.exportPackage(project.id)
+        let imported = try store.importPackage(package)
+        #expect(imported.id != project.id)
+        #expect(imported.clips.count == 1)
+        #expect(FileManager.default.fileExists(atPath: store.mediaURL(project: imported.id, fileName: "a.mov").path))
+        #expect(store.summaries.count == 2)
+
+        #expect(throws: PackageError.self) { try store.importPackage(base) }
+    }
+}
+
+struct BeatTests {
+    @Test func snapsCutsToTheNearestBeatAndKeepsTheLastClip() {
+        var project = Project(name: "x")
+        let media = video("a.mov", duration: 10)
+        project.clips = [Clip(media: media, sourceDuration: 2), Clip(media: media, sourceDuration: 2), Clip(media: media, sourceDuration: 2)]
+        let moved = project.snapCuts(to: [0.5, 1.8, 3.9, 6.0])
+        #expect(moved == 2)
+        #expect(abs(project.clips[0].duration - 1.8) < 1e-6)
+        #expect(abs(project.clips[1].duration - 2.1) < 1e-6)
+        #expect(project.clips[2].duration == 2)
+    }
+
+    @Test func ignoresBeatsThatWouldMakeAClipTooShort() {
+        var project = Project(name: "x")
+        let media = video("a.mov", duration: 10)
+        project.clips = [Clip(media: media, sourceDuration: 2), Clip(media: media, sourceDuration: 2)]
+        #expect(project.snapCuts(to: [0.1]) == 0)
+        #expect(project.clips[0].duration == 2)
+    }
+
+    @Test func detectsPulsesInEnergy() {
+        var energy = [Float](repeating: 0.001, count: 400)
+        for beat in [50, 100, 150, 200, 250, 300] { for offset in 0 ..< 6 { energy[beat + offset] = 0.5 } }
+        let found = BeatDetector.peaks(inEnergy: energy, hop: 0.01)
+        #expect(found.count == 6)
+        #expect(abs(found[0] - 0.5) < 0.03)
+    }
+}
+
+struct BatchTests {
+    @Test func editsSeveralItemsAtOnce() {
+        var project = Project(name: "x")
+        let media = video("a.mov", duration: 10)
+        project.clips = [Clip(media: media, sourceDuration: 2), Clip(media: media, sourceDuration: 2), Clip(media: media, sourceDuration: 2)]
+        project.clips[0].filter = FilterSetting(id: "mono")
+        let all = project.clips.map { Selection.clip($0.id) }
+
+        project.shareLook(of: all)
+        #expect(project.clips.allSatisfy { $0.filter?.id == "mono" })
+
+        project.setSpeed(2, for: all)
+        #expect(project.clips.allSatisfy { $0.speed == 2 })
+        project.setMuted(true, for: all)
+        #expect(project.clips.allSatisfy { $0.muted })
+
+        let copies = project.duplicate(Array(all.prefix(2)))
+        #expect(copies.count == 2)
+        #expect(project.clips.count == 5)
+        project.delete(all)
+        #expect(project.clips.count == 2)
+    }
+}
+
+struct SpeedCurveTests {
+    @Test func everyCurveKeepsTheClipLength() {
+        for curve in SpeedCurve.allCases {
+            var clip = Clip(media: video("a.mov", duration: 10), sourceDuration: 6)
+            clip.speed = 2
+            clip.speedCurve = curve
+            let total = clip.speedSlices.reduce(0) { $0 + $1.length / $1.speed }
+            #expect(abs(total - clip.duration) < 1e-9, "\(curve.rawValue)")
+            #expect(abs(clip.sourceOffset(atLocal: clip.duration) - 6) < 1e-6)
+            #expect(abs(clip.sourceOffset(atLocal: 0)) < 1e-9)
+        }
+    }
+
+    @Test func splittingACurvedClipKeepsTheCutAndTotalLength() throws {
+        var clip = Clip(media: video("a.mov", duration: 10), sourceDuration: 6)
+        clip.speedCurve = .hero
+        let (left, right) = try #require(Project.split(clip, atLocal: 2))
+        #expect(left.speedCurve == nil && right.speedCurve == nil)
+        #expect(abs(left.duration - 2) < 1e-9)
+        #expect(abs(left.duration + right.duration - clip.duration) < 1e-9)
+    }
+}
+
+struct LocalizationTests {
+    @Test func englishTranslationsAreShipped() throws {
+        let bundle = Bundle(for: EditorModel.self)
+        let path = try #require(bundle.path(forResource: "en", ofType: "lproj"), "en.lproj missing")
+        let english = try #require(Bundle(path: path))
+        #expect(english.localizedString(forKey: "Dividir", value: nil, table: nil) == "Split")
+        #expect(english.localizedString(forKey: "Novo projeto", value: nil, table: nil) == "New project")
+        #expect(english.localizedString(forKey: "%lld batidas marcadas.", value: nil, table: nil) == "%lld beats marked.")
+        // The development language keeps its own text.
+        #expect(bundle.localizedString(forKey: "Dividir", value: nil, table: nil) == "Dividir")
+    }
+}

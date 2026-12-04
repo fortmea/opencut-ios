@@ -205,7 +205,7 @@ private struct ClipBlock: View {
     @State private var moveOffset: CGFloat = 0
     @State private var moving = false
 
-    private var isSelected: Bool { model.selection == .clip(clip.id) }
+    private var isSelected: Bool { model.isSelected(.clip(clip.id)) }
 
     var body: some View {
         let width = max(4, clip.duration * pps)
@@ -413,7 +413,7 @@ private struct OverlayBlock: View {
     @State private var moveOffset: CGFloat = 0
     @State private var moving = false
 
-    private var isSelected: Bool { model.selection == .overlay(item.id) }
+    private var isSelected: Bool { model.isSelected(.overlay(item.id)) }
 
     private var color: Color {
         if let text = item.text {
@@ -542,7 +542,7 @@ private struct AudioBlock: View {
     @State private var moving = false
     @State private var peaks: [Float] = []
 
-    private var isSelected: Bool { model.selection == .audio(item.id) }
+    private var isSelected: Bool { model.isSelected(.audio(item.id)) }
 
     var body: some View {
         let width = max(4, item.duration * pps)
@@ -550,9 +550,15 @@ private struct AudioBlock: View {
             RoundedRectangle(cornerRadius: 5).fill(item.role == .voiceover ? Theme.voice : Theme.audio)
             Waveform(peaks: peaks, sourceStart: item.sourceStart, sourceDuration: item.sourceDuration, perSecond: 20)
                 .padding(.vertical, 4)
+            ForEach(Array(item.timelineBeats.enumerated()), id: \.offset) { _, beat in
+                Rectangle()
+                    .fill(Color.white.opacity(0.8))
+                    .frame(width: 1.5, height: height * 0.45)
+                    .offset(x: (beat - item.start) * pps, y: height * 0.275)
+            }
             HStack(spacing: 4) {
                 Image(systemName: item.role == .voiceover ? "mic.fill" : (item.role == .extracted ? "waveform" : "music.note"))
-                Text(item.media.displayName.isEmpty ? "Áudio" : item.media.displayName).lineLimit(1)
+                (item.media.displayName.isEmpty ? Text("Áudio") : Text(verbatim: item.media.displayName)).lineLimit(1)
             }
             .font(.system(size: 10, weight: .semibold))
             .padding(.horizontal, 6)

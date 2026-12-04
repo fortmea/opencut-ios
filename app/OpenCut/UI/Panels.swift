@@ -56,6 +56,10 @@ struct PanelView: View {
         case .chromaKey: ChromaKeyPanel(model: model)
         case .blend: BlendPanel(model: model)
         case .voiceover: VoiceoverPanel(model: model)
+        case .mask: MaskPanel(model: model)
+        case .speech: SpeechPanel(model: model)
+        case .voiceEffects: VoiceEffectsPanel(model: model)
+        case .beats: BeatsPanel(model: model)
         }
     }
 }
@@ -64,6 +68,28 @@ private func percent(_ value: Double) -> String { "\(Int((value * 100).rounded()
 private func seconds(_ value: Double) -> String { String(format: "%.1fs", value) }
 
 // MARK: - Speed
+
+private extension SpeedCurve {
+    var label: String {
+        switch self {
+        case .montage: "Montagem"
+        case .hero: "Herói"
+        case .bullet: "Bala"
+        case .flashIn: "Acelera"
+        case .flashOut: "Desacelera"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .montage: "waveform.path"
+        case .hero: "figure.run"
+        case .bullet: "scope"
+        case .flashIn: "chevron.forward.2"
+        case .flashOut: "chevron.backward.2"
+        }
+    }
+}
 
 private struct SpeedPanel: View {
     let model: EditorModel
@@ -91,6 +117,24 @@ private struct SpeedPanel: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
+                if model.selectedClip?.media.kind == .video {
+                    Text("Curvas").font(.footnote).foregroundStyle(.secondary)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            ChoiceTile(title: "Nenhuma", symbol: "nosign", isSelected: model.selectedClip?.speedCurve == nil) {
+                                model.updateSelectedClip { $0.speedCurve = nil }
+                            }
+                            ForEach(SpeedCurve.allCases, id: \.self) { curve in
+                                ChoiceTile(title: curve.label, symbol: curve.symbol, isSelected: model.selectedClip?.speedCurve == curve) {
+                                    model.updateSelectedClip { $0.speedCurve = curve }
+                                }
+                            }
+                        }
+                    }
+                    Text("A curva muda a velocidade ao longo do clipe; a velocidade acima é a média e a duração não muda.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 Text("O som acompanha a velocidade sem mudar o tom.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -347,7 +391,7 @@ private struct TextPanel: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(presets) { preset in
-                            Button(preset.name) { model.updateSelectedText { preset.apply(&$0.style) } }
+                            Button(LocalizedStringKey(preset.name)) { model.updateSelectedText { preset.apply(&$0.style) } }
                                 .buttonStyle(.bordered)
                                 .font(.caption.weight(.semibold))
                         }
@@ -530,7 +574,7 @@ private struct TransformPanel: View {
                     Button {
                         model.toggleKeyframe()
                     } label: {
-                        Label(model.hasKeyframeAtPlayhead ? "Remover keyframe" : "Adicionar keyframe",
+                        Label(model.hasKeyframeAtPlayhead ? LocalizedStringKey("Remover keyframe") : LocalizedStringKey("Adicionar keyframe"),
                               systemImage: model.hasKeyframeAtPlayhead ? "diamond.fill" : "diamond")
                     }
                     Spacer()
@@ -575,7 +619,7 @@ private struct CropPanel: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
                         ForEach(ratios.indices, id: \.self) { index in
-                            Button(ratios[index].0) { applyRatio(ratios[index].1) }
+                            Button(LocalizedStringKey(ratios[index].0)) { applyRatio(ratios[index].1) }
                                 .buttonStyle(.bordered)
                                 .font(.caption)
                         }
@@ -637,7 +681,7 @@ private struct BlendPanel: View {
             VStack(alignment: .leading, spacing: 16) {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 90))], spacing: 8) {
                     ForEach(ItemBlend.allCases, id: \.self) { blend in
-                        Button(blend.name) { model.updateSelectedClip { $0.blend = blend } }
+                        Button(LocalizedStringKey(blend.name)) { model.updateSelectedClip { $0.blend = blend } }
                             .buttonStyle(.bordered)
                             .tint(model.selectedClip?.blend == blend ? Theme.accent : .gray)
                             .font(.caption)
@@ -699,6 +743,59 @@ private struct ChromaKeyPanel: View {
     }
 }
 
+private struct MaskPanel: View {
+    let model: EditorModel
+
+    private var mask: ClipMask? { model.selectedClip?.mask }
+
+    private static let kinds: [(MaskKind, String, String)] = [
+        (.circle, "Círculo", "circle"), (.rectangle, "Retângulo", "rectangle"),
+        (.linear, "Linear", "rectangle.lefthalf.filled"), (.mirror, "Espelho", "rectangle.center.inset.filled"),
+    ]
+
+    var body: some View {
+        PanelContainer(title: "Máscara", model: model) {
+            VStack(alignment: .leading, spacing: 12) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ChoiceTile(title: "Nenhuma", symbol: "nosign", isSelected: mask == nil) {
+                            model.updateSelectedClip { $0.mask = nil }
+                        }
+                        ForEach(Self.kinds, id: \.0) { kind, title, symbol in
+                            ChoiceTile(title: title, symbol: symbol, isSelected: mask?.kind == kind) {
+                                model.updateSelectedClip {
+                                    if $0.mask == nil { $0.mask = ClipMask() }
+                                    $0.mask?.kind = kind
+                                }
+                            }
+                        }
+                    }
+                }
+                if mask != nil {
+                    slider("Posição horizontal", \.x, -0.5 ... 0.5)
+                    slider("Posição vertical", \.y, -0.5 ... 0.5)
+                    slider("Tamanho", \.size, 0.05 ... 1.5)
+                    slider("Suavização", \.feather, 0 ... 1)
+                    ValueSlider(title: "Rotação", value: binding(\.rotation), range: -180 ... 180, format: { "\(Int($0.rounded()))°" }, neutral: 0, model: model)
+                    Toggle("Inverter", isOn: Binding(get: { mask?.invert ?? false }, set: { value in
+                        model.updateSelectedClip { $0.mask?.invert = value }
+                    }))
+                }
+            }
+        }
+    }
+
+    private func binding(_ keyPath: WritableKeyPath<ClipMask, Double>) -> Binding<Double> {
+        Binding(get: { mask?[keyPath: keyPath] ?? 0 }, set: { value in
+            model.updateSelectedClip { $0.mask?[keyPath: keyPath] = value }
+        })
+    }
+
+    private func slider(_ title: String, _ keyPath: WritableKeyPath<ClipMask, Double>, _ range: ClosedRange<Double>) -> some View {
+        ValueSlider(title: title, value: binding(keyPath), range: range, format: percent, model: model)
+    }
+}
+
 // MARK: - Captions, stickers, voice-over
 
 private struct CaptionsPanel: View {
@@ -733,6 +830,99 @@ private struct CaptionsPanel: View {
     }
 }
 
+private struct SpeechPanel: View {
+    let model: EditorModel
+    @State private var text = ""
+    @State private var voiceID = TextToSpeech.defaultVoiceID
+    @State private var rate = 0.5
+
+    var body: some View {
+        PanelContainer(title: "Texto para fala", model: model) {
+            VStack(alignment: .leading, spacing: 14) {
+                Label("A voz é gerada no aparelho, sem rede.", systemImage: "lock.shield")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                TextField("O que deve ser falado", text: $text, axis: .vertical)
+                    .lineLimit(3 ... 6)
+                    .textFieldStyle(.roundedBorder)
+                Picker("Voz", selection: $voiceID) {
+                    ForEach(TextToSpeech.voices, id: \.identifier) { voice in
+                        Text("\(voice.name) (\(voice.language))").tag(Optional(voice.identifier))
+                    }
+                }
+                ValueSlider(title: "Velocidade", value: $rate, range: 0.2 ... 0.7, format: { String(format: "%.1fx", $0 / 0.5) }, neutral: 0.5, model: model)
+                Button {
+                    Task { await model.addSpeech(text, voiceID: voiceID, rate: Float(rate)) }
+                } label: {
+                    Label("Adicionar no cursor", systemImage: "waveform")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+            }
+        }
+    }
+}
+
+private struct VoiceEffectsPanel: View {
+    let model: EditorModel
+
+    var body: some View {
+        PanelContainer(title: "Voz e ruído", model: model) {
+            VStack(alignment: .leading, spacing: 12) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(VoiceEffect.allCases) { effect in
+                            ChoiceTile(title: effect.label, symbol: effect.symbol, isSelected: false) {
+                                Task { await model.applyVoiceEffect(effect) }
+                            }
+                        }
+                    }
+                }
+                Text("O efeito é aplicado ao áudio selecionado, no aparelho. Use Desfazer para voltar ao original.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+private struct BeatsPanel: View {
+    let model: EditorModel
+
+    private var beats: [Double] { model.selectedAudio?.timelineBeats ?? [] }
+
+    var body: some View {
+        PanelContainer(title: "Batidas", model: model) {
+            VStack(alignment: .leading, spacing: 12) {
+                Button {
+                    Task { await model.findBeats() }
+                } label: {
+                    Label(beats.isEmpty ? LocalizedStringKey("Marcar batidas") : LocalizedStringKey("Marcar de novo"), systemImage: "metronome")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                if !beats.isEmpty {
+                    Text("\(beats.count) batidas na faixa. Elas aparecem como marcas no áudio.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    Button {
+                        model.snapCutsToBeats()
+                    } label: {
+                        Label("Encaixar cortes nas batidas", systemImage: "scissors")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    Button("Apagar marcas", role: .destructive) { model.clearBeats() }
+                        .font(.footnote)
+                }
+                Text("Encaixar ajusta o fim de cada clipe da faixa principal para a batida mais próxima; o último clipe não muda.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
 private struct StickersPanel: View {
     let model: EditorModel
 
@@ -761,7 +951,7 @@ private struct VoiceoverPanel: View {
     var body: some View {
         PanelContainer(title: "Narração", model: model) {
             VStack(spacing: 18) {
-                Text(model.recorder.isRecording ? "Gravando a partir de \(timecode(model.time))" : "A gravação começa no cursor e a linha do tempo toca junto. Use fones para não captar o som do vídeo.")
+                Text(model.recorder.isRecording ? LocalizedStringKey("Gravando a partir de \(timecode(model.time))") : LocalizedStringKey("A gravação começa no cursor e a linha do tempo toca junto. Use fones para não captar o som do vídeo."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -803,7 +993,7 @@ private struct ExportPanel: View {
                 case .idle, .failed:
                     settings
                     if case .failed(let error) = exporter.phase {
-                        Label(error, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.orange)
+                        Label(LocalizedStringKey(error), systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.orange)
                     }
                     Button {
                         model.saveNow()
@@ -836,7 +1026,7 @@ private struct ExportPanel: View {
                             Button {
                                 Task { message = await exporter.saveToPhotos(url) ?? "Salvo na galeria." }
                             } label: {
-                                Label(exporter.savedToPhotos ? "Na galeria" : "Salvar na galeria", systemImage: "photo.on.rectangle")
+                                Label(exporter.savedToPhotos ? LocalizedStringKey("Na galeria") : LocalizedStringKey("Salvar na galeria"), systemImage: "photo.on.rectangle")
                             }
                             .buttonStyle(.borderedProminent)
                             .disabled(exporter.savedToPhotos)
@@ -851,7 +1041,7 @@ private struct ExportPanel: View {
                     .frame(maxWidth: .infinity)
                 }
                 if let message {
-                    Text(message).font(.footnote).foregroundStyle(.secondary)
+                    Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(.secondary)
                 }
             }
         }

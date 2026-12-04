@@ -34,6 +34,15 @@ struct EditorToolbar: View {
 
     @ViewBuilder
     private var tools: some View {
+        if model.multiSelect {
+            multiTools
+        } else {
+            singleTools
+        }
+    }
+
+    @ViewBuilder
+    private var singleTools: some View {
         switch model.selection {
         case nil:
             projectTools
@@ -52,12 +61,38 @@ struct EditorToolbar: View {
     }
 
     @ViewBuilder
+    private var multiTools: some View {
+        let none = model.picked.isEmpty
+        ToolButton(title: "Concluir", symbol: "checkmark.circle") { model.setMultiSelect(false) }
+        Text("\(model.picked.count) selecionado(s)")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .fixedSize()
+            .padding(.horizontal, 8)
+        Menu {
+            ForEach([0.5, 1, 1.5, 2, 3], id: \.self) { speed in
+                Button("\(speed.formatted())x") { model.setSpeedPicked(speed) }
+            }
+        } label: {
+            ToolLabel(title: "Velocidade", symbol: "speedometer")
+        }
+        .disabled(none)
+        ToolButton(title: "Silenciar", symbol: "speaker.slash", isEnabled: !none) { model.mutePicked(true) }
+        ToolButton(title: "Som", symbol: "speaker.wave.2", isEnabled: !none) { model.mutePicked(false) }
+        ToolButton(title: "Copiar visual", symbol: "paintbrush", isEnabled: model.picked.count > 1) { model.shareLookPicked() }
+        ToolButton(title: "Duplicar", symbol: "plus.square.on.square", isEnabled: !none) { model.duplicatePicked() }
+        ToolButton(title: "Excluir", symbol: "trash", isEnabled: !none) { model.deletePicked() }
+    }
+
+    @ViewBuilder
     private var projectTools: some View {
         let hasClips = !model.project.clips.isEmpty
+        ToolButton(title: "Selecionar", symbol: "checkmark.circle.badge.plus", isEnabled: !model.project.isEmpty) { model.setMultiSelect(true) }
         ToolButton(title: "Editar", symbol: "scissors", isEnabled: hasClips) { model.selectClipAtPlayhead() }
         Menu {
             Button { importMusic() } label: { Label("Música ou som dos Arquivos", systemImage: "music.note") }
             Button { model.panel = .voiceover } label: { Label("Gravar narração", systemImage: "mic") }
+            Button { model.panel = .speech } label: { Label("Texto para fala", systemImage: "text.bubble") }
         } label: {
             ToolLabel(title: "Áudio", symbol: "music.note")
         }
@@ -90,9 +125,13 @@ struct EditorToolbar: View {
         if !isMain {
             ToolButton(title: "Mistura", symbol: "square.stack.3d.down.forward", isOn: clip?.blend != .normal) { model.panel = .blend }
         }
+        ToolButton(title: "Máscara", symbol: "circle.dashed.inset.filled", isOn: clip?.mask != nil) { model.panel = .mask }
         ToolButton(title: "Chroma key", symbol: "person.crop.rectangle", isOn: clip?.chromaKey != nil) { model.panel = .chromaKey }
         ToolButton(title: "Remover fundo", symbol: "person.and.background.dotted", isOn: clip?.removeBackground == true) {
             model.updateSelectedClip { $0.removeBackground.toggle() }
+        }
+        ToolButton(title: "Estabilizar", symbol: "gyroscope", isOn: clip?.stabilization != nil, isEnabled: isVideo) {
+            Task { await model.toggleStabilization() }
         }
         ToolButton(title: "Congelar", symbol: "snowflake", isEnabled: isVideo) { Task { await model.freezeFrame() } }
         ToolButton(title: "Inverter", symbol: "backward.end.alt", isEnabled: isVideo) { Task { await model.reverseSelected() } }
@@ -123,6 +162,8 @@ struct EditorToolbar: View {
     private var audioTools: some View {
         ToolButton(title: "Volume", symbol: "speaker.wave.2") { model.panel = .volume }
         ToolButton(title: "Velocidade", symbol: "speedometer") { model.panel = .speed }
+        ToolButton(title: "Voz", symbol: "waveform.badge.mic") { model.panel = .voiceEffects }
+        ToolButton(title: "Batidas", symbol: "metronome", isOn: model.selectedAudio?.beats != nil) { model.panel = .beats }
         ToolButton(title: "Dividir", symbol: "scissors") { model.splitSelected() }
         ToolButton(title: "Duplicar", symbol: "plus.square.on.square") { model.duplicateSelected() }
         ToolButton(title: "Excluir", symbol: "trash") { model.deleteSelected() }
@@ -144,7 +185,7 @@ struct ToolLabel: View {
             Image(systemName: symbol)
                 .font(.system(size: 19))
                 .frame(height: 24)
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 10.5, weight: .medium))
                 .fixedSize()
         }
