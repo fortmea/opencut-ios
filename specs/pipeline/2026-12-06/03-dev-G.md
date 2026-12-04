@@ -38,7 +38,7 @@ non-contiguous selection; ungroup keeps nothing of the group's own look (toast t
 - Unit: 14 new (`app/OpenCutTests/CompoundTests.swift`): 8 model, 3 editor, 3 rendering; whole suite 241 tests in 43 suites passed
   (clone `squad-g`, `-derivedDataPath build-g`).
 - UI (`app/OpenCutUITests/CompoundClipTests.swift`): `testGroupThenUngroupWithUndo`, `testEnterEditInsideAndExit` pass.
-  A re-run of HelpTests, MultiSelectTests, RippleGapTests, ClipToolTests after the toolbar/help change: see the end of this file.
+  HelpTests, MultiSelectTests, RippleGapTests and ClipToolTests re-run after the toolbar/help change: all pass (41 cases).
 
 ## Device-only unknowns
 
