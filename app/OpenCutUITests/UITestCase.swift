@@ -1,7 +1,8 @@
 import XCTest
 
 /// Base class: launches the app on a generated project and offers helpers that read what the app
-/// reports through accessibility values ("key=value;key=value").
+/// reports through accessibility values ("key=value;key=value"). Those values are attached only
+/// under UI tests (`View.machineState`), never for VoiceOver users.
 @MainActor
 class UITestCase: XCTestCase {
     var app: XCUIApplication!
@@ -35,6 +36,8 @@ class UITestCase: XCTestCase {
     func reveal(_ title: String) -> XCUIElement {
         let button = tool(title)
         let bar = el("toolbar")
+        // Pinned tools (Excluir, Camada) sit beside the scrolling bar and are always reachable.
+        if ["Excluir", "Camada"].contains(title) { return button }
         func drag(by dx: CGFloat) {
             let from = bar.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
             from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: dx, dy: 0)), withVelocity: .slow, thenHoldForDuration: 0.2)
@@ -53,6 +56,16 @@ class UITestCase: XCTestCase {
         XCTAssertTrue(button.exists, "tool \(title) missing")
         XCTAssertTrue(button.isEnabled, "tool \(title) disabled")
         button.tap()
+    }
+
+    /// Picks an entry of the pinned "Camada" menu.
+    func tapLayer(_ title: String) {
+        let menu = tool("Camada")
+        XCTAssertTrue(menu.waitForExistence(timeout: 3), "layer menu missing")
+        menu.tap()
+        let item = app.buttons[title]
+        XCTAssertTrue(item.waitForExistence(timeout: 3), "\(title) missing")
+        item.tap()
     }
 
     func tile(_ title: String) -> XCUIElement { el("tile-\(title)") }

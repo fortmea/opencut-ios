@@ -23,6 +23,10 @@ Run: `xcodebuild test -project OpenCut.xcodeproj -scheme OpenCutUI -destination 
 | Audio | fade in/out handles on the timeline (one undo step, clamp, trim still works) | TimelineDragTests | covered |
 | Preview | tap select overlay/main clip, tap outside deselect | PreviewTests | covered |
 | Preview | drag, pinch, rotate, snap, one undo step, keyframes, play/pause | PreviewTests | covered |
+| Preview | tap on the selected item keeps it; open panel follows a new selection | PanelsLayoutTests | covered |
+| Panels | scrub bar moves the playhead; Transform sliders in two columns; Speed presets all on screen | PanelsLayoutTests | covered |
+| Tool bar | pinned Excluir/Camada, reason toast on disabled tool, empty-project add button | PanelsLayoutTests | covered |
+| iPad | panel as sidebar beside the timeline (run on an iPad simulator; skipped on iPhone) | PanelsLayoutTests | covered |
 | Clip tools | split, duplicate, delete, move back/forward, tool set per selection | ClipToolTests | covered |
 | Clip tools | speed presets/slider/curves, volume/mute, animation in/out, filters, adjust, effects | ClipToolTests | covered |
 | Clip tools | transform sliders, crop/rotate/flip, blend, chroma key, mask, remove background | ClipToolTests | covered |
@@ -45,9 +49,9 @@ Estimated coverage of distinct user interactions: ~85 % (about 90 of ~105 listed
 4. Text styling: every preset, colours, font size, alignment, stroke/glow/shadow sliders.
 5. Transitions: every kind and "apply to all"; transition on overlaps.
 6. Project library: import project package, share package, context menu rename, delete confirmation text.
-7. iPad: split layout, pointer/keyboard, rotation; landscape iPhone.
+7. iPad: pointer/keyboard, rotation; landscape iPhone (layout exists, no UI test yet).
 8. Interrupts: app background/foreground during playback and export; low storage; incoming call.
-9. Accessibility: VoiceOver labels on every tool, Dynamic Type XL, Reduce Motion.
+9. Accessibility: VoiceOver labels on every tool, Dynamic Type XL, Reduce Motion. (Machine state strings are now only attached under `-UITestScenario`: `View.machineState`.)
 10. Performance baselines (`measure`): scroll with 50 clips, preview rebuild time, export time 1080p/4K (device only).
 11. Localisation: run the whole suite once in English (`-AppleLanguages (en)`).
 12. Visual snapshots of rendered frames for filters, masks and blend modes (engine tests already cover pixels).

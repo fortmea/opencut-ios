@@ -43,10 +43,40 @@
     },
     "%lld batidas marcadas." : {
       "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld batida marcada."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld batidas marcadas."
+                }
+              }
+            }
+          }
+        },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld beats marked."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld beat marked."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld beats marked."
+                }
+              }
+            }
           }
         }
       }
@@ -63,40 +93,160 @@
     },
     "%lld corte(s) alinhados às batidas." : {
       "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld corte alinhado às batidas."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cortes alinhados às batidas."
+                }
+              }
+            }
+          }
+        },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld cut(s) aligned to the beats."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cut aligned to the beats."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cuts aligned to the beats."
+                }
+              }
+            }
           }
         }
       }
     },
     "%lld legendas criadas." : {
       "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld legenda criada."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld legendas criadas."
+                }
+              }
+            }
+          }
+        },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld captions created."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caption created."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld captions created."
+                }
+              }
+            }
           }
         }
       }
     },
     "%lld projeto(s) não puderam ser lidos." : {
       "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projeto não pôde ser lido."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projetos não puderam ser lidos."
+                }
+              }
+            }
+          }
+        },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld project(s) could not be read."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld project could not be read."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projects could not be read."
+                }
+              }
+            }
           }
         }
       }
     },
     "%lld selecionado(s)" : {
       "localizations" : {
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld selecionado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld selecionados"
+                }
+              }
+            }
+          }
+        },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld selected"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld selected"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld selected"
+                }
+              }
+            }
           }
         }
       }
@@ -4091,222 +4241,312 @@
         }
       }
     },
-    "Modelos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Templates"
+    "Modelos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Templates"
           }
         }
       }
     },
-    "Título": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Title"
+    "Título" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title"
           }
         }
       }
     },
-    "Neon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neon"
+    "Neon" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neon"
           }
         }
       }
     },
-    "Máquina de escrever": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Typewriter"
+    "Máquina de escrever" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typewriter"
           }
         }
       }
     },
-    "Faixa inferior": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lower third"
+    "Faixa inferior" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lower third"
           }
         }
       }
     },
-    "Impacto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impact"
+    "Impacto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impact"
           }
         }
       }
     },
-    "Saltitante": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bouncy"
+    "Saltitante" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bouncy"
           }
         }
       }
     },
-    "Salvar estilo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save style"
+    "Salvar estilo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save style"
           }
         }
       }
     },
-    "Excluir modelo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete template"
+    "Excluir modelo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete template"
           }
         }
       }
     },
-    "Destaque palavra por palavra": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Word-by-word highlight"
+    "Destaque palavra por palavra" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Word-by-word highlight"
           }
         }
       }
     },
-    "Seguir objeto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Follow object"
+    "Seguir objeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow object"
           }
         }
       }
     },
-    "Salvar como modelo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save as template"
+    "Salvar como modelo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save as template"
           }
         }
       }
     },
-    "Estilo “%@” salvo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Style “%@” saved."
+    "Estilo “%@” salvo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style “%@” saved."
           }
         }
       }
     },
-    "Modelo “%@” salvo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Template “%@” saved."
+    "Modelo “%@” salvo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Template “%@” saved."
           }
         }
       }
     },
-    "Seguindo o objeto no dispositivo…": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Following the object on the device…"
+    "Seguindo o objeto no dispositivo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Following the object on the device…"
           }
         }
       }
     },
-    "Nenhum objeto encontrado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No object found."
+    "Nenhum objeto encontrado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No object found."
           }
         }
       }
     },
-    "Objeto seguido: %lld keyframes criados.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Object followed: %lld keyframes created."
+    "Objeto seguido: %lld keyframes criados." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Object followed: %lld keyframes created."
           }
         }
       }
     },
-    "Não foi possível ler o vídeo para seguir o objeto.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not read the video to follow the object."
+    "Não foi possível ler o vídeo para seguir o objeto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read the video to follow the object."
           }
         }
       }
     },
-    "Posição %lld de %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Position %lld of %lld"
+    "Posição %lld de %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position %lld of %lld"
           }
         }
       }
     },
-    "Já está na camada mais alta.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Already on the top layer."
+    "Já está na camada mais alta." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already on the top layer."
           }
         }
       }
     },
-    "Já está na camada mais baixa.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Already on the bottom layer."
+    "Já está na camada mais baixa." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already on the bottom layer."
           }
         }
       }
     },
-    "Altura da linha do tempo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Timeline height"
+    "Altura da linha do tempo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timeline height"
+          }
+        }
+      }
+    },
+    "Adicionar mídia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add media"
+          }
+        }
+      }
+    },
+    "Adicione mídia primeiro." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add media first."
+          }
+        }
+      }
+    },
+    "Camada" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layer"
+          }
+        }
+      }
+    },
+    "Com um item selecionado, arraste a imagem para mover, pince para mudar o tamanho e gire com dois dedos. A imagem encaixa no centro e nos ângulos retos.\nToque na imagem para selecionar o item que está embaixo do dedo; tocar de novo no mesmo ponto escolhe o item que está atrás. Toque num lugar vazio para soltar a seleção.\nO losango cria um keyframe na posição do ponto de reprodução, para animar movimento, tamanho e opacidade.\nOs gestos só agem enquanto o ponto de reprodução está dentro do item selecionado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With an item selected, drag the picture to move it, pinch to resize and turn it with two fingers. It snaps to the centre and to right angles.\nTap the picture to select the item under your finger; tapping the same spot again picks the item behind it. Tap an empty spot to deselect.\nThe diamond adds a keyframe at the playhead, to animate position, size and opacity.\nGestures only act while the playhead is inside the selected item."
+          }
+        }
+      }
+    },
+    "Cursor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playhead"
+          }
+        }
+      }
+    },
+    "Nada copiado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing copied."
+          }
+        }
+      }
+    },
+    "Selecione dois ou mais itens." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select two or more items."
+          }
+        }
+      }
+    },
+    "Selecione itens primeiro." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select items first."
+          }
+        }
+      }
+    },
+    "Sobreposições, textos e stickers ficam em camadas acima da trilha principal. Quanto mais alta a camada, mais à frente ela aparece.\nSegure um bloco e arraste para cima ou para baixo para mudar de camada, ou use o menu Camada (fixo à direita da barra de ferramentas) para subir ou descer.\nItens que se sobrepõem no tempo nunca dividem a mesma camada." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overlays, texts and stickers sit on layers above the main track. The higher the layer, the closer to the front it is drawn.\nPress and drag a block up or down to change layer, or use the Layer menu (pinned at the right of the tool bar) to move up or down.\nItems that overlap in time never share a layer."
           }
         }
       }

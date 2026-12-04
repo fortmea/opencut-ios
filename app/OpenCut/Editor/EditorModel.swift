@@ -28,7 +28,8 @@ final class EditorModel {
             guard selection != oldValue else { return }
             // A gesture on the old selection can no longer finish (its handles are gone).
             endDanglingInteraction()
-            if panel != .export, panel != .canvas { panel = nil }
+            // Tool panels follow the new item when they can edit it; the others close.
+            if panel != .export, panel != .canvas, panel?.follows(selectionKind) != true { panel = nil }
         }
     }
     var panel: Panel?

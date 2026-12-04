@@ -109,15 +109,19 @@ private struct SpeedPanel: View {
                 // Logarithmic slider: 0.1x ... 10x.
                 Slider(value: Binding(get: { log10(speed) }, set: { model.setSpeed(pow(10, $0)) }), in: -1 ... 1,
                        onEditingChanged: { editing in editing ? model.beginInteraction() : model.endInteraction() })
-                HStack {
+                    .accessibilityIdentifier("slider-speed")
+                    .accessibilityLabel("Velocidade")
+                    .accessibilityValue(String(format: "%.2gx", speed))
+                // A grid, not a row: nine buttons do not fit side by side on a 375 pt screen.
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 62), spacing: 8)], spacing: 8) {
                     ForEach(presets, id: \.self) { value in
                         Button(String(format: "%.2gx", value)) { model.setSpeed(value) }
                             .font(.caption.weight(.semibold))
                             .buttonStyle(.bordered)
                             .tint(abs(value - speed) < 0.001 ? Theme.accent : .gray)
+                            .frame(minHeight: 44)
                     }
                 }
-                .frame(maxWidth: .infinity)
                 if model.selectedClip?.media.kind == .video {
                     Text("Curvas").font(.footnote).foregroundStyle(.secondary)
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -617,6 +621,7 @@ private struct BackgroundPanel: View {
 
 private struct TransformPanel: View {
     let model: EditorModel
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var state: MotionState { model.selectedMotion ?? MotionState(transform: .identity, opacity: 1) }
 
@@ -634,13 +639,16 @@ private struct TransformPanel: View {
                 Text("Arraste, aperte e gire direto na prévia. Para animar, mova o cursor até o ponto e toque em ◇ antes de abrir este painel.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                ValueSlider(title: "Posição X", value: binding(\.x), range: -1 ... 1, neutral: 0, model: model)
-                ValueSlider(title: "Posição Y", value: binding(\.y), range: -1 ... 1, neutral: 0, model: model)
-                ValueSlider(title: "Escala", value: binding(\.scale), range: 0.05 ... 5, format: percent, neutral: 1, model: model)
-                ValueSlider(title: "Rotação", value: binding(\.rotation), range: -180 ... 180, format: { "\(Int($0))°" }, neutral: 0, model: model)
-                ValueSlider(title: "Opacidade", value: Binding(get: { state.opacity }, set: { value in
-                    model.setSelectedMotion(transform: state.transform, opacity: value)
-                }), range: 0 ... 1, format: percent, neutral: 1, model: model)
+                // Two columns (one at accessibility text sizes) keep all five sliders in view.
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16, alignment: .top), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 8) {
+                    ValueSlider(title: "Posição X", value: binding(\.x), range: -1 ... 1, neutral: 0, model: model)
+                    ValueSlider(title: "Posição Y", value: binding(\.y), range: -1 ... 1, neutral: 0, model: model)
+                    ValueSlider(title: "Escala", value: binding(\.scale), range: 0.05 ... 5, format: percent, neutral: 1, model: model)
+                    ValueSlider(title: "Rotação", value: binding(\.rotation), range: -180 ... 180, format: { "\(Int($0))°" }, neutral: 0, model: model)
+                    ValueSlider(title: "Opacidade", value: Binding(get: { state.opacity }, set: { value in
+                        model.setSelectedMotion(transform: state.transform, opacity: value)
+                    }), range: 0 ... 1, format: percent, neutral: 1, model: model)
+                }
                 HStack {
                     Button {
                         model.toggleKeyframe()

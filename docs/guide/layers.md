@@ -19,7 +19,7 @@ Sobreposições, textos e stickers ficam em **camadas** acima da trilha principa
 - **Segure e arraste para cima ou para baixo** para mudar de camada.
 - Durante o arraste, a linha de destino é destacada, e uma barra no topo ou na base mostra que será criada uma camada nova ali. A linha certa vem da posição real do dedo, mesmo com linhas de alturas diferentes.
 - Se o item já é o único da camada mais alta (ou mais baixa), um aviso explica que não dá para ir além.
-- Ou use os botões **Camada acima** e **Camada abaixo** da barra de ferramentas.
+- Ou use o menu **Camada** (**Camada acima** / **Camada abaixo**), fixo à direita da barra de ferramentas ao lado de **Excluir**.
 - Itens que se sobrepõem no tempo nunca ficam na mesma camada: o app abre uma camada nova quando preciso.
 
 <video controls muted loop playsinline preload="metadata" src="{{ '/assets/video/layers.mp4' | relative_url }}" title="Mudar de camada arrastando"></video>

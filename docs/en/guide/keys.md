@@ -29,5 +29,12 @@ With a keyboard (iPad or a hardware keyboard on iPhone):
 
 **Drag and drop:** drag videos, photos or audio from the Files app onto the editor to add them to the main track.
 
+## iPad and landscape layout
+
+- On iPad the open tool's panel appears in a **sidebar** on the right, without covering the timeline; tapping another item with the panel open moves the panel to it.
+- On iPhone in landscape the preview is on the left and the timeline and tools on the right.
+- In the tool bar, **Delete** (and **Layer**) stay pinned at the right. A greyed-out tool explains why when you tap it.
+- Panels have a thin bar to move the playhead without closing the panel.
+- Tapping the same spot on the picture again picks the item behind it, to reach hidden items.
 
 </div>

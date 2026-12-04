@@ -223,10 +223,10 @@ final class TimelineTests: UITestCase {
     func testLayerButtonsChangeTheStackingOrder() {
         select("overlay-0")
         let before = number("overlay-0", "layer")
-        tapTool("Camada acima")
+        tapLayer("Camada acima")
         wait("not raised", until: { self.number("overlay-0", "layer") > before })
         let raised = number("overlay-0", "layer")
-        tapTool("Camada abaixo")
+        tapLayer("Camada abaixo")
         wait("not lowered", until: { self.number("overlay-0", "layer") < raised })
     }
 

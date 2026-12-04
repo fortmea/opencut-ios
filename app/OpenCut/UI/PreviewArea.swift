@@ -6,7 +6,10 @@ import UIKit
 /// (drag), resize it (pinch) and turn it (rotate) directly on the picture.
 struct PreviewArea: View {
     let model: EditorModel
+    /// Opens the media picker (the empty-project button).
+    var onAddMedia: () -> Void = {}
     @State private var gestureBase: MotionState?
+    @State private var lastTap: (point: CGPoint, date: Date)?
     @State private var guides: (vertical: Bool, horizontal: Bool) = (false, false)
 
     var body: some View {
@@ -31,7 +34,7 @@ struct PreviewArea: View {
             .frame(width: geometry.size.width, height: geometry.size.height)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("preview")
-            .accessibilityValue(previewSummary)
+            .machineState(previewSummary)
         }
         .padding(.vertical, 6)
         .clipped()
@@ -58,6 +61,17 @@ struct PreviewArea: View {
                 .font(.system(size: 40))
             Text("Adicione vídeos ou fotos pela linha do tempo")
                 .font(.footnote)
+                .multilineTextAlignment(.center)
+            Button(action: onAddMedia) {
+                Label("Adicionar mídia", systemImage: "plus")
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Capsule().fill(Theme.accent))
+                    .foregroundStyle(.white)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("empty-add-media")
         }
         .foregroundStyle(.secondary)
     }
@@ -120,32 +134,35 @@ struct PreviewArea: View {
 
     // MARK: Interaction
 
-    /// Taps select the top item under the finger; elsewhere they clear the selection or play.
+    /// Taps select the item under the finger (the selected one stays selected; tapping the same
+    /// spot again moves to the item behind); elsewhere they clear the selection or play.
     private func tap(at location: CGPoint, canvas: CGSize) {
         let time = model.time
-        let candidates = model.project.overlaysBackToFront().reversed()
-        for item in candidates where item.start <= time && time < item.end {
+        var hits: [Selection] = []
+        for item in model.project.overlaysBackToFront().reversed() where item.start <= time && time < item.end {
             let selection = Selection.overlay(item.id)
             let state = Motion.keyframed(item.visual, at: time - item.start)
-            if let frame = frame(of: selection, state: state, canvas: canvas) {
-                let rect = CGRect(x: frame.center.x - frame.size.width / 2, y: frame.center.y - frame.size.height / 2,
-                                  width: frame.size.width, height: frame.size.height)
-                if rect.insetBy(dx: -12, dy: -12).contains(location) {
-                    model.selection = selection
-                    return
-                }
-            }
+            if hit(location, selection: selection, state: state, canvas: canvas, slop: 12) { hits.append(selection) }
         }
-        if let clip = model.clipAtPlayhead, model.selection != .clip(clip.id),
-           let frame = frame(of: .clip(clip.id), state: Motion.keyframed(clip, at: time - (model.project.start(ofClip: clip.id) ?? 0)), canvas: canvas),
-           CGRect(x: frame.center.x - frame.size.width / 2, y: frame.center.y - frame.size.height / 2,
-                  width: frame.size.width, height: frame.size.height).contains(location) {
-            model.selection = .clip(clip.id)
+        if let clip = model.clipAtPlayhead,
+           hit(location, selection: .clip(clip.id), state: Motion.keyframed(clip, at: time - (model.project.start(ofClip: clip.id) ?? 0)),
+               canvas: canvas, slop: 0) {
+            hits.append(.clip(clip.id))
+        }
+        let repeated = lastTap.map { abs($0.point.x - location.x) < 8 && abs($0.point.y - location.y) < 8 && Date().timeIntervalSince($0.date) < 2 } ?? false
+        lastTap = (location, Date())
+        if let target = PreviewHit.pick(among: hits, current: model.selection, repeated: repeated) {
+            if model.selection != target { model.selection = target }
         } else if model.selection != nil {
             model.selection = nil
         } else {
             model.togglePlay()
         }
+    }
+
+    private func hit(_ point: CGPoint, selection: Selection, state: MotionState, canvas: CGSize, slop: CGFloat) -> Bool {
+        guard let frame = frame(of: selection, state: state, canvas: canvas) else { return false }
+        return PreviewHit.contains(point, center: frame.center, size: frame.size, degrees: frame.rotation.degrees, slop: slop)
     }
 
     private func resetGesture() {
