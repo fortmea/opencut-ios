@@ -17,6 +17,7 @@ Com um clipe selecionado, a barra de ferramentas mostra tudo o que dá para faze
 | Ferramenta | O que faz |
 |---|---|
 | Dividir | Corta o clipe no ponto de reprodução |
+| Cortar início / Cortar fim | Apaga o que vem antes / depois do ponto de reprodução (clipes, sobreposições, textos e áudio) |
 | Velocidade | 0,1x a 10x mantendo o tom, e curvas como Herói e Salto |
 | Volume | Volume e silenciar |
 | Animação | Entrada e saída |

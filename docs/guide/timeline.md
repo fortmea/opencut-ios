@@ -23,6 +23,10 @@ O ponto de reprodução fica sempre no centro. **Deslize** a linha do tempo para
 
 <video controls muted loop playsinline preload="metadata" src="{{ '/assets/video/timeline.mp4' | relative_url }}" title="Zoom, deslizar e marcadores"></video>
 
+### Ímã
+
+Ao mover ou aparar sobreposições, textos e áudio, a borda é atraída (cerca de 8 pontos na tela, em qualquer zoom) para o ponto de reprodução, o início da linha do tempo, marcadores, bordas de outros itens e batidas de música; uma linha rosa mostra onde encaixou e o aparelho vibra de leve. O botão **Ímã** liga e desliga isso (a escolha fica no aparelho, não no projeto).
+
 ### Marcadores
 
 O botão **Marcador** põe uma bandeira na régua no ponto de reprodução (toque de novo no mesmo lugar para remover). Quando há marcadores, aparecem **Marcador anterior** e **Próximo marcador** para pular entre eles. Marcadores entram no desfazer e são salvos com o projeto.

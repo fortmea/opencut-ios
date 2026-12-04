@@ -23,6 +23,10 @@ The playhead always stays in the centre. **Swipe** the timeline to move the time
 
 <video controls muted loop playsinline preload="metadata" src="{{ '/assets/video/timeline.mp4' | relative_url }}" title="Zoom, scroll and markers"></video>
 
+### Snap
+
+When you move or trim overlays, texts and audio, the edge is pulled (about 8 points on screen, at any zoom) to the playhead, the start of the timeline, markers, the edges of other items and music beats; a line shows where it snapped and the device gives a light tap. The **Snap** button turns this on and off (the choice is stored on the device, not in the project).
+
 ### Markers
 
 The **Marker** button puts a flag on the ruler at the playhead (tap again at the same spot to remove it). When there are markers, **Previous marker** and **Next marker** appear to jump between them. Markers are part of undo and are saved with the project.

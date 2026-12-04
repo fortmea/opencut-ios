@@ -243,4 +243,64 @@ final class TimelineTests: UITestCase {
         seek(to: 9)
         XCTAssertTrue(el("add-media").exists)
     }
+
+    // MARK: Snapping
+
+    /// The sticker (`overlay-2`) starts at 4 s; the main clips meet at 3 s. At 60 pt/s the drag moves the
+    /// block about 8 pt less than the finger (long-press slop), so -63 pt leaves its start near 3.07 s
+    /// (4 pt after the boundary): inside the 8 pt snap distance, and clearly not 3.0 without snapping.
+    func testOverlayMoveSnapsToClipBoundary() {
+        select("overlay-2")
+        dragBlock("overlay-2", dx: -63)
+        wait("overlay did not move", until: { self.number("overlay-2", "start") < 3.5 })
+        XCTAssertEqual(number("overlay-2", "start"), 3.0, accuracy: 0.0005, "start must land exactly on the clip boundary")
+        el("undo").tap()
+        wait("undo did not revert the move in one step", until: { abs(self.number("overlay-2", "start") - 4) < 0.0005 })
+    }
+
+    func testAudioMoveSnapsToPlayhead() {
+        select("audio-0")
+        seek(to: 2.0)
+        let playhead = time
+        dragBlock("audio-0", dx: 123)
+        wait("audio did not move", until: { self.number("audio-0", "start") > 1 })
+        XCTAssertEqual(number("audio-0", "start"), playhead, accuracy: 0.0005)
+        el("undo").tap()
+        wait("undo did not revert the move in one step", until: { self.number("audio-0", "start") < 0.0005 })
+    }
+
+    /// A marker at 2.5 s; the clip overlay (1 s to 3 s) is trimmed at its end by 27 pt (0.45 s) to 2.55 s.
+    func testOverlayTrimSnapsToMarker() {
+        seek(to: 2.5)
+        tapTool("Marcador")
+        wait("marker not added", until: { Int(self.number("timeline", "markers")) == 1 })
+        select("overlay-0")
+        trim("trim-trailing", by: -27)
+        wait("overlay was not trimmed", until: { self.number("overlay-0", "dur") < 1.9 })
+        XCTAssertEqual(number("overlay-0", "start") + number("overlay-0", "dur"), 2.5, accuracy: 0.0015)
+        el("undo").tap()
+        wait("undo did not revert the trim in one step", until: { abs(self.number("overlay-0", "dur") - 2) < 0.0005 })
+    }
+
+    func testSnapOffDoesNotSnap() {
+        app.terminate()
+        launch("basic", arguments: ["-snapEnabled", "NO"])
+        select("overlay-2")
+        dragBlock("overlay-2", dx: -63)
+        wait("overlay did not move", until: { self.number("overlay-2", "start") < 3.5 })
+        let start = number("overlay-2", "start")
+        XCTAssertGreaterThan(abs(start - 3.0), 0.02, "with snapping off the start stays where the finger left it (\(start))")
+        XCTAssertEqual(start, 3.07, accuracy: 0.1)
+    }
+
+    func testSnapToolTogglesTheSetting() {
+        select("overlay-2")
+        let tool = reveal("Ímã")
+        XCTAssertTrue(tool.exists, "the snap tool is missing from the overlay toolbar")
+        tool.tap()
+        dragBlock("overlay-2", dx: -63)
+        wait("overlay did not move", until: { self.number("overlay-2", "start") < 3.5 })
+        XCTAssertGreaterThan(abs(number("overlay-2", "start") - 3.0), 0.02, "snapping was switched off by the tool")
+        reveal("Ímã").tap() // switch it back on: the setting lives in UserDefaults and must not leak
+    }
 }

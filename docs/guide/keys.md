@@ -21,6 +21,7 @@ Com teclado (iPad ou teclado físico no iPhone):
 | <kbd>⌘C</kbd> <kbd>⌘X</kbd> <kbd>⌘V</kbd> | Copiar, recortar, colar |
 | <kbd>⌘D</kbd> | Duplicar |
 | <kbd>⌘B</kbd> | Dividir no ponto de reprodução |
+| <kbd>⌘[</kbd> <kbd>⌘]</kbd> | Cortar início / fim no ponto de reprodução |
 | <kbd>⌘M</kbd> | Marcador |
 | <kbd>Delete</kbd> | Excluir |
 | <kbd>←</kbd> <kbd>→</kbd> | Um quadro |

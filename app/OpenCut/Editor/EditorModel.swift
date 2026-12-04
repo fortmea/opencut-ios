@@ -39,7 +39,7 @@ final class EditorModel {
     var pixelsPerSecond: Double = 60
     /// Whether moving and trimming on the timeline snaps to edges, markers and the playhead. A user
     /// setting (UserDefaults), not part of the project.
-    var snapEnabled: Bool = (UserDefaults.standard.object(forKey: EditorModel.snapKey) as? Bool) ?? true {
+    var snapEnabled: Bool = UserDefaults.standard.object(forKey: EditorModel.snapKey) == nil ? true : UserDefaults.standard.bool(forKey: EditorModel.snapKey) {
         didSet {
             UserDefaults.standard.set(snapEnabled, forKey: Self.snapKey)
             if !snapEnabled { snapGuide = nil }

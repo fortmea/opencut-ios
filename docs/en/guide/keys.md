@@ -21,6 +21,7 @@ With a keyboard (iPad or a hardware keyboard on iPhone):
 | <kbd>⌘C</kbd> <kbd>⌘X</kbd> <kbd>⌘V</kbd> | Copy, cut, paste |
 | <kbd>⌘D</kbd> | Duplicate |
 | <kbd>⌘B</kbd> | Split at the playhead |
+| <kbd>⌘[</kbd> <kbd>⌘]</kbd> | Trim start / end at the playhead |
 | <kbd>⌘M</kbd> | Marker |
 | <kbd>Delete</kbd> | Delete |
 | <kbd>←</kbd> <kbd>→</kbd> | One frame |

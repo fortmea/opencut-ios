@@ -17,6 +17,7 @@ With a clip selected, the tool bar shows everything you can do with it.
 | Tool | What it does |
 |---|---|
 | Split | Cuts the clip at the playhead |
+| Trim start / Trim end | Removes what comes before / after the playhead (clips, overlays, texts and audio) |
 | Speed | 0.1x to 10x keeping the pitch, and curves such as Hero and Jump |
 | Volume | Volume and mute |
 | Animation | In and out |

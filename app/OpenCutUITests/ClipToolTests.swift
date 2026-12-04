@@ -17,6 +17,48 @@ final class ClipToolTests: UITestCase {
         XCTAssertEqual(number("clip-0", "dur"), 1.5, accuracy: 0.15)
     }
 
+    func testCutStartAtPlayhead() {
+        select("clip-0") // the playhead goes to the middle of the 3 s clip
+        let before = number("clip-0", "dur")
+        tapTool("Cortar início")
+        wait("duration did not halve", until: { abs(self.number("clip-0", "dur") - before / 2) < 0.02 })
+        XCTAssertEqual(clipCount, 3)
+        XCTAssertEqual(number("clip-0", "start"), 0, accuracy: 0.001)
+        XCTAssertEqual(number("clip-0", "src"), before / 2, accuracy: 0.02, "the in point moved to the playhead")
+        XCTAssertEqual(number("clip-1", "start"), before / 2, accuracy: 0.02, "later clips close the gap")
+        el("undo").tap()
+        wait("undo did not restore the clip", until: { abs(self.number("clip-0", "dur") - before) < 0.001 })
+    }
+
+    func testCutEndAtPlayhead() {
+        select("clip-0")
+        let before = number("clip-0", "dur")
+        tapTool("Cortar fim")
+        wait("duration did not halve", until: { abs(self.number("clip-0", "dur") - before / 2) < 0.02 })
+        XCTAssertEqual(number("clip-0", "src"), 0, accuracy: 0.001)
+        el("undo").tap()
+        wait("undo did not restore the clip", until: { abs(self.number("clip-0", "dur") - before) < 0.001 })
+    }
+
+    func testCutOutsideTheClipChangesNothing() {
+        select("clip-0")
+        seek(to: 5) // inside clip 1
+        tapTool("Cortar início")
+        XCTAssertEqual(number("clip-0", "dur"), 3, accuracy: 0.001)
+    }
+
+    func testCutToolsAvailableForOverlayAndAudio() {
+        for id in ["overlay-0", "overlay-1", "audio-0"] {
+            select(id)
+            XCTAssertTrue(reveal("Cortar início").exists, "Cortar início missing for \(id)")
+            XCTAssertTrue(reveal("Cortar fim").exists, "Cortar fim missing for \(id)")
+        }
+        // And they act: the music starts at 0 and lasts 9 s, the playhead is at 4.5 s.
+        tapTool("Cortar início")
+        wait("audio start did not move", until: { abs(self.number("audio-0", "start") - 4.5) < 0.02 })
+        XCTAssertEqual(number("audio-0", "dur"), 4.5, accuracy: 0.02)
+    }
+
     func testSplitOutsideTheClipTellsTheUser() {
         select("clip-0")
         seek(to: 5) // inside clip 1, not the selected clip 0
