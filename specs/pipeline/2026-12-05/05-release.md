@@ -1,7 +1,8 @@
 # 05 Release (cycle 2026-12-05)
 
-Merged `integration-2026-12-05` into `main` and pushed with the `fortmea` GitHub account. No version tag was created:
-tagging (`v*` publishes a release from CI) is left to the owner after the device batch.
+Merged `integration-2026-12-05` into `main` and pushed with the `fortmea` GitHub account. Released as **v0.4.0** at the owner's request: unsigned
+Release IPA built locally (1.7 MB, no signature/profile/extensions, warnings-free), Release workflow disabled while
+creating the tag and GitHub release, re-enabled afterwards (same procedure as 0.3.0). CI on d054b55 passed (test + ipa).
 
 Docs: guide text and in-app help updated by each squad; screenshots and videos regenerated with `scripts/docs-media.sh`.
 
