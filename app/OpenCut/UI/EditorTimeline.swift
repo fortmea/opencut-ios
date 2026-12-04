@@ -18,11 +18,20 @@ final class TimelineDragSession {
     var seenBadge = false
     var seenMarker = false
 
+    /// A pinch is zooming the timeline. A hold-to-drag on a block must not start under it.
+    @ObservationIgnored var pinching = false
+    /// Selection before the current hold selected its block; a pinch that follows puts it back.
+    @ObservationIgnored var holdOrigin: Selection?
+    /// A pinch took over a hold that had already started: the block's drag must end without an edit.
+    @ObservationIgnored var holdCancelled = false
+
     @ObservationIgnored var fingerX: Double = 0
     @ObservationIgnored var viewport: CGRect = .zero
     @ObservationIgnored var offset: Double = 0
 
-    func begin(offset: Double) {
+    func begin(offset: Double, previousSelection: Selection?) {
+        holdOrigin = previousSelection
+        holdCancelled = false
         active = true
         scrollExtra = 0
         self.offset = offset
@@ -48,6 +57,21 @@ final class TimelineDragSession {
     func show(insertion time: Double?) {
         insertion = time
         if time != nil { seenMarker = true }
+    }
+
+    /// Two fingers are zooming. If a hold on a block had already begun (two fingers resting on a block for
+    /// the long-press time), the hold is cancelled and the selection it made is undone.
+    func pinchBegan(model: EditorModel) {
+        pinching = true
+        guard active else { return }
+        holdCancelled = true
+        model.selection = holdOrigin
+    }
+
+    /// True once (and resets) when a pinch cancelled the hold that is now ending.
+    func takeCancelled() -> Bool {
+        defer { holdCancelled = false }
+        return holdCancelled
     }
 
     func end() {
@@ -79,6 +103,9 @@ struct EditorTimeline: View {
     static let rowSpacing: CGFloat = 5
     /// How far a trim handle sticks out of its block.
     static let handleOverhang: CGFloat = 14
+    /// Room left of time 0 inside the vertically scrolling zones, so a leading trim handle (44 pt wide, centred
+    /// 7 pt outside its block) is not clipped.
+    static let zoneSlack: CGFloat = 30
     /// Room reserved around the zones: ruler (18) + gap (6) + bottom padding (10).
     private static let chrome: CGFloat = 34
 
@@ -173,10 +200,16 @@ struct EditorTimeline: View {
             .simultaneousGesture(
                 MagnifyGesture()
                     .onChanged { value in
-                        if zoomBase == nil { zoomBase = model.pixelsPerSecond }
+                        if zoomBase == nil {
+                            zoomBase = model.pixelsPerSecond
+                            session.pinchBegan(model: model)
+                        }
                         model.pixelsPerSecond = Motion.clamp((zoomBase ?? 60) * value.magnification, 8, 600)
                     }
-                    .onEnded { _ in zoomBase = nil }
+                    .onEnded { _ in
+                        zoomBase = nil
+                        session.pinching = false
+                    }
             )
             .onAppear { position.scrollTo(x: model.time * pps) }
         }
@@ -308,11 +341,15 @@ struct EditorTimeline: View {
         let inner = content()
         return ScrollViewReader { proxy in
             ScrollView(.vertical, showsIndicators: false) {
-                inner
+                // A vertical scroll view clips what sticks out of it. The leading trim handle of a block at
+                // time 0 sticks out to the left, so the zone gets room there: content moves right by
+                // `zoneSlack` and the scroll view grows left by the same amount (net layout unchanged).
+                inner.padding(.leading, Self.zoneSlack)
             }
             .defaultScrollAnchor(anchor.y == 1 ? .bottom : .top)
             .scrollBounceBehavior(.basedOnSize)
             .frame(height: height)
+            .padding(.leading, -Self.zoneSlack)
             .onChange(of: target) { _, id in
                 guard let id else { return }
                 withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(id) }
@@ -539,17 +576,26 @@ private struct ClipBlock: View {
             .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
             .onChanged { value in
                 if case .second(true, let drag) = value {
-                    if !moving {
+                    if !moving, !session.pinching {
                         moving = true
+                        let before = model.selection
                         model.selection = .clip(clip.id)
-                        session.begin(offset: model.time * model.pixelsPerSecond)
+                        session.begin(offset: model.time * model.pixelsPerSecond, previousSelection: before)
                     }
+                    guard moving, !session.holdCancelled else { return }
                     lastDX = drag?.translation.width ?? 0
                     if let drag { session.update(fingerX: Double(drag.location.x)) }
                     follow()
                 }
             }
             .onEnded { _ in
+                if session.takeCancelled() {
+                    moving = false
+                    moveOffset = 0
+                    lastDX = 0
+                    session.end()
+                    return
+                }
                 let target = currentTarget()
                 moving = false
                 moveOffset = 0
@@ -783,12 +829,14 @@ private struct OverlayBlock: View {
             .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
             .onChanged { value in
                 if case .second(true, let drag) = value {
-                    if !moving {
+                    if !moving, !session.pinching {
                         moving = true
+                        let before = model.selection
                         model.selection = .overlay(item.id)
                         candidates = model.snapCandidates(excluding: item.id)
-                        session.begin(offset: model.time * model.pixelsPerSecond)
+                        session.begin(offset: model.time * model.pixelsPerSecond, previousSelection: before)
                     }
+                    guard moving, !session.holdCancelled else { return }
                     lastDX = drag?.translation.width ?? 0
                     liftOffset = drag?.translation.height ?? 0
                     if let drag { session.update(fingerX: Double(drag.location.x)) }
@@ -796,6 +844,16 @@ private struct OverlayBlock: View {
                 }
             }
             .onEnded { _ in
+                if session.takeCancelled() {
+                    moving = false
+                    moveOffset = 0
+                    liftOffset = 0
+                    lastDX = 0
+                    moveStart = nil
+                    model.snapGuide = nil
+                    session.end()
+                    return
+                }
                 let newStart = max(0, moveStart ?? item.start)
                 let drop = currentDrop()
                 moveStart = nil
@@ -972,18 +1030,29 @@ private struct AudioBlock: View {
             .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .global))
             .onChanged { value in
                 if case .second(true, let drag) = value {
-                    if !moving {
+                    if !moving, !session.pinching {
                         moving = true
+                        let before = model.selection
                         model.selection = .audio(item.id)
                         candidates = model.snapCandidates(excluding: item.id)
-                        session.begin(offset: model.time * model.pixelsPerSecond)
+                        session.begin(offset: model.time * model.pixelsPerSecond, previousSelection: before)
                     }
+                    guard moving, !session.holdCancelled else { return }
                     lastDX = drag?.translation.width ?? 0
                     if let drag { session.update(fingerX: Double(drag.location.x)) }
                     follow()
                 }
             }
             .onEnded { _ in
+                if session.takeCancelled() {
+                    moving = false
+                    moveOffset = 0
+                    lastDX = 0
+                    moveStart = nil
+                    model.snapGuide = nil
+                    session.end()
+                    return
+                }
                 let newStart = max(0, moveStart ?? item.start)
                 moveStart = nil
                 model.snapGuide = nil
@@ -1009,9 +1078,9 @@ private struct AudioBlock: View {
     private func fadeHandles(width: CGFloat) -> some View {
         ZStack(alignment: .topLeading) {
             FadeHandle(edge: .leading, height: height, label: "Aparecer gradualmente", identifier: "fade-in-handle",
-                       x: FadeHandle.rail + item.fadeIn * pps) { phase, delta in fade(.leading, phase, delta) }
+                       x: TimelineLayout.fadeHandleOffset(fade: item.fadeIn, pps: pps, blockWidth: width)) { phase, delta in fade(.leading, phase, delta) }
             FadeHandle(edge: .trailing, height: height, label: "Sumir gradualmente", identifier: "fade-out-handle",
-                       x: width - FadeHandle.rail - item.fadeOut * pps) { phase, delta in fade(.trailing, phase, delta) }
+                       x: width - TimelineLayout.fadeHandleOffset(fade: item.fadeOut, pps: pps, blockWidth: width)) { phase, delta in fade(.trailing, phase, delta) }
         }
         .frame(width: width, height: height, alignment: .topLeading)
     }
@@ -1100,12 +1169,12 @@ private struct FadeShape: Shape {
     }
 }
 
-/// A round handle on the top edge of a selected audio block. It sits `rail` points in from the block
-/// edge (past the trim handle's touch area) and moves with the fade length, so the two never compete.
+/// A round handle on the top edge of a selected audio block. It sits at the end of the drawn fade wedge;
+/// a short fade keeps it `fadeHandleMinimumOffset` in from the block edge (past the trim handle's touch
+/// area, which has 15 pt inside the block), so a touch near the edge always trims and never fades.
 private struct FadeHandle: View {
-    static let rail: Double = 62
     /// Both handles and their travel need this much room.
-    static let minimumBlockWidth: Double = 200
+    static let minimumBlockWidth: Double = 140
 
     let edge: TrimHandles.Edge
     let height: CGFloat
@@ -1123,7 +1192,7 @@ private struct FadeHandle: View {
             .overlay(Circle().stroke(Theme.accent, lineWidth: 2))
             .frame(width: 12, height: 12)
             .padding(.top, 7)
-            .frame(width: 36, height: max(height, 44), alignment: .top)
+            .frame(width: 30, height: max(height, 44), alignment: .top)
             .contentShape(Rectangle())
             .accessibilityElement()
             .accessibilityLabel(label)
@@ -1142,7 +1211,7 @@ private struct FadeHandle: View {
             )
             .onChange(of: dragging) { _, now in if !now { finish() } }
             .onDisappear { finish() }
-            .offset(x: x - 18, y: (height - max(height, 44)) / 2)
+            .offset(x: x - 15, y: (height - max(height, 44)) / 2)
     }
 
     private func finish() {

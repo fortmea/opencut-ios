@@ -116,4 +116,15 @@ enum TimelineLayout {
         let room = max(0, duration - max(0, other))
         return min(max(0, value), min(maximumFade, room))
     }
+
+    /// Where the fade handle's centre sits, in points from its block edge: at the end of the drawn fade
+    /// wedge, but never closer than `minimumOffset` (the trim handle's touch area ends 15 pt inside the
+    /// edge and the fade handle's own touch area is 30 wide) and never past the middle of the block.
+    static func fadeHandleOffset(fade: Double, pps: Double, blockWidth: Double) -> Double {
+        let wedge = max(0, fade) * pps
+        return min(max(wedge, fadeHandleMinimumOffset), max(fadeHandleMinimumOffset, blockWidth / 2))
+    }
+
+    /// Half the handle's 30 pt touch area plus the 15 pt the trim handle reaches into the block.
+    static let fadeHandleMinimumOffset = 30.0
 }

@@ -81,3 +81,4 @@ Not done: compound clips; device-only checks (`specs/pipeline/2026-12-05/03-dev-
 - 039 Compound clips (squad G); 040 Interface polish (squad H).
 - 041 Engine polish: ducking trigger (Narração / Todo o som), Seguir objeto by tap with progress, cancel and speed
   curves, LUT thumbnail, delete and pasted LUT across projects (`specs/041-engine-polish/spec.md`).
+- 040 [Interface polish](040-interface-polish/spec.md): Rótulos curtos nas ferramentas (sem sobreposição em inglês), pinça não seleciona clipe, alça de início do áudio recortável, alça de fade no fim da cunha, paisagem no iPhone testada.; built, host + UI tests.

@@ -44,6 +44,27 @@ extension EnvironmentValues {
     }
 }
 
+/// Short labels for tools whose full name is too long for a tool bar tile (English mostly). The full name
+/// stays the accessibility label, the menu text and the test identifier.
+enum ToolTitle {
+    /// Widest a label may be, in points, at the base type size (tiles are 54 pt wide and grow with the text).
+    static let maximumLabelWidth: Double = 70
+    static let labelFontSize: Double = 10.5
+
+    private static let short: [String: String] = [
+        "Cortar início": "Cortar início·curto",
+        "Cortar fim": "Cortar fim·curto",
+        "Excluir e fechar espaço": "Excluir e fechar espaço·curto",
+        "Remover fundo": "Remover fundo·curto",
+        "Marcador anterior": "Marcador anterior·curto",
+        "Próximo marcador": "Próximo marcador·curto",
+        "Extrair áudio": "Extrair áudio·curto"
+    ]
+
+    /// The localisation key of the label drawn in the tile for the tool called `title`.
+    static func labelKey(for title: String) -> String { short[title] ?? title }
+}
+
 /// The look of a tool button: icon over a short label. Sizes follow Dynamic Type.
 struct ToolLabel: View {
     let title: String
@@ -59,7 +80,7 @@ struct ToolLabel: View {
             Image(systemName: symbol)
                 .font(.system(size: iconSize))
                 .frame(height: iconHeight)
-            Text(LocalizedStringKey(title))
+            Text(LocalizedStringKey(ToolTitle.labelKey(for: title)))
                 .font(.system(size: labelSize, weight: .medium))
                 .lineLimit(1)
                 .fixedSize()
@@ -94,6 +115,7 @@ struct ToolButton: View {
                 Color.clear.contentShape(Rectangle()).onTapGesture { showToast(reason) }.accessibilityHidden(true)
             }
         }
+        .accessibilityLabel(Text(LocalizedStringKey(title)))
         .accessibilityIdentifier("tool-\(title)")
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }

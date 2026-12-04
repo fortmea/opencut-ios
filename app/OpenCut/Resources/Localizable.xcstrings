@@ -981,12 +981,44 @@
         }
       }
     },
+    "Cortar fim·curto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trim end"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cortar fim"
+          }
+        }
+      }
+    },
     "Cortar início" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trim start to playhead"
+          }
+        }
+      }
+    },
+    "Cortar início·curto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trim start"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cortar início"
           }
         }
       }
@@ -1691,6 +1723,22 @@
         }
       }
     },
+    "Extrair áudio·curto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extract"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extrair áudio"
+          }
+        }
+      }
+    },
     "Fala" : {
       "localizations" : {
         "en" : {
@@ -2187,6 +2235,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Previous marker"
+          }
+        }
+      }
+    },
+    "Marcador anterior·curto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anterior"
           }
         }
       }
@@ -3001,6 +3065,22 @@
         }
       }
     },
+    "Próximo marcador·curto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Próximo"
+          }
+        }
+      }
+    },
     "Pular" : {
       "localizations" : {
         "en" : {
@@ -3197,6 +3277,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove background"
+          }
+        }
+      }
+    },
+    "Remover fundo·curto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove BG"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem fundo"
           }
         }
       }
@@ -3937,6 +4033,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete and close gap"
+          }
+        }
+      }
+    },
+    "Excluir e fechar espaço·curto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close gap"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar vão"
           }
         }
       }
