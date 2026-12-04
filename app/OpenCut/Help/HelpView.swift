@@ -19,14 +19,7 @@ struct HelpView: View {
                 }
                 ForEach(HelpContent.topics) { topic in
                     NavigationLink {
-                        ScrollView {
-                            Text(LocalizedStringKey(topic.body))
-                                .font(.body)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(20)
-                        }
-                        .navigationTitle(LocalizedStringKey(topic.title))
-                        .navigationBarTitleDisplayMode(.inline)
+                        HelpTopicView(topic: topic)
                     } label: {
                         Label(LocalizedStringKey(topic.title), systemImage: topic.symbol)
                     }
@@ -42,6 +35,47 @@ struct HelpView: View {
                 }
             }
         }
+    }
+}
+
+/// One topic: a header, then one card per paragraph (the body is localised as a whole, split after translation).
+struct HelpTopicView: View {
+    let topic: HelpTopic
+
+    private var paragraphs: [String] {
+        String(localized: String.LocalizationValue(topic.body))
+            .split(separator: "\n", omittingEmptySubsequences: true)
+            .map(String.init)
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 14) {
+                    Image(systemName: topic.symbol)
+                        .font(.title2)
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: 48, height: 48)
+                        .background(Circle().fill(Theme.raised))
+                    Text(LocalizedStringKey(topic.title))
+                        .font(.title2.weight(.bold))
+                }
+                .padding(.bottom, 4)
+                ForEach(Array(paragraphs.enumerated()), id: \.offset) { _, paragraph in
+                    Text(paragraph)
+                        .font(.callout)
+                        .lineSpacing(4)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.raised))
+                }
+            }
+            .padding(20)
+            .frame(maxWidth: 640)
+            .frame(maxWidth: .infinity)
+        }
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

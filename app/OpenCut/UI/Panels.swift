@@ -983,7 +983,6 @@ private struct VoiceoverPanel: View {
 
 private struct ExportPanel: View {
     let model: EditorModel
-    @State private var message: String?
 
     private var exporter: Exporter { model.exporter }
 
@@ -1034,28 +1033,24 @@ private struct ExportPanel: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
-                        HStack {
-                            if url.pathExtension != "m4a" {
-                            Button {
-                                Task { message = await exporter.saveToPhotos(url) ?? "Salvo na galeria." }
-                            } label: {
-                                Label(exporter.savedToPhotos ? LocalizedStringKey("Na galeria") : LocalizedStringKey("Salvar na galeria"), systemImage: "photo.on.rectangle")
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .disabled(exporter.savedToPhotos)
-                            }
-                            ShareLink(item: url) {
-                                Label("Compartilhar", systemImage: "square.and.arrow.up")
-                            }
-                            .buttonStyle(.bordered)
+                        ShareLink(item: url) {
+                            Label(url.pathExtension == "m4a" ? LocalizedStringKey("Compartilhar") : LocalizedStringKey("Salvar na galeria ou compartilhar"),
+                                  systemImage: "square.and.arrow.up")
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 6)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("export-share")
+                        if url.pathExtension != "m4a" {
+                            Text("Na folha que abrir, escolha “Salvar Vídeo” para colocar na galeria.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
                         }
                         Button("Exportar de novo") { exporter.reset() }
                             .font(.footnote)
                     }
                     .frame(maxWidth: .infinity)
-                }
-                if let message {
-                    Text(LocalizedStringKey(message)).font(.footnote).foregroundStyle(.secondary)
                 }
             }
         }

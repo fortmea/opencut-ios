@@ -1991,6 +1991,16 @@
         }
       }
     },
+    "Na folha que abrir, escolha “Salvar Vídeo” para colocar na galeria.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the sheet that opens, choose “Save Video” to put it in your library."
+          }
+        }
+      }
+    },
     "Na galeria": {
       "localizations": {
         "en": {
@@ -2787,6 +2797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save to gallery"
+          }
+        }
+      }
+    },
+    "Salvar na galeria ou compartilhar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to library or share"
           }
         }
       }

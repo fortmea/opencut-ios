@@ -1,6 +1,5 @@
 import AVFoundation
 import Observation
-import Photos
 
 /// Exports the project to a movie file with the same composition the preview plays.
 @MainActor
@@ -15,7 +14,6 @@ final class Exporter {
     }
 
     private(set) var phase: Phase = .idle
-    private(set) var savedToPhotos = false
     @ObservationIgnored private var session: AVAssetExportSession?
     @ObservationIgnored private var task: Task<Void, Never>?
 
@@ -36,7 +34,6 @@ final class Exporter {
 
     func start(_ project: Project, audioOnly: Bool = false) {
         guard !isRunning else { return }
-        savedToPhotos = false
         phase = .preparing
         task = Task { await run(project, audioOnly: audioOnly) }
     }
@@ -92,23 +89,6 @@ final class Exporter {
             }
         }
         session = nil
-    }
-
-    /// Saves a finished export to the photo library (add-only permission).
-    func saveToPhotos(_ url: URL) async -> String? {
-        let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
-        guard status == .authorized || status == .limited else {
-            return "Sem permissão para salvar na galeria. Ative em Ajustes > OpenCut > Fotos."
-        }
-        do {
-            try await PHPhotoLibrary.shared().performChanges {
-                _ = PHAssetCreationRequest.creationRequestForAssetFromVideo(atFileURL: url)
-            }
-            savedToPhotos = true
-            return nil
-        } catch {
-            return error.localizedDescription
-        }
     }
 
     static func fileName(for project: Project, audioOnly: Bool = false) -> String {
