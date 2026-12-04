@@ -18,6 +18,8 @@ Toque em **Novo projeto** e escolha vídeos e fotos da galeria, ou use **Vazio**
 
 Tudo é salvo automaticamente no aparelho. O botão **Continuar** abre o último projeto editado. Segurando um projeto você renomeia, duplica ou exclui.
 
+Para reaproveitar um projeto, segure-o e escolha **Salvar como modelo**. Os modelos aparecem em **Modelos**, logo abaixo de Novo projeto: toque em um para começar um projeto novo com a mesma estrutura e mídias (o modelo não muda); segure para excluí-lo.
+
 ### Tela do editor
 
 - No topo: fechar, nome do projeto, resolução e **Exportar**.

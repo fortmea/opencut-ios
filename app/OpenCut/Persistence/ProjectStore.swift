@@ -23,17 +23,24 @@ final class ProjectStore {
     private(set) var loadError: String?
     /// Folders in `Projects` that could not be read, so they can be recovered or deleted.
     private(set) var unreadable: [UnreadableProject] = []
+    /// Projects saved as templates, newest first.
+    private(set) var templates: [ProjectSummary] = []
+    /// Text styles the user saved (the built-in ones are `TextTemplate.builtIn`).
+    private(set) var textTemplates: [TextTemplate] = []
 
     let documents: URL
     /// Where package exports are made (the temporary folder; tests use their own).
     var temporaryRoot: URL = FileManager.default.temporaryDirectory
     var projectsFolder: URL { documents.appendingPathComponent("Projects", isDirectory: true) }
     var exportsFolder: URL { documents.appendingPathComponent("Exports", isDirectory: true) }
+    var templatesFolder: URL { documents.appendingPathComponent("Templates", isDirectory: true) }
+    private var textTemplatesFile: URL { documents.appendingPathComponent("TextTemplates.json") }
 
     init(documents: URL? = nil) {
         self.documents = documents
             ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         reload()
+        reloadTemplates()
     }
 
     func folder(for id: UUID) -> URL {
@@ -284,6 +291,64 @@ final class ProjectStore {
         unreadable.removeAll { $0.id == item.id }
         updateLoadError()
         return project
+    }
+
+    // MARK: Project templates
+
+    /// Copies a project (with its media) into the templates folder, under its own name.
+    @discardableResult
+    func saveAsTemplate(_ id: UUID) throws -> ProjectSummary {
+        let project = try load(id)
+        let manager = FileManager.default
+        let target = templatesFolder.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try manager.createDirectory(at: templatesFolder, withIntermediateDirectories: true)
+        try manager.copyItem(at: folder(for: id), to: target)
+        try? manager.removeItem(at: target.appendingPathComponent("project.json.bak"))
+        var template = project.copy(named: project.name)
+        template.id = UUID(uuidString: target.lastPathComponent) ?? template.id
+        try Self.encode(template).write(to: target.appendingPathComponent("project.json"), options: .atomic)
+        reloadTemplates()
+        return Self.summary(of: template)
+    }
+
+    /// Starts a new project from a template: a copy with a new identity, so the template never changes.
+    @discardableResult
+    func createFromTemplate(_ id: UUID) throws -> Project {
+        let manager = FileManager.default
+        let source = templatesFolder.appendingPathComponent(id.uuidString, isDirectory: true)
+        let (template, _) = try Self.readProject(in: source)
+        let project = template.copy(named: template.name)
+        try manager.copyItem(at: source, to: folder(for: project.id))
+        try? manager.removeItem(at: folder(for: project.id).appendingPathComponent("project.json.bak"))
+        try save(project)
+        return project
+    }
+
+    func deleteTemplate(_ id: UUID) {
+        try? FileManager.default.removeItem(at: templatesFolder.appendingPathComponent(id.uuidString, isDirectory: true))
+        templates.removeAll { $0.id == id }
+    }
+
+    func reloadTemplates() {
+        let folders = (try? FileManager.default.contentsOfDirectory(at: templatesFolder, includingPropertiesForKeys: nil)) ?? []
+        templates = folders.compactMap { try? Self.readProject(in: $0).project }
+            .map(Self.summary(of:))
+            .sorted { $0.modified > $1.modified }
+        textTemplates = (try? Data(contentsOf: textTemplatesFile)).map(TextTemplateFile.decode) ?? []
+    }
+
+    func addTextTemplate(_ template: TextTemplate) {
+        textTemplates.append(template)
+        saveTextTemplates()
+    }
+
+    func deleteTextTemplate(_ id: String) {
+        textTemplates.removeAll { $0.id == id }
+        saveTextTemplates()
+    }
+
+    private func saveTextTemplates() {
+        try? TextTemplateFile.encode(textTemplates).write(to: textTemplatesFile, options: .atomic)
     }
 
     // MARK: Packages

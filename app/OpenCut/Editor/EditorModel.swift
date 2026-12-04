@@ -730,11 +730,54 @@ final class EditorModel {
         if let id { selection = .overlay(id) }
     }
 
+    /// Applies a text template (style and animations) to the selected text.
+    func applyTextTemplate(_ template: TextTemplate) {
+        updateSelectedText { template.apply(to: &$0) }
+    }
+
+    /// Saves how the selected text looks as a template of the user's own.
+    func saveSelectedTextAsTemplate(named name: String) {
+        guard let text = selectedText else { return }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        store.addTextTemplate(.capturing(text, name: trimmed))
+        toast = String(localized: "Estilo “\(trimmed)” salvo.")
+    }
+
+    /// Writes position keyframes that keep the main subject of the selected video clip in the middle
+    /// of the canvas (it zooms to fill the canvas, so the picture never shows empty edges).
+    func followSubject() async {
+        guard let clip = selectedClip, clip.media.kind == .video else {
+            toast = String(localized: "Selecione um clipe de vídeo.")
+            return
+        }
+        busy = String(localized: "Seguindo o objeto no dispositivo…")
+        defer { busy = nil }
+        do {
+            let boxes = try await SubjectTracker.track(url: mediaURL(clip.media), orientation: clip.media.orientation,
+                                                       sourceStart: clip.sourceStart, sourceDuration: clip.sourceDuration, speed: clip.speed)
+            var aspect = clip.media.aspect * clip.crop.width / max(0.001, clip.crop.height)
+            if ((clip.rotationSteps % 4) + 4) % 4 % 2 == 1 { aspect = 1 / aspect }
+            let fit = Tracking.fit(pictureAspect: aspect, canvasAspect: project.canvasAspect)
+            let zoom = max(clip.transform.scale, Tracking.fillZoom(fitWidth: fit.width, fitHeight: fit.height))
+            let keyframes = Tracking.keyframes(from: boxes, fitWidth: fit.width, fitHeight: fit.height, zoom: zoom,
+                                               rotation: clip.transform.rotation, opacity: clip.opacity)
+            guard !keyframes.isEmpty else {
+                toast = String(localized: "Nenhum objeto encontrado.")
+                return
+            }
+            edit { project in project.updateClip(clip.id) { $0.keyframes = keyframes } }
+            toast = String(localized: "Objeto seguido: \(keyframes.count) keyframes criados.")
+        } catch {
+            toast = error.localizedDescription
+        }
+    }
+
     /// Makes captions from the project's sound. The work runs in a task the busy overlay can cancel
     /// (`cancelBusy`) and the recogniser has a time limit, so the editor is never stuck.
-    func generateCaptions(language: String) async {
+    func generateCaptions(language: String, karaoke: Bool = true) async {
         guard !project.isEmpty, captionTask == nil else { return }
-        let task = Task { await runCaptions(language: language) }
+        let task = Task { await runCaptions(language: language, karaoke: karaoke) }
         captionTask = task
         busyCancellable = true
         await task.value
@@ -747,7 +790,8 @@ final class EditorModel {
         captionTask?.cancel()
     }
 
-    private func runCaptions(language: String) async {
+    private func runCaptions(language: String, karaoke: Bool) async {
+        guard !project.isEmpty else { return }
         busy = "Gerando legendas no dispositivo…"
         defer { busy = nil }
         switch permissions.speechStatus() {
@@ -781,6 +825,10 @@ final class EditorModel {
                     var item = TextItem(text: line.text, style: TextStyle(size: 0.042, strokeColor: .black), isCaption: true,
                                         duration: line.end - line.start)
                     item.transform.y = 0.3
+                    if karaoke {
+                        item.words = Karaoke.timedWords(line.words, lineStart: line.start, lineEnd: line.end)
+                        item.karaoke = .yellow
+                    }
                     project.addOverlay(.text(item), at: line.start)
                 }
             }

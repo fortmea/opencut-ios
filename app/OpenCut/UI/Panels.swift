@@ -390,6 +390,8 @@ private struct EffectsPanel: View {
 private struct TextPanel: View {
     let model: EditorModel
     @FocusState private var editing: Bool
+    @State private var savingTemplate = false
+    @State private var templateName = ""
 
     private struct Preset: Identifiable {
         let id: Int
@@ -423,6 +425,39 @@ private struct TextPanel: View {
                                 .buttonStyle(.bordered)
                                 .font(.caption.weight(.semibold))
                         }
+                    }
+                }
+                Text("Modelos").font(.footnote).foregroundStyle(.secondary)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(TextTemplate.builtIn + model.store.textTemplates) { template in
+                            Button {
+                                model.applyTextTemplate(template)
+                            } label: {
+                                if template.isBuiltIn { Text(LocalizedStringKey(template.name)) } else { Text(verbatim: template.name) }
+                            }
+                            .buttonStyle(.bordered)
+                            .font(.caption.weight(.semibold))
+                            .contextMenu {
+                                if !template.isBuiltIn {
+                                    Button("Excluir modelo", role: .destructive) { model.store.deleteTextTemplate(template.id) }
+                                }
+                            }
+                        }
+                        Button { savingTemplate = true } label: { Label("Salvar estilo", systemImage: "plus") }
+                            .buttonStyle(.bordered)
+                            .font(.caption.weight(.semibold))
+                            .accessibilityIdentifier("save-text-template")
+                    }
+                }
+                if model.selectedText?.words != nil {
+                    Toggle("Destaque palavra por palavra", isOn: Binding(
+                        get: { model.selectedText?.karaoke != nil },
+                        set: { on in model.updateSelectedText { $0.karaoke = on ? ($0.karaoke ?? .yellow) : nil } }))
+                    if model.selectedText?.karaoke != nil {
+                        ColorRow(color: Binding(get: { model.selectedText?.karaoke }, set: { value in
+                            model.updateSelectedText { $0.karaoke = value ?? .yellow }
+                        }), allowsNone: false)
                     }
                 }
                 Text("Fonte").font(.footnote).foregroundStyle(.secondary)
@@ -469,6 +504,14 @@ private struct TextPanel: View {
             }
         }
         .onAppear { if model.selectedText?.text == "Texto" { editing = true } }
+        .alert("Salvar estilo", isPresented: $savingTemplate) {
+            TextField("Nome", text: $templateName)
+            Button("Cancelar", role: .cancel) {}
+            Button("Salvar") {
+                model.saveSelectedTextAsTemplate(named: templateName)
+                templateName = ""
+            }
+        }
     }
 }
 
@@ -604,6 +647,14 @@ private struct TransformPanel: View {
                     } label: {
                         Label(model.hasKeyframeAtPlayhead ? LocalizedStringKey("Remover keyframe") : LocalizedStringKey("Adicionar keyframe"),
                               systemImage: model.hasKeyframeAtPlayhead ? "diamond.fill" : "diamond")
+                    }
+                    if model.selectedClip?.media.kind == .video {
+                        Button {
+                            Task { await model.followSubject() }
+                        } label: {
+                            Label("Seguir objeto", systemImage: "scope")
+                        }
+                        .accessibilityIdentifier("follow-subject")
                     }
                     Spacer()
                     if !model.selectedKeyframes.isEmpty {
@@ -850,6 +901,7 @@ private struct CaptionsPanel: View {
     @State private var language = Locale.current.identifier.hasPrefix("pt") ? "pt-BR" : "en-US"
     @State private var srtURL: URL?
     @State private var importing = false
+    @State private var karaoke = true
 
     var body: some View {
         PanelContainer(title: "Legendas automáticas", model: model) {
@@ -860,9 +912,10 @@ private struct CaptionsPanel: View {
                 Picker("Idioma falado", selection: $language) {
                     ForEach(Captioner.languages, id: \.id) { Text($0.name).tag($0.id) }
                 }
+                Toggle("Destaque palavra por palavra", isOn: $karaoke)
                 Button {
                     model.panel = nil
-                    Task { await model.generateCaptions(language: language) }
+                    Task { await model.generateCaptions(language: language, karaoke: karaoke) }
                 } label: {
                     Label("Gerar legendas", systemImage: "captions.bubble")
                         .frame(maxWidth: .infinity)

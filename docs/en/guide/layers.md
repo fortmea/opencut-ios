@@ -30,6 +30,8 @@ With an item selected, **drag** the picture to move it, **pinch** to resize and 
 
 The **diamond** adds a keyframe at the playhead: move, resize or change the opacity at another point and the item animates between them. With the playhead on a keyframe, the **Transform** panel shows the **Easing** of the segment that starts there: Smooth, Linear, Ease in, Ease out or Hold (no transition).
 
+**Follow object** (Transform panel, on video clips) tracks the main subject of the video with the device's image recognition and creates position keyframes that keep it in the middle of the frame. The video is zoomed to fill the frame so no empty edges show; it also works as an automatic reframe of a landscape video into a portrait frame. You can adjust the keyframes afterwards.
+
 Gestures on the picture only act on the selected item **while the playhead is inside it**; outside the item, the diamond and the gestures are disabled.
 
 

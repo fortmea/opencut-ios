@@ -18,6 +18,8 @@ Tap **New project** and pick videos and photos from your library, or use **Empty
 
 Everything is saved automatically on your device. The **Continue** button opens the project you edited last. Press and hold a project to rename, duplicate or delete it.
 
+To reuse a project, press and hold it and choose **Save as template**. Templates appear under **Templates**, right below New project: tap one to start a new project with the same structure and media (the template does not change); press and hold to delete it.
+
 ### The editor
 
 - Top: close, project name, resolution and **Export**.
