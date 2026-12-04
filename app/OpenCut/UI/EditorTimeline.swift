@@ -81,7 +81,7 @@ struct EditorTimeline: View {
             .scrollPosition($position)
             .sensoryFeedback(.alignment, trigger: model.snapGuide) { _, new in new != nil }
             .accessibilityIdentifier("timeline")
-            .accessibilityValue(String(format: "time=%.3f;zoom=%.2f;clips=%d;overlays=%d;audio=%d;duration=%.3f;markers=%d", model.time, model.pixelsPerSecond,
+            .machineState(String(format: "time=%.3f;zoom=%.2f;clips=%d;overlays=%d;audio=%d;duration=%.3f;markers=%d", model.time, model.pixelsPerSecond,
                                        model.project.clips.count, model.project.overlays.count, model.project.audio.count, model.duration,
                                        model.project.sortedMarkers.count))
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
@@ -282,7 +282,7 @@ private struct ClipBlock: View {
         .gesture(reorder)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clip-\(index)")
-        .accessibilityValue(String(format: "start=%.3f;dur=%.3f;speed=%.2f;sel=%d;src=%.3f;", start, clip.duration, clip.speed, isSelected ? 1 : 0, clip.sourceStart) + clip.accessibilitySummary)
+        .machineState(String(format: "start=%.3f;dur=%.3f;speed=%.2f;sel=%d;src=%.3f;", start, clip.duration, clip.speed, isSelected ? 1 : 0, clip.sourceStart) + clip.accessibilitySummary)
     }
 
     private var badges: some View {
@@ -539,7 +539,7 @@ private struct OverlayBlock: View {
         .gesture(move)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("overlay-\(model.project.overlayIndex(item.id) ?? -1)")
-        .accessibilityValue(String(format: "start=%.3f;dur=%.3f;layer=%d;sel=%d;kind=%@", item.start, item.duration,
+        .machineState(String(format: "start=%.3f;dur=%.3f;layer=%d;sel=%d;kind=%@", item.start, item.duration,
                                    model.project.overlayLayers()[item.id] ?? 0, isSelected ? 1 : 0, item.text == nil ? "clip" : "text") + ";" + (item.clip?.accessibilitySummary ?? item.text?.accessibilitySummary ?? ""))
     }
 
@@ -689,7 +689,7 @@ private struct AudioBlock: View {
         .gesture(move)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("audio-\(model.project.audioIndex(item.id) ?? -1)")
-        .accessibilityValue(String(format: "start=%.3f;dur=%.3f;sel=%d;beats=%d;vol=%.2f", item.start, item.duration, isSelected ? 1 : 0,
+        .machineState(String(format: "start=%.3f;dur=%.3f;sel=%d;beats=%d;vol=%.2f", item.start, item.duration, isSelected ? 1 : 0,
                                    item.beats?.count ?? 0, item.volume) + String(format: ";speed=%.2f;fadeIn=%.1f", item.speed, item.fadeIn))
         .task(id: item.media.fileName) {
             let key = item.media.fileName

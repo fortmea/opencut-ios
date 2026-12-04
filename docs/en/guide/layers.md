@@ -17,7 +17,7 @@ Overlays, texts and stickers sit on **layers** above the main track. The higher 
 <img class="shot" src="{{ '/assets/shots/layers-en.png' | relative_url }}" alt="layers">
 
 - **Press and drag up or down** to change layer.
-- Or use the **Layer up** and **Layer down** buttons on the tool bar.
+- Or use the **Layer** menu (**Layer up** / **Layer down**), pinned at the right of the tool bar next to **Delete**.
 - Items that overlap in time never share a layer: the app opens a new layer when needed.
 
 <video controls muted loop playsinline preload="metadata" src="{{ '/assets/video/layers.mp4' | relative_url }}" title="Changing layer by dragging"></video>

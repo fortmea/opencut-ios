@@ -32,33 +32,70 @@ func timecode(_ seconds: Double, fraction: Bool = true) -> String {
     return String(format: "%d:%02d", minutes, Int(secs))
 }
 
-/// A button in the bottom tool bar: icon over a short label.
+/// Shows a short message (the reason a tool is unavailable, for instance); set by the editor.
+private struct ShowToastKey: EnvironmentKey {
+    static let defaultValue: @MainActor (String) -> Void = { _ in }
+}
+
+extension EnvironmentValues {
+    var showToast: @MainActor (String) -> Void {
+        get { self[ShowToastKey.self] }
+        set { self[ShowToastKey.self] = newValue }
+    }
+}
+
+/// The look of a tool button: icon over a short label. Sizes follow Dynamic Type.
+struct ToolLabel: View {
+    let title: String
+    let symbol: String
+    var tint: Color = .white
+    @ScaledMetric(relativeTo: .caption2) private var iconSize = 19
+    @ScaledMetric(relativeTo: .caption2) private var iconHeight = 24
+    @ScaledMetric(relativeTo: .caption2) private var labelSize = 10.5
+    @ScaledMetric(relativeTo: .caption2) private var minWidth = 54
+
+    var body: some View {
+        VStack(spacing: 5) {
+            Image(systemName: symbol)
+                .font(.system(size: iconSize))
+                .frame(height: iconHeight)
+            Text(LocalizedStringKey(title))
+                .font(.system(size: labelSize, weight: .medium))
+                .lineLimit(1)
+                .fixedSize()
+        }
+        .foregroundStyle(tint)
+        .frame(minWidth: minWidth)
+        .padding(.vertical, 6)
+        .contentShape(Rectangle())
+    }
+}
+
+/// A button in the bottom tool bar. A disabled tool with a `reason` stays inert for VoiceOver and
+/// tests (it is disabled) but a tap on it explains why in a toast.
 struct ToolButton: View {
     let title: String
     let symbol: String
     var isOn = false
     var isEnabled = true
+    var reason: String?
     let action: () -> Void
+    @Environment(\.showToast) private var showToast
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 5) {
-                Image(systemName: symbol)
-                    .font(.system(size: 19, weight: .regular))
-                    .frame(height: 24)
-                Text(LocalizedStringKey(title))
-                    .font(.system(size: 10.5, weight: .medium))
-                    .lineLimit(1)
-                    .fixedSize()
-            }
-            .foregroundStyle(isOn ? Theme.accent : (isEnabled ? Color.white : Color.white.opacity(0.3)))
-            .frame(minWidth: 54)
-            .padding(.vertical, 6)
-            .contentShape(Rectangle())
+            ToolLabel(title: title, symbol: symbol,
+                      tint: isOn ? Theme.accent : (isEnabled ? Color.white : Color.white.opacity(0.3)))
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
+        .overlay {
+            if !isEnabled, let reason {
+                Color.clear.contentShape(Rectangle()).onTapGesture { showToast(reason) }.accessibilityHidden(true)
+            }
+        }
         .accessibilityIdentifier("tool-\(title)")
+        .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }
 
@@ -69,6 +106,7 @@ struct ValueSlider: View {
     let range: ClosedRange<Double>
     var format: (Double) -> String = { String(format: "%.0f", $0 * 100) }
     var neutral: Double?
+    var identifier: String?
     let model: EditorModel
 
     var body: some View {
@@ -96,8 +134,9 @@ struct ValueSlider: View {
             Slider(value: $value, in: range, onEditingChanged: { editing in
                 editing ? model.beginInteraction() : model.endInteraction()
             })
-            .accessibilityIdentifier("slider-\(title)")
-            .accessibilityValue(String(format: "%.4f", value))
+            .accessibilityIdentifier(identifier ?? "slider-\(title)")
+            .accessibilityLabel(LocalizedStringKey(title))
+            .machineState(String(format: "%.4f", value), human: format(value))
         }
     }
 }
@@ -177,10 +216,34 @@ struct ChoiceTile: View {
     }
 }
 
+/// A thin playhead scrubber inside a tool panel, so the picture can be checked at another moment
+/// without closing the panel (the timeline is hidden behind a tall panel).
+struct MiniScrubBar: View {
+    let model: EditorModel
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Text(timecode(model.time))
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .frame(minWidth: 40, alignment: .leading)
+            Slider(value: Binding(get: { min(model.time, max(model.duration, 0.01)) }, set: { model.seek($0) }),
+                   in: 0 ... max(model.duration, 0.01))
+                .accessibilityIdentifier("panel-scrub")
+                .accessibilityLabel("Cursor")
+                .accessibilityValue(timecode(model.time))
+        }
+        .padding(.horizontal, 16)
+        .padding(.bottom, 4)
+    }
+}
+
 /// Common chrome for a tool panel.
 struct PanelContainer<Content: View>: View {
     let title: String
     let model: EditorModel
+    /// Shows the playhead scrub bar under the title (only for panels that edit the selected item).
+    var scrub = true
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -203,6 +266,7 @@ struct PanelContainer<Content: View>: View {
             .padding(.horizontal, 16)
             .padding(.top, 14)
             .padding(.bottom, 8)
+            if scrub, model.panel?.follows(model.selectionKind) == true, !model.project.isEmpty { MiniScrubBar(model: model) }
             ScrollView {
                 content
                     .padding(.horizontal, 16)
@@ -225,8 +289,10 @@ extension View {
                     .background(Capsule().fill(.black.opacity(0.85)))
                     .overlay(Capsule().stroke(Color.white.opacity(0.15)))
                     .padding(.top, 8)
+                    .accessibilityAddTraits(.updatesFrequently)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .task(id: text) {
+                        AccessibilityNotification.Announcement(String(localized: String.LocalizationValue(text))).post()
                         try? await Task.sleep(for: .seconds(2.6))
                         if message.wrappedValue == text { message.wrappedValue = nil }
                     }
@@ -237,6 +303,26 @@ extension View {
 }
 
 // MARK: - Accessibility summaries (read by the UI tests)
+
+extension View {
+    /// Machine-readable state for the UI tests (`key=value;` pairs). It is attached as the
+    /// accessibility value only when the app runs under a UI test (debug builds with a
+    /// `-UITestScenario`); otherwise VoiceOver gets `human` (or nothing), never the raw string.
+    @ViewBuilder
+    func machineState(_ state: @autoclosure () -> String, human: @autoclosure () -> String? = nil) -> some View {
+        #if DEBUG
+        if UITestSeed.scenario != nil {
+            accessibilityValue(state())
+        } else if let value = human() {
+            accessibilityValue(value)
+        } else {
+            self
+        }
+        #else
+        if let value = human() { accessibilityValue(value) } else { self }
+        #endif
+    }
+}
 
 extension Clip {
     /// Everything about the clip a user can change, as `key=value;` pairs.

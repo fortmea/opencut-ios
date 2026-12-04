@@ -45,7 +45,7 @@ final class DocShotsTests: UITestCase {
         shot("editor")
         select("overlay-0")
         shot("selection")
-        tapTool("Camada acima")
+        tapLayer("Camada acima")
         shot("layers")
     }
 

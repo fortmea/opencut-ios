@@ -19,6 +19,8 @@ struct EditorView: View {
     @Bindable var model: EditorModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var pickPurpose: PickPurpose?
     @State private var activePurpose: PickPurpose = .mainTrack
@@ -29,16 +31,85 @@ struct EditorView: View {
     @State private var debugSeek = ""
     #endif
 
-    var body: some View {
-        VStack(spacing: 0) {
-            topBar
-            PreviewArea(model: model)
-                .frame(maxHeight: .infinity)
-            transportBar
-            EditorTimeline(model: model, onAddMedia: { open(.mainTrack) })
-                .frame(height: 236)
-            EditorToolbar(model: model, pick: { open($0) }, importFiles: { open(.media) }, importMusic: { open(.music) })
+    private var layout: EditorLayout {
+        EditorLayout(regularWidth: horizontalSizeClass == .regular, regularHeight: verticalSizeClass == .regular,
+                     compactHeight: verticalSizeClass == .compact)
+    }
+
+    private var timeline: some View {
+        EditorTimeline(model: model, onAddMedia: { open(.mainTrack) })
+    }
+
+    private var toolbar: some View {
+        EditorToolbar(model: model, pick: { open($0) }, importFiles: { open(.media) }, importMusic: { open(.music) })
+    }
+
+    private var preview: some View {
+        PreviewArea(model: model, onAddMedia: { open(.mainTrack) })
+            .frame(maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        GeometryReader { geometry in
+            arrangement(in: geometry.size)
         }
+    }
+
+    @ViewBuilder
+    private func arrangement(in size: CGSize) -> some View {
+        switch layout {
+        case .stacked:
+            VStack(spacing: 0) {
+                topBar
+                preview
+                transportBar
+                timeline.frame(height: EditorLayout.timelineHeight(totalHeight: size.height))
+                toolbar
+            }
+        case .sidebar:
+            Group {
+                VStack(spacing: 0) {
+                    topBar
+                    HStack(spacing: 0) {
+                        VStack(spacing: 0) {
+                            preview
+                            transportBar
+                            timeline.frame(height: EditorLayout.timelineHeight(totalHeight: size.height))
+                            toolbar
+                        }
+                        if let panel = model.panel {
+                            Divider()
+                            PanelView(panel: panel, model: model)
+                                .id(panel)
+                                .frame(width: EditorLayout.sidebarWidth)
+                                .background(Theme.panel)
+                        }
+                    }
+                }
+            }
+        case .landscape:
+            Group {
+                VStack(spacing: 0) {
+                    topBar
+                    HStack(spacing: 0) {
+                        VStack(spacing: 0) {
+                            preview
+                            transportBar
+                        }
+                        .frame(width: EditorLayout.landscapePreviewWidth(totalWidth: size.width))
+                        VStack(spacing: 0) {
+                            timeline.frame(maxHeight: .infinity)
+                            toolbar
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    var body: some View {
+        content
         .background(Theme.background.ignoresSafeArea())
         // The 0.7 s autosave may not have run when the system suspends or kills the app.
         .onChange(of: scenePhase) { _, phase in
@@ -58,7 +129,8 @@ struct EditorView: View {
             }
             return true
         }
-        .sheet(item: $model.panel) { panel in
+        .environment(\.showToast, { model.toast = $0 })
+        .sheet(item: sheetPanel) { panel in
             PanelView(panel: panel, model: model)
                 .presentationDetents(panel.detents)
                 .presentationBackground(Theme.panel)
@@ -132,6 +204,11 @@ struct EditorView: View {
         .toast($model.toast)
         .persistentSystemOverlays(.hidden)
         .statusBarHidden()
+    }
+
+    /// The panel as a sheet; the sidebar layout shows panels itself.
+    private var sheetPanel: Binding<Panel?> {
+        Binding(get: { layout == .sidebar ? nil : model.panel }, set: { model.panel = $0 })
     }
 
     /// Keyboard shortcuts (iPad keyboards, hardware keyboards on iPhone). Invisible buttons own them.

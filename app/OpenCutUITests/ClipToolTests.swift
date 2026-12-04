@@ -98,9 +98,9 @@ final class ClipToolTests: UITestCase {
         select("clip-0")
         XCTAssertTrue(tool("Dividir").exists)
         XCTAssertTrue(tool("Máscara").exists)
-        XCTAssertFalse(tool("Camada acima").exists, "main-track clips have no layers")
+        XCTAssertFalse(tool("Camada").exists, "main-track clips have no layers")
         select("overlay-1")
-        XCTAssertTrue(tool("Camada acima").exists)
+        XCTAssertTrue(tool("Camada").exists)
         select("audio-0")
         XCTAssertTrue(tool("Batidas").exists)
     }
@@ -121,7 +121,7 @@ final class ClipToolTests: UITestCase {
     func testSpeedSliderChangesTheSpeed() {
         select("clip-0")
         openTool("Velocidade")
-        let slider = app.sliders.firstMatch
+        let slider = app.sliders["slider-speed"]
         slider.adjust(toNormalizedSliderPosition: 0.8)
         wait("speed unchanged", until: { self.number("clip-0", "speed") > 1.5 })
     }
