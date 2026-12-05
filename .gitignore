@@ -9,3 +9,5 @@ app/Payload/
 .envrc
 app/build-*/
 .claude/worktrees/
+__pycache__/
+build/model-packs/

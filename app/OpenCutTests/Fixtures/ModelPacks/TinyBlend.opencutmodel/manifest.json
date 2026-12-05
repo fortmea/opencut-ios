@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "tiny-blend",
+  "kind": "frameInterpolation",
+  "name": "Tiny Blend (test)",
+  "version": "1.0.0",
+  "licence": "MIT (test fixture)",
+  "licenceFile": "LICENSE.txt",
+  "source": "https://github.com/fortmea/opencut-ios/tree/main/scripts/model-packs",
+  "model": "Model.mlpackage",
+  "sizeBytes": 2000
+}
