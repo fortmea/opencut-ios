@@ -216,6 +216,9 @@ enum ModelContract {
         guard let output = io.outputs["output"] else {
             throw ModelPackError.wrongModel(String(localized: "falta a saída output."))
         }
+        // A flexible-size model may declare no output shape at all (coremltools leaves it empty); the
+        // consumer checks the shape of each prediction instead.
+        if case .multiArray(let type, let shape, _) = output, isFloat(type), shape.isEmpty { return }
         try checkImageTensor(output, name: "output")
     }
 

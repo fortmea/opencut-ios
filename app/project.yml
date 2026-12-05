@@ -32,7 +32,12 @@ targets:
   OpenCutTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [OpenCutTests]
+    sources:
+      - path: OpenCutTests
+        excludes: ["Fixtures/ModelPacks/**"]
+      - path: OpenCutTests/Fixtures/ModelPacks
+        type: folder
+        buildPhase: resources
     dependencies:
       - target: OpenCut
     settings:
