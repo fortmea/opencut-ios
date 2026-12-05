@@ -76,6 +76,7 @@ struct ProjectsView: View {
     @State private var showProjectImporter = false
     @State private var sharedPackage: SharedPackage?
     @State private var showHelp = false
+    @State private var showSettings = false
     @State private var showTour = false
     @State private var deletingUnreadable: UnreadableProject?
 
@@ -128,6 +129,7 @@ struct ProjectsView: View {
             }
             .background(Theme.background)
             .sheet(isPresented: $showHelp) { HelpView(showTour: { showTour = true }) }
+            .sheet(isPresented: $showSettings) { SettingsView() }
             .fullScreenCover(isPresented: $showTour, onDismiss: { UserDefaults.standard.set(true, forKey: Tour.seenKey) }) { TourView() }
             .task { if Tour.shouldShowAtLaunch { showTour = true } }
             .photosPicker(isPresented: $showPicker, selection: $pickerItems, maxSelectionCount: 50,
@@ -225,14 +227,24 @@ struct ProjectsView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .topTrailing) {
-            Button { showHelp = true } label: {
-                Image(systemName: "questionmark.circle")
-                    .font(.title2)
-                    .padding(6)
+            HStack(spacing: 4) {
+                Button { showSettings = true } label: {
+                    Image(systemName: "gearshape")
+                        .font(.title2)
+                        .padding(6)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Ajustes")
+                .accessibilityIdentifier("settings")
+                Button { showHelp = true } label: {
+                    Image(systemName: "questionmark.circle")
+                        .font(.title2)
+                        .padding(6)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Ajuda")
+                .accessibilityIdentifier("help")
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Ajuda")
-            .accessibilityIdentifier("help")
         }
     }
 

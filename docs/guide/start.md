@@ -20,6 +20,16 @@ Tudo é salvo automaticamente no aparelho. O botão **Continuar** abre o último
 
 Para reaproveitar um projeto, segure-o e escolha **Salvar como modelo**. Os modelos aparecem em **Modelos**, logo abaixo de Novo projeto: toque em um para começar um projeto novo com a mesma estrutura e mídias (o modelo não muda); segure para excluí-lo.
 
+### Modelos de IA (opcionais)
+
+Alguns recursos, como a câmera lenta suave, usam um **pacote de modelo** que você instala se quiser. O OpenCut funciona sem eles e nunca baixa nada sozinho; o modelo roda só no aparelho.
+
+1. No computador ou no próprio aparelho, abra a página **Releases** do repositório do OpenCut no GitHub e baixe o arquivo **RIFE.opencutmodel.zip**.
+2. No app **Arquivos**, toque no `.zip` para descompactá-lo. Aparece a pasta **RIFE.opencutmodel**.
+3. Na biblioteca do OpenCut, toque na **engrenagem** (Ajustes) > **Modelos de IA** > **Importar pacote** e escolha essa pasta.
+
+O app confere o pacote, prepara o modelo para o aparelho (leva alguns segundos) e o mostra na lista com nome, versão, tipo, tamanho e licença. Toque na licença para ler o texto completo; **Remover** apaga o pacote. Se a pasta não for um pacote, se o formato for mais novo do que o app entende ou se o modelo não tiver as entradas esperadas, o app explica o motivo e nada muda.
+
 ### Tela do editor
 
 - No topo: fechar, nome do projeto, resolução e **Exportar**.
