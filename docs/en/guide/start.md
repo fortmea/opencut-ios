@@ -20,6 +20,16 @@ Everything is saved automatically on your device. The **Continue** button opens 
 
 To reuse a project, press and hold it and choose **Save as template**. Templates appear under **Templates**, right below New project: tap one to start a new project with the same structure and media (the template does not change); press and hold to delete it.
 
+### AI models (optional)
+
+Some features, such as smooth slow motion, use a **model pack** you install if you want it. OpenCut works without them and never downloads anything by itself; the model runs only on the device.
+
+1. On a computer or on the device, open the **Releases** page of the OpenCut repository on GitHub and download **RIFE.opencutmodel.zip**.
+2. In the **Files** app, tap the `.zip` to unzip it. A **RIFE.opencutmodel** folder appears.
+3. In the OpenCut library, tap the **gear** (Settings) > **AI models** > **Import pack** and choose that folder.
+
+The app checks the pack, prepares the model for the device (it takes a few seconds) and lists it with its name, version, kind, size and licence. Tap the licence to read the full text; **Remove** deletes the pack. If the folder is not a pack, if its format is newer than the app understands or if the model does not have the expected inputs, the app says why and nothing changes.
+
 ### The editor
 
 - Top: close, project name, resolution and **Export**.

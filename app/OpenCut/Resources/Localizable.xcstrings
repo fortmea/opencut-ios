@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ deve ser uma matriz decimal [1, 3, A, L], com A e L múltiplos de 64." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ must be a decimal array [1, 3, H, W], with H and W multiples of 64."
+          }
+        }
+      }
+    },
     "%@ · %lld" : {
       "localizations" : {
         "en" : {
@@ -511,6 +521,16 @@
         }
       }
     },
+    "Ajustes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
     "Alinhamento" : {
       "localizations" : {
         "en" : {
@@ -777,6 +797,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn on Apple Intelligence in Settings > Apple Intelligence & Siri to use the assistant."
+          }
+        }
+      }
+    },
+    "Baixe o pacote (por exemplo RIFE.opencutmodel.zip) na página Releases do repositório do OpenCut, descompacte-o no app Arquivos e importe a pasta .opencutmodel. O modelo roda só no aparelho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download the pack (for example RIFE.opencutmodel.zip) from the Releases page of the OpenCut repository, unzip it in the Files app and import the .opencutmodel folder. The model runs only on the device."
           }
         }
       }
@@ -1231,6 +1261,16 @@
         }
       }
     },
+    "Esta pasta não é um pacote de modelo do OpenCut (falta o manifest.json ou ele está danificado)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is not an OpenCut model pack (manifest.json is missing or damaged)."
+          }
+        }
+      }
+    },
     "Este aparelho não é compatível com o Apple Intelligence, que o assistente usa." : {
       "localizations" : {
         "en" : {
@@ -1241,12 +1281,42 @@
         }
       }
     },
+    "Este pacote usa o formato %lld, mais novo do que este app entende. Atualize o OpenCut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This pack uses format %lld, newer than this app understands. Update OpenCut."
+          }
+        }
+      }
+    },
+    "Este pacote é de um tipo que este app não conhece (%@). Atualize o OpenCut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This pack is of a kind this app does not know (%@). Update OpenCut."
+          }
+        }
+      }
+    },
     "Ex.: deixa tudo mais rápido" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "E.g. make everything faster"
+          }
+        }
+      }
+    },
+    "Falta o arquivo %@ no pacote." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file %@ is missing from the pack."
           }
         }
       }
@@ -2319,6 +2389,36 @@
         }
       }
     },
+    "Importar pacote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import pack"
+          }
+        }
+      }
+    },
+    "Instalados" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed"
+          }
+        }
+      }
+    },
+    "Instalando pacote…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installing pack…"
+          }
+        }
+      }
+    },
     "Instantâneo" : {
       "localizations" : {
         "en" : {
@@ -2335,6 +2435,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intensity"
+          }
+        }
+      }
+    },
+    "Interpolação de quadros" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frame interpolation"
           }
         }
       }
@@ -2415,6 +2525,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lens"
+          }
+        }
+      }
+    },
+    "Licença" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence"
+          }
+        }
+      }
+    },
+    "Licença: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence: %@"
           }
         }
       }
@@ -2675,6 +2805,26 @@
         }
       }
     },
+    "Modelos de IA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI models"
+          }
+        }
+      }
+    },
+    "Modelos de IA são pacotes opcionais que acrescentam recursos, como a câmera lenta suave (RIFE). O app funciona sem eles e nunca baixa nada sozinho.\nPara instalar: baixe o arquivo RIFE.opencutmodel.zip na página Releases do repositório do OpenCut no GitHub, abra o app Arquivos e toque no .zip para descompactá-lo. Depois, na biblioteca, toque na engrenagem (Ajustes) > Modelos de IA > Importar pacote e escolha a pasta RIFE.opencutmodel.\nO app confere o pacote, prepara o modelo para este aparelho e mostra nome, versão, tipo, tamanho e licença. Toque na licença para ler o texto completo; Remover apaga o pacote.\nSe o pacote não servir (pasta errada, formato mais novo, modelo com entradas diferentes), o app explica o motivo e nada muda." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI models are optional packs that add features, such as smooth slow motion (RIFE). The app works without them and never downloads anything by itself.\nTo install: download RIFE.opencutmodel.zip from the Releases page of the OpenCut repository on GitHub, open the Files app and tap the .zip to unzip it. Then, in the library, tap the gear (Settings) > AI models > Import pack and choose the RIFE.opencutmodel folder.\nThe app checks the pack, prepares the model for this device and shows its name, version, kind, size and licence. Tap the licence to read the full text; Remove deletes the pack.\nIf the pack does not fit (wrong folder, newer format, a model with different inputs), the app says why and nothing changes."
+          }
+        }
+      }
+    },
     "Montagem" : {
       "localizations" : {
         "en" : {
@@ -2811,6 +2961,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No cut could be moved."
+          }
+        }
+      }
+    },
+    "Nenhum pacote instalado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No pack installed."
           }
         }
       }
@@ -2995,12 +3155,32 @@
         }
       }
     },
+    "Não foi possível preparar o modelo neste aparelho: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The model could not be prepared on this device: %@"
+          }
+        }
+      }
+    },
     "Não foi possível recuperar: %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not recover: %@"
+          }
+        }
+      }
+    },
+    "Não foi possível remover: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not remove: %@"
           }
         }
       }
@@ -3135,6 +3315,16 @@
         }
       }
     },
+    "O manifest.json do pacote está incompleto ou inválido (campo %@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The pack's manifest.json is incomplete or invalid (field %@)."
+          }
+        }
+      }
+    },
     "O modelo de linguagem do aparelho não está disponível agora." : {
       "localizations" : {
         "en" : {
@@ -3151,6 +3341,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The system is still downloading or preparing the Apple Intelligence model. Try again later."
+          }
+        }
+      }
+    },
+    "O modelo do pacote não está num formato do Core ML (%@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The pack's model is not in a Core ML format (%@)."
+          }
+        }
+      }
+    },
+    "O modelo do pacote não tem as entradas e saídas esperadas: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The pack's model does not have the expected inputs and outputs: %@"
+          }
+        }
+      }
+    },
+    "O modelo é apagado do aparelho. Os clipes já criados com ele não mudam." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The model is deleted from the device. Clips already made with it do not change."
+          }
+        }
+      }
+    },
+    "O pacote tem um nome de arquivo não permitido: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The pack has a file name that is not allowed: %@."
           }
         }
       }
@@ -3245,12 +3475,42 @@
         }
       }
     },
+    "Origem: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source: %@"
+          }
+        }
+      }
+    },
     "P&B forte" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Strong B&W"
+          }
+        }
+      }
+    },
+    "Pacote “%@” instalado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pack “%@” installed."
+          }
+        }
+      }
+    },
+    "Pacotes opcionais que você importa do app Arquivos, como o RIFE para câmera lenta suave. O app funciona sem eles." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional packs you import from the Files app, such as RIFE for smooth slow motion. The app works without them."
           }
         }
       }
@@ -3727,6 +3987,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove colour"
+          }
+        }
+      }
+    },
+    "Remover este pacote?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this pack?"
           }
         }
       }
@@ -4537,6 +4807,16 @@
         }
       }
     },
+    "a entrada timestep deve ser um número decimal só." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "input timestep must be a single decimal number."
+          }
+        }
+      }
+    },
     "amarelo" : {
       "localizations" : {
         "en" : {
@@ -4583,6 +4863,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "grey"
+          }
+        }
+      }
+    },
+    "entrada desconhecida %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unknown input %@."
+          }
+        }
+      }
+    },
+    "falta a entrada %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "input %@ is missing."
+          }
+        }
+      }
+    },
+    "falta a entrada timestep." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "input timestep is missing."
+          }
+        }
+      }
+    },
+    "falta a saída output." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "output output is missing."
           }
         }
       }
