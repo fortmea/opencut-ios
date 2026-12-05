@@ -149,6 +149,11 @@ extension Project {
             let kept = list.filter { $0 < cutStart + 1e-9 || $0 >= cutEnd - 1e-9 }.map(moved)
             markers = kept.isEmpty ? nil : kept.sorted()
         }
+        if let labels = markerLabels {
+            let kept = labels.filter { $0.time < cutStart + 1e-9 || $0.time >= cutEnd - 1e-9 }
+                .map { MarkerLabel(time: moved($0.time), text: $0.text) }
+            markerLabels = kept.isEmpty ? nil : kept
+        }
     }
 
     /// Adds a gap of `duration` seconds on the main track at `time` (before or after the clip

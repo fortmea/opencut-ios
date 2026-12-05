@@ -5842,6 +5842,406 @@
           }
         }
       }
+    },
+    "%lld marcador(es) de som adicionados." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sound marker(s) added."
+          }
+        }
+      }
+    },
+    "%lld marcador(es) de som removidos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld sound marker(s) removed."
+          }
+        }
+      }
+    },
+    "A análise das imagens roda no próprio aparelho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image analysis runs on this device."
+          }
+        }
+      }
+    },
+    "A classificação de sons roda no próprio aparelho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound classification runs on this device."
+          }
+        }
+      }
+    },
+    "A imagem já parece equilibrada." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The picture already looks balanced."
+          }
+        }
+      }
+    },
+    "Abaixa onde há fala nos clipes e nas narrações." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lowers wherever there is speech in clips and voice-overs."
+          }
+        }
+      }
+    },
+    "Adicione vídeos à trilha principal primeiro." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add videos to the main track first."
+          }
+        }
+      }
+    },
+    "Analisando as cores…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysing the colours…"
+          }
+        }
+      }
+    },
+    "Analisar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse"
+          }
+        }
+      }
+    },
+    "Analisar de novo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse again"
+          }
+        }
+      }
+    },
+    "Apagar marcadores de sons" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete sound markers"
+          }
+        }
+      }
+    },
+    "Aplausos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applause"
+          }
+        }
+      }
+    },
+    "Auto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        }
+      }
+    },
+    "Cada som encontrado ganha um marcador com o nome dele na régua. Use os botões de marcador para pular entre eles." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each sound found gets a marker with its name on the ruler. Use the marker buttons to jump between them."
+          }
+        }
+      }
+    },
+    "Cor automática aplicada. Ajuste os controles se quiser." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto colour applied. Fine-tune the sliders if you like."
+          }
+        }
+      }
+    },
+    "Cortar nas batidas da música" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut on the music's beats"
+          }
+        }
+      }
+    },
+    "Criar destaques" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create highlights"
+          }
+        }
+      }
+    },
+    "Destaques" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlights"
+          }
+        }
+      }
+    },
+    "Destaques: %lld trechos, %lld s. Desfazer volta ao original." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highlights: %lld pieces, %lld s. Undo brings back the original."
+          }
+        }
+      }
+    },
+    "Edição automática" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic editing"
+          }
+        }
+      }
+    },
+    "Em Ajustar, Auto olha alguns quadros do clipe e acerta brilho, contraste, exposição, temperatura, vibração, realces e sombras de uma vez; depois é só mexer nos controles. Desfazer volta ao que era.\nDestaques procura os melhores momentos dos vídeos da trilha principal (mudanças de cena, rostos, nitidez e movimento) e monta um vídeo de 15, 30 ou 60 s no lugar da trilha principal; com as batidas de uma música marcadas, os cortes caem no ritmo. Desfazer volta ao original.\nSons escuta o projeto e põe marcadores com nome onde há risadas, aplausos, música ou fala.\nNuma música com Abaixar sob a voz, Abaixar sob: Fala abaixa o volume onde o aparelho ouviu fala nos clipes e nas narrações.\nTudo roda no próprio aparelho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Adjust, Auto looks at a few frames of the clip and sets brightness, contrast, exposure, temperature, vibrance, highlights and shadows in one go; then fine-tune with the sliders. Undo brings back what was there.\nHighlights finds the best moments of the main track's videos (scene changes, faces, sharpness and motion) and builds a 15, 30 or 60 s video in place of the main track; with a song's beats marked, the cuts land on the rhythm. Undo brings back the original.\nSounds listens to the project and puts named markers where there is laughter, applause, music or speech.\nOn a music item with Lower under voice, Lower under: Speech lowers the volume where the device heard speech in clips and voice-overs.\nEverything runs on the device."
+          }
+        }
+      }
+    },
+    "Escolha ao menos um tipo de som." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose at least one kind of sound."
+          }
+        }
+      }
+    },
+    "Fala encontrada em %lld trecho(s)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speech found in %lld stretch(es)."
+          }
+        }
+      }
+    },
+    "Fala encontrada em %lld trecho(s); %lld arquivo(s) não puderam ser analisados." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speech found in %lld stretch(es); %lld file(s) could not be analysed."
+          }
+        }
+      }
+    },
+    "Há clipes novos sem análise de fala." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some new clips have not been checked for speech."
+          }
+        }
+      }
+    },
+    "Marcar sons" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark sounds"
+          }
+        }
+      }
+    },
+    "Música" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Music"
+          }
+        }
+      }
+    },
+    "Nenhum bom trecho encontrado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No good moments found."
+          }
+        }
+      }
+    },
+    "Nenhum desses sons foi encontrado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of these sounds was found."
+          }
+        }
+      }
+    },
+    "Não foi possível analisar o som dos clipes." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not analyse the sound of the clips."
+          }
+        }
+      }
+    },
+    "O projeto não tem som." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project has no sound."
+          }
+        }
+      }
+    },
+    "Os melhores momentos dos vídeos da trilha principal (cenas, rostos, nitidez e movimento) substituem a trilha principal. Textos, sobreposições e áudio ficam onde estão. Desfazer volta ao original." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The best moments of the main track's videos (scenes, faces, sharpness and motion) replace the main track. Texts, overlays and audio stay where they are. Undo brings back the original."
+          }
+        }
+      }
+    },
+    "Ouvindo o projeto no dispositivo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listening to the project on the device…"
+          }
+        }
+      }
+    },
+    "Para cortar no ritmo, marque as batidas de uma música (Batidas, com a música selecionada)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To cut to the rhythm, mark the beats of a song first (Beats, with the music selected)."
+          }
+        }
+      }
+    },
+    "Procurando fala nos clipes…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for speech in the clips…"
+          }
+        }
+      }
+    },
+    "Procurando os melhores momentos…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finding the best moments…"
+          }
+        }
+      }
+    },
+    "Risadas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laughter"
+          }
+        }
+      }
+    },
+    "Saia do grupo para criar destaques." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave the group to create highlights."
+          }
+        }
+      }
+    },
+    "Selecione um clipe de vídeo ou foto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a video or photo clip."
+          }
+        }
+      }
+    },
+    "Sons" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sounds"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

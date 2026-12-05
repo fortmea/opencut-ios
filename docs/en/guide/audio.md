@@ -20,7 +20,7 @@ The **Audio** menu on the tool bar adds:
 
 With an audio item selected you change volume and speed, apply **voice effects** and use **Beats** to detect the rhythm; clip cuts can then be snapped to the beats. **Extract audio** from a video creates a separate audio item and mutes the clip.
 
-On a **music** item, turn on **Lower under voice** in the volume panel: it goes down by itself while there is speech and comes back afterwards. **Lower under** picks the trigger: **Voice-over** (default: recorded voice and text to speech) or **All sound** (also clips with sound and overlays). Old projects that already used ducking stay on **All sound**, so they sound as before. **Amount** sets how much it drops.
+On a **music** item, turn on **Lower under voice** in the volume panel: it goes down by itself while there is speech and comes back afterwards. **Lower under** picks the trigger: **Voice-over** (default: recorded voice and text to speech), **Speech** (voice-overs plus the speech the device finds in the clips' sound; the first time it analyses the clips, and **Analyse again** redoes it after clips are replaced or added) or **All sound** (also clips with sound and overlays). Old projects that already used ducking stay on **All sound**, so they sound as before. **Amount** sets how much it drops.
 
 **Fades on the timeline:** with an audio item selected and wide enough, two round handles appear on top of the block, at the end of the dark fade wedge (with no fade they sit slightly inside the edges so they never get in the way of trimming). Drag the left one for the fade in and the right one for the fade out (up to 5 s; together they never exceed the duration). It is the same setting as the **Fade in** and **Fade out** sliders, in a single undo step.
 

@@ -160,6 +160,9 @@ final class CompositionBuilder {
         var sound: [(start: Double, end: Double)] = []
         // Voice-overs and text to speech: what music ducks under by default.
         var voice: [(start: Double, end: Double)] = []
+        // Speech detected in clips and other sound (feature 050): what music ducks under with "Fala".
+        var speech: [(start: Double, end: Double)] = []
+        let speechByFile = project.speechByFile
 
         // Main track: clips alternate between two tracks so transitions can overlap. A compound clip
         // places its own clips the same way, on a pair of tracks of its own, and draws them as a
@@ -203,7 +206,11 @@ final class CompositionBuilder {
                                                         end: ends[track.trackID] ?? .zero, what: "o som do clipe \(label)\(index + 1)")
                         let audible = !clip.muted && !groupMuted
                         let volume = audible ? clip.volume * gain : 0
-                        if audible, volume > 0.01 { sound.append((start, start + clip.duration)) }
+                        if audible, volume > 0.01 {
+                            sound.append((start, start + clip.duration))
+                            speech += SoundDetection.timelineSpans(speechByFile[clip.media.fileName] ?? [], start: start, sourceStart: clip.sourceStart,
+                                                                   sourceDuration: clip.sourceDuration, slices: clip.speedSlices)
+                        }
                         if let parameters = parameters(for: track) {
                             Self.setVolume(parameters, start: start, duration: clip.duration, volume: volume,
                                            fadeIn: max(clip.fadeIn, transitionIn, index == 0 ? edgeFadeIn : 0),
@@ -248,7 +255,11 @@ final class CompositionBuilder {
                     if let track = overlayAudio[lane] {
                         ends[track.trackID] = try place(audio, clip: clip, sourceLength: loaded.duration, at: item.start, into: track,
                                                         end: ends[track.trackID] ?? .zero, what: "o som de uma sobreposição")
-                        if !clip.muted, clip.volume > 0.01 { sound.append((item.start, item.start + clip.duration)) }
+                        if !clip.muted, clip.volume > 0.01 {
+                            sound.append((item.start, item.start + clip.duration))
+                            speech += SoundDetection.timelineSpans(speechByFile[clip.media.fileName] ?? [], start: item.start, sourceStart: clip.sourceStart,
+                                                                   sourceDuration: clip.sourceDuration, slices: clip.speedSlices)
+                        }
                         if let parameters = parameters(for: track) {
                             Self.setVolume(parameters, start: item.start, duration: clip.duration, volume: clip.muted ? 0 : clip.volume,
                                            fadeIn: clip.fadeIn, fadeOut: clip.fadeOut)
@@ -273,6 +284,8 @@ final class CompositionBuilder {
         for item in project.audio where item.role != .music && item.volume > 0.01 {
             sound.append((item.start, item.end))
             if item.role == .voiceover { voice.append((item.start, item.end)) }
+            speech += SoundDetection.timelineSpans(speechByFile[item.media.fileName] ?? [], start: item.start, sourceStart: item.sourceStart,
+                                                   sourceDuration: item.sourceDuration, slices: [(item.sourceDuration, item.speed)])
         }
         for item in project.audio.sorted(by: { (audioLanes[$0.id] ?? 0, $0.start) < (audioLanes[$1.id] ?? 0, $1.start) }) {
             let loaded = try await load(mediaURL(item.media.fileName))
@@ -285,7 +298,7 @@ final class CompositionBuilder {
                                             end: ends[track.trackID] ?? .zero, what: "um áudio")
             if let parameters = parameters(for: track) {
                 if item.role == .music, let ducking = item.ducking {
-                    let duck = Ducking.gainPoints(triggers: ducking.trigger.spans(voice: voice, allSound: sound), itemStart: item.start, itemEnd: item.end, amount: ducking.amount)
+                    let duck = Ducking.gainPoints(triggers: ducking.triggerSpans(voice: voice, allSound: sound, speech: speech), itemStart: item.start, itemEnd: item.end, amount: ducking.amount)
                     Self.setEnvelope(parameters, Ducking.envelope(start: item.start, duration: item.duration, volume: item.volume,
                                                                   fadeIn: item.fadeIn, fadeOut: item.fadeOut, duck: duck))
                 } else {

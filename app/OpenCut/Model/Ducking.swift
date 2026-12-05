@@ -7,6 +7,10 @@ struct AudioDucking: Codable, Sendable, Hashable {
     /// What the item lowers under. New items follow the voice; files saved before this choice existed
     /// decode as `.allSound` (see `LenientDecoding.swift`), which is what they always did.
     var trigger: DuckTrigger = .voice
+    /// Also lowers under speech detected in clips and other sound (`Project.detectedSpeech`). Nil (off) in
+    /// files written before this choice existed; stored apart from `trigger` so older versions still read
+    /// the file.
+    var detectedSpeech: Bool?
     static let range: ClosedRange<Double> = 0.1 ... 0.95
 }
 

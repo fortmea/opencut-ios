@@ -194,6 +194,8 @@ struct EditorToolbar: View {
         ToolGroupDivider()
         ToolButton(title: "Texto", symbol: "textformat") { model.addText() }
         ToolButton(title: "Legendas", symbol: "captions.bubble", isEnabled: !model.project.isEmpty, reason: addFirst) { model.panel = .captions }
+        ToolButton(title: "Destaques", symbol: "star.circle", isEnabled: hasClips, reason: addFirst) { model.panel = .highlights }
+        ToolButton(title: "Sons", symbol: "ear", isEnabled: !model.project.isEmpty, reason: addFirst) { model.panel = .sounds }
         ToolButton(title: "Stickers", symbol: "face.smiling") { model.panel = .stickers }
         ToolButton(title: "Assistente", symbol: "wand.and.sparkles") { model.panel = .assistant }
         ToolButton(title: "Sobrepor", symbol: "square.on.square") { pick(.overlay) }

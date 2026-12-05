@@ -64,6 +64,8 @@ struct PanelView: View {
         case .assistant: AssistantPanel(model: model)
         case .cutout: CutoutPanel(model: model)
         case .faceBlur: FaceBlurPanel(model: model)
+        case .highlights: HighlightsPanel(model: model)
+        case .sounds: SoundsPanel(model: model)
         }
     }
 }
@@ -169,14 +171,7 @@ private struct VolumePanel: View {
                             set: { on in model.updateSelectedAudio { $0.ducking = on ? AudioDucking() : nil } }))
                             .accessibilityIdentifier("ducking-toggle")
                         if let ducking = model.selectedAudio?.ducking {
-                            Picker("Abaixar sob", selection: Binding(
-                                get: { ducking.trigger },
-                                set: { value in model.updateSelectedAudio { $0.ducking?.trigger = value } })) {
-                                Text("Narração").tag(DuckTrigger.voice)
-                                Text("Todo o som").tag(DuckTrigger.allSound)
-                            }
-                            .pickerStyle(.segmented)
-                            .accessibilityIdentifier("ducking-trigger")
+                            DuckChoicePicker(model: model, ducking: ducking)
                             ValueSlider(title: "Quanto abaixar",
                                         value: Binding(get: { ducking.amount },
                                                        set: { value in model.updateSelectedAudio { $0.ducking?.amount = value } }),
@@ -342,6 +337,7 @@ private struct AdjustPanel: View {
     var body: some View {
         PanelContainer(title: "Ajustar", model: model) {
             VStack(alignment: .leading, spacing: 12) {
+                AutoColorButton(model: model)
                 ForEach(items.indices, id: \.self) { index in
                     let (title, keyPath) = items[index]
                     let lower: Double = keyPath == \Adjustments.sharpen || keyPath == \Adjustments.fade ? 0 : -1
