@@ -1,0 +1,6 @@
+# Model pack build tools (maintainers and .github/workflows/model-packs.yml only; never part of the app).
+# Tested with Python 3.13. On Linux, install torch from the CPU index to avoid the CUDA wheels:
+#   pip install --extra-index-url https://download.pytorch.org/whl/cpu -r scripts/model-packs/requirements.txt
+coremltools==9.0
+torch==2.7.0
+numpy==2.5.5
