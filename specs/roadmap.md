@@ -45,6 +45,26 @@ testes no host passam · `device` confirmada num aparelho pelo dono
 | 031 | [Seleção múltipla e edição em lote](031-multi-select/spec.md): Modo Selecionar: toques marcam vários itens; excluir, duplicar, velocidade, silenciar e copiar o visual do primeiro para os outros. | — | built | [lote 1](004-render-engine/quickstart.md) |
 | 032 | [Exportar e importar projeto como pacote](032-project-package/spec.md): Pasta .opencutproj (project.json + Media) compartilhável; importar cria um projeto novo, sem sobrescrever. | — | built | [lote 1](004-render-engine/quickstart.md) |
 
+## Cycle 2026-12-07 (on-device AI)
+
+Specs in `specs/<NNN>-*/spec.md`, reports in `specs/pipeline/2026-12-07/`. All built, host tests pass in CI; untested on device.
+
+| # | Feature | Stage |
+|---|---------|-------|
+| 042 | [Object cutout](042-object-cutout/spec.md): Remove fundo de qualquer objeto (Vision foreground instances), tocar para escolher | built |
+| 043 | [Auto reframe](043-auto-reframe/spec.md): Reenquadrar para o formato do quadro seguindo rostos/saliência (keyframes) | built |
+| 044 | [Face blur](044-face-blur/spec.md): Rostos detectados e seguidos, desfoque ou pixels por rosto | built |
+| 045 | [SpeechAnalyzer captions](045-speech-analyzer/spec.md): Legendas com `SpeechTranscriber` (iOS 26), recai no reconhecedor antigo | built |
+| 046 | [Caption translation](046-caption-translation/spec.md): Traduzir legendas no aparelho (Translation) ou exportar SRT traduzido | built |
+| 047 | [Silence cut](047-silence-cut/spec.md): Cortar silêncios e palavras de preenchimento, com revisão | built |
+| 048 | [Auto colour](048-auto-color/spec.md): Botão Auto no Ajustar | built |
+| 049 | [Highlights](049-highlights/spec.md): Destaques de 15/30/60 s por cenas, estética, rostos e batidas | built |
+| 050 | [Sound classification](050-sound-classification/spec.md): Marcadores de risadas/aplausos/música/fala; ducking sob fala detectada | built |
+| 051 | [On-device assistant](051-on-device-assistant/spec.md): Foundation Models: título/hashtags, revisar legendas, melhores momentos, comandos em linguagem natural | built |
+
+Deferred (owner decision + constitution amendment needed): voice/music separation, frame interpolation, super resolution,
+style transfer (bundled third-party model weights).
+
 ## Fora do escopo
 
 - Qualquer coisa que dependa de servidor: modelos de IA na nuvem, biblioteca online de músicas/efeitos,

@@ -6,7 +6,7 @@ A feature-rich video editor for iPhone and iPad, inspired by CapCut, that runs *
 no account, no server, no network code. Installed by sideloading the unsigned `OpenCut.ipa` from this
 repository's CI. Rules: `.specify/memory/constitution.md`. Progress: `specs/roadmap.md`.
 
-Status (2026-12-05): features 001–038 built, plus cycle 2026-12-04 (data safety, interaction fixes, snapping) and cycle 2026-12-05 (whole backlog except compound clips, see `specs/pipeline/2026-12-05/`); host tests run in CI; **untested on device** (device batch 1:
+Status (2026-12-05): features 001–038 built, plus cycle 2026-12-04 (data safety, interaction fixes, snapping) and cycle 2026-12-05 (whole backlog except compound clips, see `specs/pipeline/2026-12-05/`), cycle 2026-12-06 (039–041) and cycle 2026-12-07 (on-device AI, 042–051, `specs/pipeline/2026-12-07/`); host tests run in CI; **untested on device** (device batch 1:
 `specs/004-render-engine/quickstart.md`).
 
 ## Architecture
@@ -42,6 +42,9 @@ Status (2026-12-05): features 001–038 built, plus cycle 2026-12-04 (data safet
   `@MainActor`.
 - 2026-12-03: Captions use `SFSpeechRecognizer` with `requiresOnDeviceRecognition = true`; languages
   without an on-device model show a clear message instead of falling back to the server.
+- 2026-12-07 (owner): on-device AI features (Vision, SpeechAnalyzer, Translation, SoundAnalysis, Foundation Models). Language packs
+  and Apple Intelligence are system-managed assets: no app networking, a clear message when missing, never a server fallback.
+  Bundled third-party models (separation, interpolation, super resolution, style) deferred: they need a constitution amendment.
 - 2026-12-03: Reverse writes a new silent clip (chunks of 0.5 s read from the end, ≤1920 px).
 
 ## Unknowns (check on a device)
@@ -84,3 +87,7 @@ CI (`.github/workflows/ci.yml`) runs the tests and uploads `OpenCut.ipa`; pushin
   `-derivedDataPath`; `Localizable.xcstrings` merges by key (three-way), never by text conflict markers.
 - 2026-12-05: machine strings for UI tests are attached only under `-UITestScenario` via `View.machineState`;
   a panel that edits the selection must be listed in `Panel.follows` (`Editor/PanelTarget.swift`).
+- 2026-12-07: with no Mac attached, CI is the compiler: `gh api -X POST repos/fortmea/opencut-ios/actions/workflows/ci.yml/dispatches
+  -f ref=<branch>` runs tests + IPA on the branch (~5 min). Swift Testing pitfalls found there: `#expect(x.mutating())` on a value
+  fails ("'$0' is immutable"), key paths as functions inside `#expect(a.allSatisfy(\.p))` fail ("call can throw"), and suites
+  that call `ProjectStore.encode/decode` must be `@MainActor`.
