@@ -21,4 +21,14 @@ en_url: /en/guide/text/
 **Modelos** (no painel de texto) aplicam de uma vez a fonte, as cores e as animações de entrada e saída: Título, Neon, Máquina de escrever, Faixa inferior, Impacto e Saltitante. **Salvar estilo** guarda o visual do texto selecionado como um modelo seu; segure um modelo seu para excluí-lo. As legendas automáticas têm **Destaque palavra por palavra** (estilo karaokê): as palavras mudam de cor no momento em que são faladas. A opção fica no painel de Legendas e, depois, no painel de texto de cada legenda. Se você editar o texto da legenda, o destaque para.
 
 
+## Assistente
+
+**Assistente** (na barra de ferramentas, sem nada selecionado) usa o modelo de linguagem **do próprio aparelho** (Apple Intelligence, em aparelhos compatíveis). Nada é enviado para a internet. Se o aparelho não for compatível, se o Apple Intelligence estiver desligado em Ajustes ou se o modelo ainda estiver sendo baixado pelo sistema, o painel avisa.
+
+- **Peça uma edição** com suas palavras: "deixa tudo mais rápido", "põe as legendas em amarelo", "adiciona um marcador aqui". O assistente mostra a lista do que vai fazer e só muda o projeto quando você toca em **Aplicar**, num único passo de desfazer. Ele sabe mudar a velocidade, silenciar, o volume, a cor das legendas, o formato, o filtro e pôr um marcador; sem nada selecionado, age no clipe que está no ponto de reprodução.
+- **A partir das legendas** (gere-as antes em **Legendas**):
+  - **Título, descrição e hashtags** para copiar e colar na publicação.
+  - **Revisar pontuação das legendas** corrige pontuação, maiúsculas e acentos sem mudar as palavras nem os tempos; você revê a lista antes de aplicar.
+  - **Escolher os melhores momentos** sugere trechos que somam a duração escolhida (15 a 90 s). Se você confirmar com **Cortar o vídeo**, o resto da trilha principal e as legendas desses trechos são removidos e os espaços se fecham; textos, áudio e marcadores acompanham os trechos que ficam.
+
 </div>

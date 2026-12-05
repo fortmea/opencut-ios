@@ -26,6 +26,8 @@ extension Panel {
         case (.text, .text): true
         case (.voiceEffects, .audio), (.beats, .audio): true
         case (.transition, .transition): true
+        // The assistant acts on whatever is selected when a command is confirmed, so it stays open.
+        case (.assistant, _): true
         default: false
         }
     }

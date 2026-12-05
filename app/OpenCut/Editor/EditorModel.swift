@@ -6,6 +6,7 @@ import Observation
 enum Panel: String, Identifiable, Sendable {
     case speed, volume, animation, filters, adjust, effects, text, transition
     case canvas, background, export, captions, stickers, transform, crop, chromaKey, blend, voiceover, mask, speech, voiceEffects, beats
+    case assistant
 
     var id: String { rawValue }
 }

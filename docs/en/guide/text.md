@@ -21,4 +21,14 @@ pt: /guide/text/
 **Templates** (in the text panel) apply font, colours and in/out animations in one tap: Title, Neon, Typewriter, Lower third, Impact and Bouncy. **Save style** stores the look of the selected text as a template of your own; press and hold one of yours to delete it. Automatic captions have **Word-by-word highlight** (karaoke style): each word changes colour as it is spoken. The option is in the Captions panel and later in each caption's text panel. If you edit a caption's text, the highlight stops.
 
 
+## Assistant
+
+**Assistant** (in the tool bar, with nothing selected) uses the **device's own** language model (Apple Intelligence, on supported devices). Nothing is sent to the internet. If the device is not supported, Apple Intelligence is off in Settings or the system is still downloading the model, the panel says so.
+
+- **Ask for an edit** in your own words: "make everything faster", "make the captions yellow", "add a marker here". The assistant lists what it will do and changes the project only when you tap **Apply**, in a single undo step. It can change speed, mute, volume, caption colour, format and filter, and add a marker; with nothing selected, it acts on the clip at the playhead.
+- **From the captions** (generate them first in **Captions**):
+  - **Title, description and hashtags** to copy into your post.
+  - **Review caption punctuation** fixes punctuation, capitals and accents without changing the words or the timings; you review the list before applying it.
+  - **Pick the best moments** suggests parts that add up to the chosen length (15 to 90 s). If you confirm with **Cut the video**, the rest of the main track and its captions are removed and the gaps close; texts, audio and markers follow the parts that stay.
+
 </div>

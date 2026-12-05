@@ -131,6 +131,46 @@
         }
       }
     },
+    "%lld legenda(s) corrigida(s)." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld caption corrected."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld captions corrected."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld legenda corrigida."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld legendas corrigidas."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld legendas criadas." : {
       "localizations" : {
         "pt-BR" : {
@@ -211,6 +251,16 @@
         }
       }
     },
+    "%lld s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld s"
+          }
+        }
+      }
+    },
     "%lld selecionado(s)" : {
       "localizations" : {
         "pt-BR" : {
@@ -251,6 +301,16 @@
         }
       }
     },
+    "%lld trechos, %@ s de %@ s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld moments, %@ s of %@ s"
+          }
+        }
+      }
+    },
     "A curva muda a velocidade ao longo do clipe; a velocidade acima é a média e a duração não muda." : {
       "localizations" : {
         "en" : {
@@ -281,6 +341,16 @@
         }
       }
     },
+    "A partir das legendas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From the captions"
+          }
+        }
+      }
+    },
     "A pasta do projeto e as mídias dela serão apagadas. Isso não pode ser desfeito." : {
       "localizations" : {
         "en" : {
@@ -291,12 +361,32 @@
         }
       }
     },
+    "A resposta do assistente não pôde ser usada. Tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The assistant's answer could not be used. Try again."
+          }
+        }
+      }
+    },
     "A voz é gerada no aparelho, sem rede." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The voice is generated on the device, with no network."
+          }
+        }
+      }
+    },
+    "Abrir Legendas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Captions"
           }
         }
       }
@@ -327,6 +417,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add at playhead"
+          }
+        }
+      }
+    },
+    "Adicionar um marcador no cursor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a marker at the playhead"
+          }
+        }
+      }
+    },
+    "Adicione clipes à trilha principal primeiro." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add clips to the main track first."
           }
         }
       }
@@ -491,6 +601,56 @@
         }
       }
     },
+    "Aplicar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply"
+          }
+        }
+      }
+    },
+    "Aplicar %lld correções" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Apply %lld correction"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Apply %lld corrections"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Aplicar %lld correção"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Aplicar %lld correções"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Aplicar a todas as junções" : {
       "localizations" : {
         "en" : {
@@ -561,12 +721,62 @@
         }
       }
     },
+    "As legendas já parecem corretas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The captions already look right."
+          }
+        }
+      }
+    },
+    "Assistente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistant"
+          }
+        }
+      }
+    },
+    "Assistente usa o modelo de linguagem do próprio aparelho (Apple Intelligence, em aparelhos compatíveis); nada é enviado para a internet. Se o aparelho não for compatível, se o Apple Intelligence estiver desligado ou se o modelo ainda estiver sendo baixado, o painel avisa.\nPeça uma edição com suas palavras, como \"deixa tudo mais rápido\", \"põe as legendas em amarelo\" ou \"adiciona um marcador aqui\". O assistente mostra o que vai fazer e só muda o projeto quando você toca em Aplicar, num único passo de desfazer. Ele sabe mudar velocidade, silenciar, volume, cor das legendas, formato e filtro, e pôr um marcador.\nA partir das legendas (gere-as antes em Legendas): Título, descrição e hashtags para copiar; Revisar pontuação das legendas corrige pontuação, maiúsculas e acentos sem mudar palavras nem tempos; Escolher os melhores momentos sugere trechos para a duração escolhida e, se você confirmar, corta a trilha principal e fecha os espaços." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistant uses the device's own language model (Apple Intelligence, on supported devices); nothing is sent to the internet. If the device is not supported, Apple Intelligence is off or the model is still downloading, the panel says so.\nAsk for an edit in your own words, such as \"make everything faster\", \"make the captions yellow\" or \"add a marker here\". The assistant shows what it will do and changes the project only when you tap Apply, in a single undo step. It can change speed, mute, volume, caption colour, format and filter, and add a marker.\nFrom the captions (generate them first in Captions): Title, description and hashtags to copy; Review caption punctuation fixes punctuation, capitals and accents without changing words or timings; Pick the best moments suggests parts for the chosen length and, if you confirm, cuts the main track and closes the gaps."
+          }
+        }
+      }
+    },
     "Atalhos e iPad" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shortcuts and iPad"
+          }
+        }
+      }
+    },
+    "Ativar o som: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unmute: %@"
+          }
+        }
+      }
+    },
+    "Ative o Apple Intelligence em Ajustes > Apple Intelligence e Siri para usar o assistente." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Apple Intelligence in Settings > Apple Intelligence & Siri to use the assistant."
           }
         }
       }
@@ -911,6 +1121,26 @@
         }
       }
     },
+    "Copiar tudo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy all"
+          }
+        }
+      }
+    },
+    "Copiar título" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy title"
+          }
+        }
+      }
+    },
     "Copiar visual" : {
       "localizations" : {
         "en" : {
@@ -941,12 +1171,112 @@
         }
       }
     },
+    "Cor das legendas: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caption colour: %@"
+          }
+        }
+      }
+    },
     "Cortar e ajustar" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cut and adjust"
+          }
+        }
+      }
+    },
+    "Cortar o vídeo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut the video"
+          }
+        }
+      }
+    },
+    "Descartar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard"
+          }
+        }
+      }
+    },
+    "Entender o pedido" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Understand the request"
+          }
+        }
+      }
+    },
+    "Escolher os melhores momentos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick the best moments"
+          }
+        }
+      }
+    },
+    "Este aparelho não é compatível com o Apple Intelligence, que o assistente usa." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device does not support Apple Intelligence, which the assistant uses."
+          }
+        }
+      }
+    },
+    "Ex.: deixa tudo mais rápido" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E.g. make everything faster"
+          }
+        }
+      }
+    },
+    "Filtro %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter %@: %@"
+          }
+        }
+      }
+    },
+    "Formato do vídeo: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video format: %@"
+          }
+        }
+      }
+    },
+    "Gere as legendas primeiro: o assistente lê o que é falado nas legendas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generate captions first: the assistant reads what is said in the captions."
           }
         }
       }
@@ -2189,6 +2519,26 @@
         }
       }
     },
+    "Mais lento (×%@): %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slower (×%@): %@"
+          }
+        }
+      }
+    },
+    "Mais rápido (×%@): %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faster (×%@): %@"
+          }
+        }
+      }
+    },
     "Mantenha o OpenCut aberto até terminar." : {
       "localizations" : {
         "en" : {
@@ -2425,6 +2775,16 @@
         }
       }
     },
+    "Nada para mudar: selecione um clipe ou ponha o cursor sobre um." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to change: select a clip or put the playhead over one."
+          }
+        }
+      }
+    },
     "Narração" : {
       "localizations" : {
         "en" : {
@@ -2475,6 +2835,16 @@
         }
       }
     },
+    "Nenhum trecho escolhido está na trilha principal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of the chosen moments is on the main track."
+          }
+        }
+      }
+    },
     "Nenhuma" : {
       "localizations" : {
         "en" : {
@@ -2501,6 +2871,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No speech found."
+          }
+        }
+      }
+    },
+    "Nenhuma legenda foi alterada." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No caption was changed."
           }
         }
       }
@@ -2715,12 +3095,72 @@
         }
       }
     },
+    "O assistente está pensando…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The assistant is thinking…"
+          }
+        }
+      }
+    },
+    "O assistente não entendeu um comando que saiba fazer. Tente com outras palavras." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The assistant found no edit it knows how to make. Try other words."
+          }
+        }
+      }
+    },
+    "O assistente usa o modelo de linguagem do próprio aparelho (Apple Intelligence); nada é enviado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The assistant uses the device's own language model (Apple Intelligence); nothing is sent anywhere."
+          }
+        }
+      }
+    },
+    "O assistente vai fazer:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The assistant will:"
+          }
+        }
+      }
+    },
     "O efeito é aplicado ao áudio selecionado, no aparelho. Use Desfazer para voltar ao original." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The effect is applied to the selected audio, on the device. Use Undo to go back to the original."
+          }
+        }
+      }
+    },
+    "O modelo de linguagem do aparelho não está disponível agora." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device's language model is not available right now."
+          }
+        }
+      }
+    },
+    "O modelo do Apple Intelligence ainda está sendo baixado ou preparado pelo sistema. Tente mais tarde." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The system is still downloading or preparing the Apple Intelligence model. Try again later."
           }
         }
       }
@@ -2785,6 +3225,16 @@
         }
       }
     },
+    "O resto da trilha principal é removido, e as legendas desses trechos também. Dá para desfazer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rest of the main track is removed, along with its captions. You can undo it."
+          }
+        }
+      }
+    },
     "O som acompanha a velocidade sem mudar o tom." : {
       "localizations" : {
         "en" : {
@@ -2841,6 +3291,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Back"
+          }
+        }
+      }
+    },
+    "Peça uma edição" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask for an edit"
           }
         }
       }
@@ -3041,6 +3501,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projects"
+          }
+        }
+      }
+    },
+    "Pronto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done."
           }
         }
       }
@@ -3357,6 +3827,16 @@
         }
       }
     },
+    "Revisar pontuação das legendas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review caption punctuation"
+          }
+        }
+      }
+    },
     "Robô" : {
       "localizations" : {
         "en" : {
@@ -3373,6 +3853,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rotation"
+          }
+        }
+      }
+    },
+    "Sabe mudar a velocidade, silenciar, o volume, a cor das legendas, o formato, o filtro e pôr um marcador." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It can change speed, mute, volume, caption colour, format and filter, and add a marker."
+          }
+        }
+      }
+    },
+    "Saia do grupo para usar o assistente." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave the group to use the assistant."
           }
         }
       }
@@ -3573,6 +4073,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mute"
+          }
+        }
+      }
+    },
+    "Silenciar: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute: %@"
           }
         }
       }
@@ -3797,6 +4307,16 @@
         }
       }
     },
+    "Tirar o filtro: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the filter: %@"
+          }
+        }
+      }
+    },
     "Topo" : {
       "localizations" : {
         "en" : {
@@ -3887,6 +4407,16 @@
         }
       }
     },
+    "Título, descrição e hashtags" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title, description and hashtags"
+          }
+        }
+      }
+    },
     "Vazio" : {
       "localizations" : {
         "en" : {
@@ -3903,6 +4433,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Speed"
+          }
+        }
+      }
+    },
+    "Velocidade %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed %@: %@"
           }
         }
       }
@@ -3967,6 +4507,16 @@
         }
       }
     },
+    "Volume %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volume %@: %@"
+          }
+        }
+      }
+    },
     "Voz" : {
       "localizations" : {
         "en" : {
@@ -3987,12 +4537,152 @@
         }
       }
     },
+    "Vídeo cortado para os melhores momentos (%@ s)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video cut down to the best moments (%@ s)."
+          }
+        }
+      }
+    },
     "Vídeo pronto" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Video ready"
+          }
+        }
+      }
+    },
+    "amarelo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yellow"
+          }
+        }
+      }
+    },
+    "azul" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "blue"
+          }
+        }
+      }
+    },
+    "branco" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "white"
+          }
+        }
+      }
+    },
+    "ciano" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cyan"
+          }
+        }
+      }
+    },
+    "cinza" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "grey"
+          }
+        }
+      }
+    },
+    "item selecionado ou clipe no cursor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "selected item or clip at the playhead"
+          }
+        }
+      }
+    },
+    "laranja" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "orange"
+          }
+        }
+      }
+    },
+    "preto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "black"
+          }
+        }
+      }
+    },
+    "rosa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pink"
+          }
+        }
+      }
+    },
+    "roxo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "purple"
+          }
+        }
+      }
+    },
+    "todos os clipes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "all clips"
+          }
+        }
+      }
+    },
+    "verde" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "green"
+          }
+        }
+      }
+    },
+    "vermelho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "red"
           }
         }
       }

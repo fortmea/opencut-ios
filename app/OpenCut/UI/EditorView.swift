@@ -397,7 +397,7 @@ struct EditorView: View {
 extension Panel {
     var detents: Set<PresentationDetent> {
         switch self {
-        case .text, .export, .adjust, .effects: [.height(340), .large]
+        case .text, .export, .adjust, .effects, .assistant: [.height(340), .large]
         case .transform, .crop, .blend, .chromaKey, .mask, .volume, .speed: [.height(300), .height(340), .large]
         case .stickers: [.height(340), .medium]
         default: [.height(300), .height(340)]
