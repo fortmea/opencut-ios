@@ -45,6 +45,8 @@ Status (2026-12-05): features 001–038 built, plus cycle 2026-12-04 (data safet
 - 2026-12-07 (owner): on-device AI features (Vision, SpeechAnalyzer, Translation, SoundAnalysis, Foundation Models). Language packs
   and Apple Intelligence are system-managed assets: no app networking, a clear message when missing, never a server fallback.
   Bundled third-party models (separation, interpolation, super resolution, style) deferred: they need a constitution amendment.
+- 2026-12-08 (owner): constitution 1.1.0: third-party model weights allowed only as optional model packs imported by the user
+  (folder `*.opencutmodel`, Core ML model + manifest + licence; data, not code); the app never downloads them. First pack: RIFE.
 - 2026-12-03: Reverse writes a new silent clip (chunks of 0.5 s read from the end, ≤1920 px).
 
 ## Unknowns (check on a device)

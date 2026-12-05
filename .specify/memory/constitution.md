@@ -49,6 +49,10 @@ Rationale: CI catches logic regressions; only a device shows playback and perfor
 - Swift 6 language mode, SwiftUI, Observation, structured concurrency; iOS/iPadOS 26 minimum;
   iPhone and iPad.
 - No third-party dependencies. No dead code, no speculative options.
+- Exception (1.1.0): third-party machine-learning model *weights* with an open licence may be used only as an
+  optional **model pack** the user imports from Files (see `specs/052-model-packs`). A pack is data (a Core ML
+  model, a manifest and its licence), never executable code; all pre- and post-processing lives in the app.
+  The app MUST work fully without any pack, MUST NOT download packs itself, and shows the pack's licence.
 - The unsigned `OpenCut.ipa` is built by CI on `macos-26`, with no signature, profile or
   extension, ready for sideloading.
 - UI text is Brazilian Portuguese first (development language `pt-BR`).
@@ -67,4 +71,4 @@ Rationale: fewer moving parts, faster builds, an app that installs anywhere it c
 This constitution overrides other guidance. Amendments change this file, bump the version and
 record the reason in AGENTS.md.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-03
+**Version**: 1.1.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-05
