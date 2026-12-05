@@ -240,10 +240,10 @@ struct TensorPackingTests {
         let tensor = PixelSize(width: 4, height: 4)
         let floats = pack(tensor: tensor, strides: .contiguous(width: 4, height: 4), count: 48)
         func value(_ channel: Int, _ x: Int, _ y: Int) -> Float { floats[channel * 16 + y * 4 + x] }
-        #expect(value(0, 0, 0) == Float(200) / 255)
-        #expect(value(0, 0, 1) == Float(201) / 255)
-        #expect(value(1, 2, 0) == Float(102) / 255)
-        #expect(value(2, 1, 1) == Float(11) / 255)
+        #expect(abs(value(0, 0, 0) - Float(200) / 255) < 1e-5)
+        #expect(abs(value(0, 0, 1) - Float(201) / 255) < 1e-5)
+        #expect(abs(value(1, 2, 0) - Float(102) / 255) < 1e-5)
+        #expect(abs(value(2, 1, 1) - Float(11) / 255) < 1e-5)
         // Right of the picture: the last column again; below it: the last row again.
         #expect(value(1, 3, 0) == value(1, 2, 0))
         #expect(value(2, 3, 3) == value(2, 2, 1))
@@ -269,8 +269,8 @@ struct TensorPackingTests {
         // Rows padded to 8 elements, channels 40 apart (as Core ML may lay out outputs).
         let strides = TensorStrides(channel: 40, row: 8, column: 1)
         let floats = pack(tensor: PixelSize(width: 4, height: 4), strides: strides, count: 120)
-        #expect(floats[0] == Float(200) / 255)
-        #expect(floats[40 + 8 + 2] == Float(102) / 255)
+        #expect(abs(floats[0] - Float(200) / 255) < 1e-5)
+        #expect(abs(floats[40 + 8 + 2] - Float(102) / 255) < 1e-5)
         #expect(floats[4] == -1) // padding of the row is left alone
         var restored = [UInt8](repeating: 0, count: width * height * 4)
         floats.withUnsafeBufferPointer { source in

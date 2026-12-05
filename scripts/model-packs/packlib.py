@@ -58,6 +58,7 @@ def write_pack(
 
     model_path = destination / MODEL_NAME
     mlmodel.save(str(model_path))
+    drop_empty_items(model_path)
     (destination / LICENCE_NAME).write_text(licence_text.rstrip() + "\n", encoding="utf-8")
 
     manifest = {
@@ -97,3 +98,17 @@ def describe(model_path: Path) -> str:
                 line += f" enumerated={[list(s.shape) for s in array.enumeratedShapes.shapes]}"
             lines.append(line)
     return "\n".join(lines)
+
+
+def drop_empty_items(package: Path) -> None:
+    """Remove Manifest.json entries whose folder is empty: git does not keep empty folders, and Core ML
+    refuses a package whose manifest names an item that is missing ("Item does not exist")."""
+    manifest_path = package / "Manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    entries = manifest["itemInfoEntries"]
+    for key, item in list(entries.items()):
+        path = package / "Data" / item["path"]
+        if path.is_dir() and not any(path.iterdir()):
+            path.rmdir()
+            del entries[key]
+    manifest_path.write_text(json.dumps(manifest, indent=4) + "\n")
