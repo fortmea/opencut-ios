@@ -371,6 +371,16 @@
         }
       }
     },
+    "A velocidade mínima é 0,1x. Aumente a velocidade do clipe ou escolha menos quadros." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The minimum speed is 0.1x. Raise the clip's speed or choose fewer frames."
+          }
+        }
+      }
+    },
     "A voz é gerada no aparelho, sem rede." : {
       "localizations" : {
         "en" : {
@@ -1201,6 +1211,46 @@
         }
       }
     },
+    "Cria quadros intermediários no dispositivo com o modelo RIFE: o movimento fica fluido em vez de travado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makes in-between frames on the device with the RIFE model: motion stays fluid instead of choppy."
+          }
+        }
+      }
+    },
+    "Criando câmera lenta suave…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creating smooth slow motion…"
+          }
+        }
+      }
+    },
+    "Câmera lenta suave" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smooth slow motion"
+          }
+        }
+      }
+    },
+    "Câmera lenta suave: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smooth slow motion: %@."
+          }
+        }
+      }
+    },
     "Descartar" : {
       "localizations" : {
         "en" : {
@@ -1237,6 +1287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This device does not support Apple Intelligence, which the assistant uses."
+          }
+        }
+      }
+    },
+    "Este clipe já tem quadros demais para ficar mais lento assim." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This clip already has too many frames to slow it down this much."
           }
         }
       }
@@ -2319,6 +2379,16 @@
         }
       }
     },
+    "Instale o pacote RIFE em Modelos, na tela de projetos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install the RIFE pack in Models, on the projects screen."
+          }
+        }
+      }
+    },
     "Instantâneo" : {
       "localizations" : {
         "en" : {
@@ -2965,6 +3035,16 @@
         }
       }
     },
+    "Não foi possível criar os quadros intermediários." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not create the in-between frames."
+          }
+        }
+      }
+    },
     "Não foi possível excluir: %@" : {
       "localizations" : {
         "en" : {
@@ -3151,6 +3231,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The system is still downloading or preparing the Apple Intelligence model. Try again later."
+          }
+        }
+      }
+    },
+    "O pacote de modelo não é compatível com câmera lenta suave." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This model pack does not work with smooth slow motion."
           }
         }
       }
@@ -6333,12 +6423,12 @@
         }
       }
     },
-    "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nExcluir e fechar espaço (trilha principal) apaga o clipe e puxa para trás tudo o que vem depois; Excluir simples deixa o espaço. Inserir vazio põe um trecho vazio na trilha principal.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez.\nCortar início e Cortar fim apagam o que vem antes ou depois do ponto de reprodução (⌘[ e ⌘]); valem também para sobreposições, textos e áudio.\nSilêncios analisa o som dos clipes de vídeo da trilha principal e propõe cortar os silêncios e, se você quiser, palavras de preenchimento (como “hum” ou “um”). Revise a lista, desmarque o que quer manter e toque em Cortar: tudo vira um só passo de desfazer, e o que vem depois é puxado para trás." : {
+    "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Câmera lenta suave, no painel Velocidade, cria quadros intermediários com o modelo RIFE: um pacote opcional (RIFE.opencutmodel.zip, na página Releases do repositório) que você instala em Modelos, na tela de projetos. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nExcluir e fechar espaço (trilha principal) apaga o clipe e puxa para trás tudo o que vem depois; Excluir simples deixa o espaço. Inserir vazio põe um trecho vazio na trilha principal.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez.\nCortar início e Cortar fim apagam o que vem antes ou depois do ponto de reprodução (⌘[ e ⌘]); valem também para sobreposições, textos e áudio.\nSilêncios analisa o som dos clipes de vídeo da trilha principal e propõe cortar os silêncios e, se você quiser, palavras de preenchimento (como “hum” ou “um”). Revise a lista, desmarque o que quer manter e toque em Cortar: tudo vira um só passo de desfazer, e o que vem depois é puxado para trás." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Split cuts the clip at the playhead. Duplicate, Copy, Paste and Delete work on any item; copy and paste also work between projects.\nSpeed goes from 0.1x to 10x and has curves such as Hero and Jump. Volume, Animation, Filters, Adjust, Effects, Crop, Mask, Chroma key and Remove background are on the tool bar.\nStabilise, Freeze and Reverse take a few seconds on long clips.\nDelete and close gap (main track) deletes the clip and pulls everything after it back; plain Delete leaves the space. Insert gap puts an empty stretch on the main track.\nSelect opens multi-select, to apply one action to several clips at once.\nTrim start and Trim end remove what comes before or after the playhead (⌘[ and ⌘]); they also work on overlays, texts and audio.\nSilences analyses the sound of the video clips on the main track and suggests cutting the silences and, if you want, filler words (such as “um” or “hum”). Review the list, deselect what you want to keep and tap Cut: it is all one undo step, and what comes after is pulled back."
+            "value" : "Split cuts the clip at the playhead. Duplicate, Copy, Paste and Delete work on any item; copy and paste also work between projects.\nSpeed goes from 0.1x to 10x and has curves such as Hero and Jump. Smooth slow motion, in the Speed panel, makes in-between frames with the RIFE model: an optional pack (RIFE.opencutmodel.zip, on the repository's Releases page) that you install in Models, on the projects screen. Volume, Animation, Filters, Adjust, Effects, Crop, Mask, Chroma key and Remove background are on the tool bar.\nStabilise, Freeze and Reverse take a few seconds on long clips.\nDelete and close gap (main track) deletes the clip and pulls everything after it back; plain Delete leaves the space. Insert gap puts an empty stretch on the main track.\nSelect opens multi-select, to apply one action to several clips at once.\nTrim start and Trim end remove what comes before or after the playhead (⌘[ and ⌘]); they also work on overlays, texts and audio.\nSilences analyses the sound of the video clips on the main track and suggests cutting the silences and, if you want, filler words (such as “um” or “hum”). Review the list, deselect what you want to keep and tap Cut: it is all one undo step, and what comes after is pulled back."
           }
         }
       }

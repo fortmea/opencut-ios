@@ -18,7 +18,7 @@ Com um clipe selecionado, a barra de ferramentas mostra tudo o que dá para faze
 |---|---|
 | Dividir | Corta o clipe no ponto de reprodução |
 | Cortar início / Cortar fim | Apaga o que vem antes / depois do ponto de reprodução (clipes, sobreposições, textos e áudio) |
-| Velocidade | 0,1x a 10x mantendo o tom, e curvas como Herói e Salto |
+| Velocidade | 0,1x a 10x mantendo o tom, curvas como Herói e Salto, e câmera lenta suave |
 | Volume | Volume e silenciar |
 | Animação | Entrada e saída |
 | Filtros, Ajustar, Efeitos | Aparência do clipe |
@@ -37,6 +37,14 @@ Com um clipe selecionado, a barra de ferramentas mostra tudo o que dá para faze
 | Inserir vazio | Põe um trecho vazio de 1 s na trilha principal, no ponto de reprodução; ele mostra o fundo da tela, pode ser aparado e dividido como um clipe |
 
 <img class="shot" src="{{ '/assets/shots/panel-speed-pt.png' | relative_url }}" alt="panel-speed">
+
+### Câmera lenta suave
+
+Ao desacelerar um vídeo, os quadros se repetem e o movimento fica travado. **Câmera lenta suave**, no painel **Velocidade** (clipes de vídeo da trilha principal ou sobreposições), cria **no aparelho** os quadros que faltam entre cada par de quadros originais, com o modelo de interpolação RIFE. Escolha **0.5x**, **0.25x** ou **0.125x** (2, 4 ou 8 vezes mais quadros).
+
+O app grava um novo arquivo de vídeo (no máximo 1920 pixels no lado maior) e o coloca no lugar da mídia do clipe; a velocidade do clipe é dividida pelo mesmo fator. O som acompanha a velocidade sem mudar o tom, como em qualquer clipe desacelerado. Uma barra mostra o andamento e dá para cancelar; o resultado é **um único passo de desfazer**. A velocidade final não pode ficar abaixo de 0,1x, e a curva de velocidade continua valendo.
+
+O modelo RIFE não vem com o app: é um **pacote de modelo** opcional. Baixe `RIFE.opencutmodel.zip` na página **Releases** do repositório, abra o arquivo no app Arquivos (ele vira a pasta `RIFE.opencutmodel`) e instale-a em **Modelos**, na tela de projetos. Sem o pacote, os botões ficam desligados e o painel avisa onde instalar. Em clipes longos ou em 8×, o processamento pode levar alguns minutos.
 
 ### Recorte, rostos e reenquadrar
 

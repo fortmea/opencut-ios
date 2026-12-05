@@ -88,6 +88,8 @@ final class EditorModel {
     private(set) var busyCancellable = false
     /// The Vision analysis in progress (auto reframe, face search; `EditorModel+Vision.swift`).
     @ObservationIgnored var visionTask: Task<Void, Never>?
+    /// The smooth slow motion render in progress (`EditorModel+SlowMotion.swift`), cancellable from the busy overlay.
+    @ObservationIgnored var slowMotionTask: Task<Void, Never>?
     /// Waiting for taps on the preview that pick the objects to keep (object cutout).
     var cutoutPicking = false
 
@@ -249,6 +251,7 @@ final class EditorModel {
         trackingTask?.cancel()
         visionTask?.cancel()
         autoEditTask?.cancel()
+        slowMotionTask?.cancel()
         TimelineMediaCache.shared.removeAll()
         if let take = recorder.stop() {
             // A take in progress is kept: it becomes a voice-over before the project is saved and cleaned.
@@ -910,6 +913,7 @@ final class EditorModel {
         trackingTask?.cancel()
         visionTask?.cancel()
         autoEditTask?.cancel()
+        slowMotionTask?.cancel()
     }
 
     private func runCaptions(language: String, karaoke: Bool) async {

@@ -146,6 +146,9 @@ private struct SpeedPanel: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+                if model.selectedClip?.media.kind == .video, model.selectedClip?.isCompound == false {
+                    SlowMotionSection(model: model)
+                }
                 Text("O som acompanha a velocidade sem mudar o tom.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
