@@ -240,6 +240,15 @@ struct EditorToolbar: View {
         ToolButton(title: "Remover fundo", symbol: "person.and.background.dotted", isOn: clip?.removeBackground == true) {
             model.updateSelectedClip { $0.removeBackground.toggle() }
         }
+        ToolButton(title: "Isolar", symbol: "lasso", isOn: clip?.cutsOutObjects == true, isEnabled: !isGroup, reason: openGroup) {
+            model.panel = .cutout
+        }
+        ToolButton(title: "Rostos", symbol: "face.dashed", isOn: clip?.faceBlur != nil, isEnabled: isVideo, reason: videoOnly) {
+            model.panel = .faceBlur
+        }
+        if isMain {
+            ToolButton(title: "Reenquadrar", symbol: "viewfinder", isEnabled: isVideo, reason: videoOnly) { model.autoReframeSelected() }
+        }
         ToolButton(title: "Estabilizar", symbol: "gyroscope", isOn: clip?.stabilization != nil, isEnabled: isVideo, reason: videoOnly) {
             Task { await model.toggleStabilization() }
         }

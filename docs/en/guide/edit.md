@@ -26,6 +26,9 @@ With a clip selected, the tool bar shows everything you can do with it.
 | Blend | Blend modes (overlays only) |
 | Mask | Circle, rectangle, linear and mirror, with feathering |
 | Chroma key, Remove background | Removes a colour or the person's background |
+| Isolate | Cuts people or any prominent object out of the background; tap the picture to choose which objects stay |
+| Faces | Finds the clip's faces and blurs or pixelates them, following each one |
+| Reframe | Main track only: zooms the video to fill the frame's shape and follows the subject |
 | Stabilise, Freeze, Reverse | Takes a few seconds on long clips |
 | Extract audio | Separates the sound from the video |
 | Replace | Swaps the media keeping its place and settings |
@@ -34,6 +37,16 @@ With a clip selected, the tool bar shows everything you can do with it.
 | Insert gap | Adds a 1 s empty stretch to the main track at the playhead; it shows the canvas background and can be trimmed and split like a clip |
 
 <img class="shot" src="{{ '/assets/shots/panel-speed-en.png' | relative_url }}" alt="panel-speed">
+
+### Cutout, faces and reframe
+
+These features use the device's own image recognition; nothing is sent to the internet.
+
+**Isolate** opens the **Remove background** options. With **People**, the background behind people disappears (as before). With **Object**, any prominent object stays, such as an animal, a product or a person. With several objects in the picture, tap **Pick on the picture** and tap the objects that should stay; tapping again next to a picked point unpicks it, and **Done** ends picking. **All** keeps every object again. If the object moves, the app keeps the object closest to the picked point.
+
+**Faces** (video clips) looks for the faces in the whole clip and follows them. Choose **Blur** or **Pixels** and the **Intensity**; each face found has a switch to turn it on or off, and the arrow moves the playhead to where it shows. **Search again** runs the search again (for example after trimming the clip).
+
+**Reframe** (video clips on the main track) is for when the clip's shape differs from the frame, such as a landscape video in a 9:16 frame. The app looks at the whole video (faces first, otherwise what draws the eye most), zooms the clip to fill the frame and creates position keyframes that follow the subject smoothly. A bar shows the progress and you can cancel; the result is a single undo step, and the keyframes can be adjusted later in the Transform panel.
 
 ### Copy and paste
 

@@ -24,6 +24,7 @@ struct PreviewArea: View {
                         .overlay { selectionFrame(canvas: canvas) }
                         .overlay { guideLines(canvas: canvas) }
                         .overlay(alignment: .top) { subjectHint }
+                        .overlay(alignment: .top) { CutoutPickHint(model: model) }
                         .contentShape(Rectangle())
                         .onTapGesture { location in tap(at: location, canvas: canvas) }
                         .gesture(manipulation(canvas: canvas), isEnabled: model.selectedMotion != nil)
@@ -159,6 +160,10 @@ struct PreviewArea: View {
     private func tap(at location: CGPoint, canvas: CGSize) {
         if model.subjectPicking {
             model.pickSubject(atCanvas: CGPoint(x: location.x / max(1, canvas.width), y: location.y / max(1, canvas.height)))
+            return
+        }
+        if model.cutoutPicking {
+            model.pickCutout(atCanvas: CGPoint(x: location.x / max(1, canvas.width), y: location.y / max(1, canvas.height)))
             return
         }
         let time = model.time

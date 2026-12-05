@@ -171,6 +171,16 @@
         }
       }
     },
+    "%lld objeto(s) escolhido(s)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld object(s) picked."
+          }
+        }
+      }
+    },
     "%lld projeto(s) não puderam ser lidos." : {
       "localizations" : {
         "pt-BR" : {
@@ -207,6 +217,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld rosto(s) encontrado(s)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld face(s) found."
           }
         }
       }
@@ -947,6 +967,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cut and adjust"
+          }
+        }
+      }
+    },
+    "Desfocar rostos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blur faces"
+          }
+        }
+      }
+    },
+    "Escolher na imagem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick on the picture"
+          }
+        }
+      }
+    },
+    "Estilo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style"
           }
         }
       }
@@ -2049,6 +2099,36 @@
         }
       }
     },
+    "Ir até o rosto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to the face"
+          }
+        }
+      }
+    },
+    "Isolar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isolate"
+          }
+        }
+      }
+    },
+    "Isolar abre as opções de Remover fundo: Pessoas recorta quem aparece no vídeo; Objeto mantém qualquer objeto em destaque. Com Objeto, Escolher na imagem deixa você tocar nos objetos que ficam; Todos volta a manter todos.\nRostos procura e segue os rostos de um clipe de vídeo e os esconde com Desfoque ou Pixels; cada rosto pode ser ligado ou desligado.\nReenquadrar (trilha principal) amplia um vídeo de outro formato para preencher o quadro e cria keyframes que seguem rostos ou o que mais chama a atenção.\nTudo roda no aparelho, mostra o progresso e pode ser cancelado; o resultado é um passo de desfazer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isolate opens the Remove background options: People cuts out whoever is in the video; Object keeps any prominent object. With Object, Pick on the picture lets you tap the objects that stay; All keeps every object again.\nFaces finds and follows the faces of a video clip and hides them with Blur or Pixels; each face can be turned on or off.\nReframe (main track) zooms a video of another shape to fill the frame and creates keyframes that follow faces or what draws the eye most.\nEverything runs on the device, shows its progress and can be cancelled; the result is one undo step."
+          }
+        }
+      }
+    },
     "Largura" : {
       "localizations" : {
         "en" : {
@@ -2195,6 +2275,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep OpenCut open until it finishes."
+          }
+        }
+      }
+    },
+    "Manter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep"
           }
         }
       }
@@ -2475,6 +2565,26 @@
         }
       }
     },
+    "Nenhum rosto encontrado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No face found."
+          }
+        }
+      }
+    },
+    "Nenhum rosto ou objeto encontrado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No face or object found."
+          }
+        }
+      }
+    },
     "Nenhuma" : {
       "localizations" : {
         "en" : {
@@ -2715,6 +2825,16 @@
         }
       }
     },
+    "O clipe já tem o formato do quadro." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The clip already has the frame's shape."
+          }
+        }
+      }
+    },
     "O efeito é aplicado ao áudio selecionado, no aparelho. Use Desfazer para voltar ao original." : {
       "localizations" : {
         "en" : {
@@ -2795,12 +2915,32 @@
         }
       }
     },
+    "Objeto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Object"
+          }
+        }
+      }
+    },
     "Opacidade" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opacity"
+          }
+        }
+      }
+    },
+    "Os rostos são encontrados e seguidos no aparelho. Desligue um rosto para deixá-lo à mostra." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faces are found and followed on the device. Turn a face off to leave it visible."
           }
         }
       }
@@ -2845,12 +2985,42 @@
         }
       }
     },
+    "Pessoas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People"
+          }
+        }
+      }
+    },
+    "Pessoas recorta quem aparece no vídeo. Objeto recorta qualquer objeto em destaque, como um animal ou uma coisa; toque na imagem para escolher quais ficam." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People cuts out whoever is in the video. Object cuts out any prominent object, such as an animal or a thing; tap the picture to choose which ones stay."
+          }
+        }
+      }
+    },
     "Pixelado" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pixelated"
+          }
+        }
+      }
+    },
+    "Pixels" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixels"
           }
         }
       }
@@ -2971,6 +3141,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Looking for beats…"
+          }
+        }
+      }
+    },
+    "Procurando rostos no dispositivo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for faces on the device…"
+          }
+        }
+      }
+    },
+    "Procurar de novo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search again"
+          }
+        }
+      }
+    },
+    "Procurar rostos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find faces"
           }
         }
       }
@@ -3201,6 +3401,16 @@
         }
       }
     },
+    "Recorte, rostos e reenquadrar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cutout, faces and reframe"
+          }
+        }
+      }
+    },
     "Recuperar" : {
       "localizations" : {
         "en" : {
@@ -3237,6 +3447,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reduce noise"
+          }
+        }
+      }
+    },
+    "Reenquadrado: %lld keyframes criados." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reframed: %lld keyframes created."
+          }
+        }
+      }
+    },
+    "Reenquadrando no dispositivo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reframing on the device…"
+          }
+        }
+      }
+    },
+    "Reenquadrar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reframe"
           }
         }
       }
@@ -3367,6 +3607,26 @@
         }
       }
     },
+    "Rosto %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face %lld"
+          }
+        }
+      }
+    },
+    "Rostos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faces"
+          }
+        }
+      }
+    },
     "Rotação" : {
       "localizations" : {
         "en" : {
@@ -3473,6 +3733,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select"
+          }
+        }
+      }
+    },
+    "Selecione um clipe de vídeo da trilha principal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a video clip on the main track."
           }
         }
       }
@@ -3797,6 +4067,26 @@
         }
       }
     },
+    "Todos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All"
+          }
+        }
+      }
+    },
+    "Todos os objetos em destaque ficam." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every prominent object stays."
+          }
+        }
+      }
+    },
     "Topo" : {
       "localizations" : {
         "en" : {
@@ -3833,6 +4123,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap Audio to add music or a voice-over"
+          }
+        }
+      }
+    },
+    "Toque nos objetos que ficam" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the objects to keep"
           }
         }
       }

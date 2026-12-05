@@ -107,6 +107,9 @@ struct FrameRenderer {
             if let orientation = CGImagePropertyOrientation(rawValue: orientation), orientation != .up {
                 image = atOrigin(image.oriented(orientation))
             }
+            if let faceBlur = clip.faceBlur, faceBlur.faces.contains(where: \.isOn) {
+                image = FaceBlurRenderer.apply(faceBlur, to: image, sourceTime: clip.sourceStart + clip.sourceOffset(atLocal: local))
+            }
             if let stabilization = clip.stabilization {
                 image = Stabilizer.apply(stabilization, to: image, sourceTime: clip.sourceStart + clip.sourceOffset(atLocal: local))
             }
@@ -145,7 +148,13 @@ struct FrameRenderer {
         if let key = clip.chromaKey {
             image = ChromaKeyer.apply(key, to: image, cube: caches.chromaCube(key))
         }
-        if clip.removeBackground {
+        if clip.cutsOutObjects {
+            // A photo is the same picture all along; a video or group changes with time.
+            let still = clip.isPhoto && !clip.isCompound
+            let key = ObjectSegmenter.Key(clip: clip, sourceTime: still ? 0 : clip.sourceStart + clip.sourceOffset(atLocal: local),
+                                          size: image.extent.size)
+            image = caches.objectSegmenter.cutOut(image, picks: Cutout.shownPicks(of: clip), key: key)
+        } else if clip.removeBackground {
             image = caches.segmenter.cutOut(image)
         }
         if let mask = clip.mask {

@@ -20,6 +20,8 @@ extension Panel {
         case (.crop, .mainClip), (.crop, .overlayClip): true
         case (.mask, .mainClip), (.mask, .overlayClip): true
         case (.chromaKey, .mainClip), (.chromaKey, .overlayClip): true
+        case (.cutout, .mainClip), (.cutout, .overlayClip): true
+        case (.faceBlur, .mainClip), (.faceBlur, .overlayClip): true
         case (.blend, .overlayClip): true
         case (.animation, .mainClip), (.animation, .overlayClip), (.animation, .text), (.animation, .sticker): true
         case (.transform, .mainClip), (.transform, .overlayClip), (.transform, .text), (.transform, .sticker): true

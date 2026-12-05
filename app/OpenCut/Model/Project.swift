@@ -265,6 +265,12 @@ struct Clip: Codable, Sendable, Hashable, Identifiable, VisualItem {
     var mask: ClipMask?
     var stabilization: ClipStabilization?
     var removeBackground = false
+    /// What "Remover fundo" keeps; nil (and projects saved before the choice existed) means people.
+    var cutoutSubject: CutoutSubject?
+    /// Points that pick the objects to keep when cutting out objects; nil or empty keeps every object.
+    var cutoutPicks: [CutoutPoint]?
+    /// Faces hidden by a blur that follows them; nil when off.
+    var faceBlur: FaceBlur?
     var animationIn = ItemAnimation()
     var animationOut = ItemAnimation()
     var keyframes: [Keyframe] = []
