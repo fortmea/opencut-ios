@@ -358,6 +358,7 @@ extension Clip {
             "animOut=\(animationOut.kind.rawValue)", "stab=\(stabilization == nil ? 0 : 1)",
             "transition=\(transitionOut?.kind.rawValue ?? "")", "fadeIn=\(String(format: "%.1f", fadeIn))",
             "group=\(compound?.clips.count ?? 0)",
+            "cutout=\(cutoutSubject?.rawValue ?? "")", "picks=\(cutoutPicks?.count ?? 0)", "faces=\(faceBlur?.faces.count ?? -1)",
         ].joined(separator: ";")
     }
 }

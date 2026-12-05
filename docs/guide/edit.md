@@ -26,6 +26,9 @@ Com um clipe selecionado, a barra de ferramentas mostra tudo o que dá para faze
 | Mistura | Modos de mistura (só sobreposições) |
 | Máscara | Círculo, retângulo, linear e espelho, com suavização |
 | Chroma key, Remover fundo | Tira uma cor ou a pessoa do fundo |
+| Isolar | Recorta do fundo as pessoas ou qualquer objeto em destaque; toque na imagem para escolher quais objetos ficam |
+| Rostos | Encontra os rostos do clipe e os desfoca ou pixela, seguindo cada um |
+| Reenquadrar | Só na trilha principal: amplia o vídeo para preencher o formato do quadro e segue o assunto |
 | Estabilizar, Congelar, Inverter | Leva alguns segundos em clipes longos |
 | Extrair áudio | Separa o som do vídeo |
 | Substituir | Troca a mídia mantendo o lugar e os ajustes |
@@ -34,6 +37,16 @@ Com um clipe selecionado, a barra de ferramentas mostra tudo o que dá para faze
 | Inserir vazio | Põe um trecho vazio de 1 s na trilha principal, no ponto de reprodução; ele mostra o fundo da tela, pode ser aparado e dividido como um clipe |
 
 <img class="shot" src="{{ '/assets/shots/panel-speed-pt.png' | relative_url }}" alt="panel-speed">
+
+### Recorte, rostos e reenquadrar
+
+Estes recursos usam o reconhecimento de imagem do próprio aparelho; nada é enviado para a internet.
+
+**Isolar** abre as opções de **Remover fundo**. Em **Pessoas**, o fundo atrás das pessoas some (como antes). Em **Objeto**, qualquer objeto em destaque fica, como um animal, um produto ou uma pessoa. Com vários objetos na imagem, toque em **Escolher na imagem** e toque nos objetos que devem ficar; tocar de novo perto de um ponto escolhido o desmarca, e **Concluir** fecha a escolha. **Todos** volta a manter todos os objetos. Se o objeto se mover, o app fica com o objeto mais perto do ponto escolhido.
+
+**Rostos** (clipes de vídeo) procura os rostos do clipe inteiro e os segue. Escolha **Desfoque** ou **Pixels** e a **Intensidade**; cada rosto encontrado tem um botão para ligar ou desligar, e a seta leva o cursor até onde ele aparece. **Procurar de novo** refaz a busca (por exemplo, depois de aparar o clipe).
+
+**Reenquadrar** (clipes de vídeo da trilha principal) serve quando o formato do clipe é diferente do quadro, como um vídeo horizontal num quadro 9:16. O app olha o vídeo inteiro (rostos primeiro, senão o que mais chama a atenção), amplia o clipe para preencher o quadro e cria keyframes de posição que acompanham o assunto com movimento suave. Uma barra mostra o andamento e dá para cancelar; o resultado é um único passo de desfazer, e os keyframes podem ser ajustados depois no painel Transformar.
 
 ### Copiar e colar
 

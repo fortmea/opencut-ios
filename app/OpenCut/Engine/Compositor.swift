@@ -71,6 +71,7 @@ final class RenderCaches: @unchecked Sendable {
     private var cubes: [ChromaKey: Data] = [:]
     private var luts: [URL: (size: Int, data: Data)?] = [:]
     let segmenter = Segmenter()
+    let objectSegmenter = ObjectSegmenter()
 
     /// A photo, upright and at most 4096 pixels on its long side.
     func photo(_ url: URL) -> CIImage? {

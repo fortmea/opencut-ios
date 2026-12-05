@@ -7,6 +7,7 @@ enum Panel: String, Identifiable, Sendable {
     case speed, volume, animation, filters, adjust, effects, text, transition
     case canvas, background, export, captions, stickers, transform, crop, chromaKey, blend, voiceover, mask, speech, voiceEffects, beats
     case assistant
+    case cutout, faceBlur
 
     var id: String { rawValue }
 }
@@ -29,6 +30,7 @@ final class EditorModel {
             guard selection != oldValue else { return }
             // A gesture on the old selection can no longer finish (its handles are gone).
             endDanglingInteraction()
+            if cutoutPicking { cutoutPicking = false }
             // Tool panels follow the new item when they can edit it; the others close.
             if panel != .export, panel != .canvas, panel?.follows(selectionKind) != true { panel = nil }
         }
@@ -80,6 +82,10 @@ final class EditorModel {
     /// Waiting for a tap on the preview that names the subject to follow.
     private(set) var subjectPicking = false
     private(set) var busyCancellable = false
+    /// The Vision analysis in progress (auto reframe, face search; `EditorModel+Vision.swift`).
+    @ObservationIgnored var visionTask: Task<Void, Never>?
+    /// Waiting for taps on the preview that pick the objects to keep (object cutout).
+    var cutoutPicking = false
 
     init(project: Project, store: ProjectStore, permissions: any PermissionProvider = LivePermissions(),
          proxyGenerator: ProxyQueue.Generator? = nil, recorder: VoiceRecorder = VoiceRecorder()) {
@@ -237,6 +243,7 @@ final class EditorModel {
         proxyQueue?.cancel()
         captionTask?.cancel()
         trackingTask?.cancel()
+        visionTask?.cancel()
         TimelineMediaCache.shared.removeAll()
         if let take = recorder.stop() {
             // A take in progress is kept: it becomes a voice-over before the project is saved and cleaned.
@@ -895,6 +902,7 @@ final class EditorModel {
     func cancelBusy() {
         captionTask?.cancel()
         trackingTask?.cancel()
+        visionTask?.cancel()
     }
 
     private func runCaptions(language: String, karaoke: Bool) async {
@@ -1293,5 +1301,16 @@ final class EditorModel {
 
     func showBusy(_ text: String?) {
         busy = text
+    }
+
+    /// The busy overlay for a long task run from an extension: text (nil hides it), progress and Cancel.
+    func setBusy(_ text: String?, progress: Double? = nil, cancellable: Bool = false) {
+        busy = text
+        busyProgress = progress
+        busyCancellable = cancellable
+    }
+
+    func setBusyProgress(_ value: Double) {
+        busyProgress = value
     }
 }
