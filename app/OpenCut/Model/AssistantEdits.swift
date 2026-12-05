@@ -367,7 +367,7 @@ extension Project {
     /// The part of `clip` from `from` to `to` seconds after its start (timeline time). A cut closer
     /// than the minimum length to an edge is not made. A compound clip cannot be cut: it is kept whole
     /// when at least half of it is inside, dropped otherwise.
-    static func piece(of clip: Clip, from: Double, to: Double) -> Clip? {
+    static func mainTrackPiece(of clip: Clip, from: Double, to: Double) -> Clip? {
         guard to - from >= Timeline.minimumDuration else { return nil }
         if clip.isCompound { return to - from >= clip.duration / 2 ? clip : nil }
         var part = clip
