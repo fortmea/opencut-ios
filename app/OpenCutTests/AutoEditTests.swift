@@ -300,7 +300,8 @@ struct HighlightTests {
         project.markers = [3]
         let picks = [HighlightPick(clipID: clip.id, order: 0, start: 8, duration: 2, score: 1, sceneStart: 7, sceneEnd: 12),
                      HighlightPick(clipID: clip.id, order: 0, start: 3, duration: 1.5, score: 1, sceneStart: 2, sceneEnd: 5)]
-        #expect(project.applyHighlights(picks))
+        let applied = project.applyHighlights(picks)
+        #expect(applied)
         #expect(project.clips.count == 2)
         #expect(project.clips[0].sourceStart == 8 && project.clips[0].sourceDuration == 2)
         #expect(project.clips[0].speed == 1 && project.clips[0].speedCurve == nil)
@@ -315,7 +316,8 @@ struct HighlightTests {
         var project = Project(name: "Reel")
         project.clips = [Clip(media: video("a.mov"), sourceDuration: 5)]
         let before = project
-        #expect(!project.applyHighlights([HighlightPick(clipID: UUID(), order: 0, start: 0, duration: 2, score: 1, sceneStart: 0, sceneEnd: 2)]))
+        let appliedUnknown = project.applyHighlights([HighlightPick(clipID: UUID(), order: 0, start: 0, duration: 2, score: 1, sceneStart: 0, sceneEnd: 2)])
+        #expect(!appliedUnknown)
         #expect(project == before)
     }
 
@@ -489,7 +491,8 @@ struct SoundProjectTests {
     @Test func togglingALabelledMarkerOffDropsItsLabel() {
         var p = project()
         p.addLabelledMarkers([MarkerLabel(time: 3, text: "Música")])
-        #expect(!p.toggleMarker(at: 3))
+        let toggled = p.toggleMarker(at: 3)
+        #expect(!toggled)
         #expect(p.markerLabels == nil && p.markers == nil)
     }
 
