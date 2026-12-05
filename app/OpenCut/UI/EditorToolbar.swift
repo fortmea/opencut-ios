@@ -191,6 +191,7 @@ struct EditorToolbar: View {
                 .accessibilityIdentifier("tool-Áudio")
         }
         ToolButton(title: "Inserir vazio", symbol: "rectangle.dashed", isEnabled: hasClips) { model.insertGap() }
+        ToolButton(title: "Silêncios", symbol: "waveform.slash", isEnabled: hasClips, reason: addFirst) { model.panel = .silenceCut }
         ToolGroupDivider()
         ToolButton(title: "Texto", symbol: "textformat") { model.addText() }
         ToolButton(title: "Legendas", symbol: "captions.bubble", isEnabled: !model.project.isEmpty, reason: addFirst) { model.panel = .captions }

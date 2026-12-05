@@ -18,6 +18,10 @@ pt: /guide/text/
 
 **Captions** creates automatic captions with the **device's own** speech recognition. If the language has no model on the device, the app says so and does not use the internet. In the captions panel, **Export SRT** shares the captions as an `.srt` file and **Import SRT** replaces the current captions with those of an `.srt` file. You can edit each caption afterwards, like any text.
 
+The panel shows which recognition will be used for the chosen language: **iOS's new speech model** (more precise word timing) when it is installed, otherwise the device's older recognition. If the language has the new model but it is not installed, **Install the system speech model** asks iOS to install it (the system downloads it; the app does not use the internet).
+
+**Translate captions** (in the captions panel) translates the captions **on the device** with Apple's Translation. Pick the language and tap **Replace the captions** (changes the text of each caption, keeping times, style and word-by-word highlight; **Undo** brings the original back) or **Export translated SRT** (makes a translated `.srt` without changing the project, for example to deliver captions in two languages). If a language is missing, the system asks to download it; if the language pair cannot be translated on the device, the app says so.
+
 **Templates** (in the text panel) apply font, colours and in/out animations in one tap: Title, Neon, Typewriter, Lower third, Impact and Bouncy. **Save style** stores the look of the selected text as a template of your own; press and hold one of yours to delete it. Automatic captions have **Word-by-word highlight** (karaoke style): each word changes colour as it is spoken. The option is in the Captions panel and later in each caption's text panel. If you edit a caption's text, the highlight stops.
 
 

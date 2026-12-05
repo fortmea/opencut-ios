@@ -6,6 +6,7 @@ import Observation
 enum Panel: String, Identifiable, Sendable {
     case speed, volume, animation, filters, adjust, effects, text, transition
     case canvas, background, export, captions, stickers, transform, crop, chromaKey, blend, voiceover, mask, speech, voiceEffects, beats
+    case silenceCut
 
     var id: String { rawValue }
 }
@@ -922,7 +923,8 @@ final class EditorModel {
             defer { try? FileManager.default.removeItem(at: sound) }
             try await Captioner.exportSound(of: built, to: sound)
             try Task.checkCancellation()
-            let words = try await Captioner.words(in: sound, locale: Locale(identifier: language), audioSeconds: built.duration)
+            // SpeechAnalyzer when its model is installed, otherwise the older on-device recogniser.
+            let words = try await SpeechTranscription.words(in: sound, locale: Locale(identifier: language), audioSeconds: built.duration)
             let lines = Captioner.lines(from: words)
             guard !lines.isEmpty else { throw CaptionError.noSpeech }
             edit { project in

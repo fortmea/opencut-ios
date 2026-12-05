@@ -35,6 +35,15 @@ Com um clipe selecionado, a barra de ferramentas mostra tudo o que dá para faze
 
 <img class="shot" src="{{ '/assets/shots/panel-speed-pt.png' | relative_url }}" alt="panel-speed">
 
+### Cortar silêncios
+
+**Silêncios** (barra de ferramentas sem seleção) analisa **no aparelho** o som dos clipes de vídeo da trilha principal e propõe trechos para cortar:
+
+- **Silêncios**: onde o som fica abaixo do limite (em dB) por pelo menos o **Silêncio mínimo**; a **Margem** deixa um pouco de silêncio de cada lado para a fala não ficar cortada.
+- **Palavras de preenchimento** (opcional): usa o reconhecimento de fala do aparelho e procura as palavras da lista, que você pode editar (português: é, ãh, hum, tipo, né; inglês: um, uh, like, you know). Palavras que também têm sentido, como "tipo" ou "like", chegam desmarcadas.
+
+Revise a lista (tocar num trecho leva o ponto de reprodução até ele), desmarque o que quer manter e toque em **Cortar**. Os clipes são divididos e os trechos saem como em **Excluir e fechar espaço**: o que vem depois (sobreposições, textos, áudio e marcadores) é puxado para trás, e as legendas que ficavam só dentro de um trecho cortado são apagadas. Tudo vira **um único passo de desfazer**. Fotos, vazios, grupos e clipes sem som (ou silenciados) não são cortados.
+
 ### Copiar e colar
 
 **Copiar** guarda o item e **Colar** (barra de ferramentas sem seleção) o coloca no ponto de reprodução. Funciona **entre projetos**: a mídia é copiada junto.

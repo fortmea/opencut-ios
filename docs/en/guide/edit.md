@@ -35,6 +35,15 @@ With a clip selected, the tool bar shows everything you can do with it.
 
 <img class="shot" src="{{ '/assets/shots/panel-speed-en.png' | relative_url }}" alt="panel-speed">
 
+### Cut silences
+
+**Silences** (tool bar with nothing selected) analyses **on the device** the sound of the video clips on the main track and suggests stretches to cut:
+
+- **Silences**: where the sound stays under the threshold (in dB) for at least the **Minimum silence**; the **Margin** keeps a little silence on each side so speech does not sound clipped.
+- **Filler words** (optional): uses the device's speech recognition and looks for the words in the list, which you can edit (Portuguese: é, ãh, hum, tipo, né; English: um, uh, like, you know). Words that also have a meaning, such as "tipo" or "like", arrive deselected.
+
+Review the list (tapping a stretch moves the playhead to it), deselect what you want to keep and tap **Cut**. The clips are split and the stretches removed as with **Delete and close gap**: what comes after (overlays, texts, audio and markers) is pulled back, and captions that were entirely inside a removed stretch are deleted. It is all **one undo step**. Photos, gaps, groups and clips without sound (or muted) are never cut.
+
 ### Copy and paste
 
 **Copy** keeps the item and **Paste** (tool bar with nothing selected) puts it at the playhead. It works **between projects**: the media is copied along.

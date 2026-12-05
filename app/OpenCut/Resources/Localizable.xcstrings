@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ s removidos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ s removed."
+          }
+        }
+      }
+    },
     "%@ · %lld" : {
       "localizations" : {
         "en" : {
@@ -131,6 +141,16 @@
         }
       }
     },
+    "%lld de %lld trechos marcados (%@ s)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld stretches selected (%3$@ s)."
+          }
+        }
+      }
+    },
     "%lld legendas criadas." : {
       "localizations" : {
         "pt-BR" : {
@@ -167,6 +187,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld legendas traduzidas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld captions translated."
           }
         }
       }
@@ -291,12 +321,42 @@
         }
       }
     },
+    "A tradução roda no aparelho. Se faltar um idioma, o sistema pede para baixá-lo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translation runs on the device. If a language is missing, the system asks to download it."
+          }
+        }
+      }
+    },
+    "A trilha principal mudou desde a análise. Analise de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The main track changed since the analysis. Analyse again."
+          }
+        }
+      }
+    },
     "A voz é gerada no aparelho, sem rede." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The voice is generated on the device, with no network."
+          }
+        }
+      }
+    },
+    "Abaixo de" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Below"
           }
         }
       }
@@ -431,12 +491,42 @@
         }
       }
     },
+    "Analisa o som dos clipes da trilha principal no aparelho. Nada é cortado antes de você revisar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyses the sound of the main track's clips on the device. Nothing is cut before you review it."
+          }
+        }
+      }
+    },
     "Analisando o movimento…" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Analysing the motion…"
+          }
+        }
+      }
+    },
+    "Analisando o som no dispositivo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysing the sound on the device…"
+          }
+        }
+      }
+    },
+    "Analisar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analyse"
           }
         }
       }
@@ -941,12 +1031,92 @@
         }
       }
     },
+    "Cortar %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut %lld"
+          }
+        }
+      }
+    },
     "Cortar e ajustar" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cut and adjust"
+          }
+        }
+      }
+    },
+    "Cortar silêncios" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut silences"
+          }
+        }
+      }
+    },
+    "Desmarcar todos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect all"
+          }
+        }
+      }
+    },
+    "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nExcluir e fechar espaço (trilha principal) apaga o clipe e puxa para trás tudo o que vem depois; Excluir simples deixa o espaço. Inserir vazio põe um trecho vazio na trilha principal.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez.\nCortar início e Cortar fim apagam o que vem antes ou depois do ponto de reprodução (⌘[ e ⌘]); valem também para sobreposições, textos e áudio.\nSilêncios analisa o som dos clipes de vídeo da trilha principal e propõe cortar os silêncios e, se você quiser, palavras de preenchimento (como “hum” ou “um”). Revise a lista, desmarque o que quer manter e toque em Cortar: tudo vira um só passo de desfazer, e o que vem depois é puxado para trás." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split cuts the clip at the playhead. Duplicate, Copy, Paste and Delete work on any item; copy and paste also work between projects.\nSpeed goes from 0.1x to 10x and has curves such as Hero and Jump. Volume, Animation, Filters, Adjust, Effects, Crop, Mask, Chroma key and Remove background are on the tool bar.\nStabilise, Freeze and Reverse take a few seconds on long clips.\nDelete and close gap (main track) deletes the clip and pulls everything after it back; plain Delete leaves the space. Insert gap puts an empty stretch on the main track.\nSelect opens multi-select, to apply one action to several clips at once.\nTrim start and Trim end remove what comes before or after the playhead (⌘[ and ⌘]); they also work on overlays, texts and audio.\nSilences analyses the sound of the video clips on the main track and suggests cutting the silences and, if you want, filler words (such as “um” or “hum”). Review the list, deselect what you want to keep and tap Cut: it is all one undo step, and what comes after is pulled back."
+          }
+        }
+      }
+    },
+    "Este idioma não tem reconhecimento de fala no aparelho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This language has no speech recognition on the device."
+          }
+        }
+      }
+    },
+    "Este idioma precisa do modelo de fala do sistema. Instale-o para gerar legendas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This language needs the system speech model. Install it to make captions."
+          }
+        }
+      }
+    },
+    "Este par de idiomas não pode ser traduzido no aparelho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This language pair cannot be translated on the device."
+          }
+        }
+      }
+    },
+    "Exportar SRT traduzido" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export translated SRT"
           }
         }
       }
@@ -1309,16 +1479,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Split"
-          }
-        }
-      }
-    },
-    "Dividir corta o clipe no ponto de reprodução. Duplicar, Copiar, Colar e Excluir funcionam em qualquer item; copiar e colar também vale entre projetos.\nVelocidade vai de 0,1x a 10x e tem curvas como Herói e Salto. Volume, Animação, Filtros, Ajustar, Efeitos, Recortar, Máscara, Chroma key e Remover fundo estão na barra de ferramentas.\nEstabilizar, Congelar e Inverter levam alguns segundos em clipes longos.\nSelecionar abre a seleção múltipla, para aplicar uma ação a vários clipes de uma vez.\nCortar início e Cortar fim apagam o que vem antes ou depois do ponto de reprodução (⌘[ e ⌘]); valem também para sobreposições, textos e áudio." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Split cuts the clip at the playhead. Duplicate, Copy, Paste and Delete work on any item; copy and paste also work between projects.\nSpeed goes from 0.1x to 10x and has curves such as Hero and Jump. Volume, Animation, Filters, Adjust, Effects, Crop, Mask, Chroma key and Remove background are on the tool bar.\nStabilise, Freeze and Reverse take a few seconds on long clips.\nSelect opens multi-select, to apply one action to several clips at once.\nTrim start and Trim end remove what comes before or after the playhead (⌘[ and ⌘]); they also work on overlays, texts and audio."
           }
         }
       }
@@ -1999,6 +2159,16 @@
         }
       }
     },
+    "Instalar modelo de fala do sistema" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install the system speech model"
+          }
+        }
+      }
+    },
     "Instantâneo" : {
       "localizations" : {
         "en" : {
@@ -2265,6 +2435,16 @@
         }
       }
     },
+    "Marcar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select"
+          }
+        }
+      }
+    },
     "Marcar batidas" : {
       "localizations" : {
         "en" : {
@@ -2281,6 +2461,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mark again"
+          }
+        }
+      }
+    },
+    "Marcar todos" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select all"
+          }
+        }
+      }
+    },
+    "Margem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Margin"
           }
         }
       }
@@ -2331,6 +2531,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blend"
+          }
+        }
+      }
+    },
+    "Modelo de fala novo do aparelho: tempos de palavra mais precisos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New on-device speech model: more precise word timing."
           }
         }
       }
@@ -2415,6 +2625,16 @@
         }
       }
     },
+    "Nada para cortar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to cut."
+          }
+        }
+      }
+    },
     "Nada para dividir no cursor." : {
       "localizations" : {
         "en" : {
@@ -2441,6 +2661,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "None"
+          }
+        }
+      }
+    },
+    "Nenhum clipe de vídeo com som na trilha principal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No video clip with sound on the main track."
           }
         }
       }
@@ -2475,6 +2705,16 @@
         }
       }
     },
+    "Nenhum trecho marcado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No stretch selected."
+          }
+        }
+      }
+    },
     "Nenhuma" : {
       "localizations" : {
         "en" : {
@@ -2501,6 +2741,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No speech found."
+          }
+        }
+      }
+    },
+    "Nenhuma legenda foi traduzida." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No caption was translated."
           }
         }
       }
@@ -2605,6 +2855,16 @@
         }
       }
     },
+    "Não foi possível instalar o modelo: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not install the model: %@"
+          }
+        }
+      }
+    },
     "Não foi possível ler o arquivo." : {
       "localizations" : {
         "en" : {
@@ -2621,6 +2881,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not build the composition."
+          }
+        }
+      }
+    },
+    "Não foi possível reconhecer o idioma das legendas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not recognise the language of the captions."
           }
         }
       }
@@ -2651,6 +2921,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not save: %@"
+          }
+        }
+      }
+    },
+    "Não há legendas para traduzir." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no captions to translate."
           }
         }
       }
@@ -2805,12 +3085,42 @@
         }
       }
     },
+    "Os idiomas não estão instalados. Permita o download quando o sistema pedir e tente de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The languages are not installed. Allow the download when the system asks and try again."
+          }
+        }
+      }
+    },
     "P&B forte" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Strong B&W"
+          }
+        }
+      }
+    },
+    "Palavras de preenchimento" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filler words"
+          }
+        }
+      }
+    },
+    "Palavras, separadas por vírgula" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Words, separated by commas"
           }
         }
       }
@@ -3577,6 +3887,36 @@
         }
       }
     },
+    "Silêncio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silence"
+          }
+        }
+      }
+    },
+    "Silêncio mínimo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum silence"
+          }
+        }
+      }
+    },
+    "Silêncios" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silences"
+          }
+        }
+      }
+    },
     "Simples" : {
       "localizations" : {
         "en" : {
@@ -3687,6 +4027,26 @@
         }
       }
     },
+    "Substituir as legendas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace the captions"
+          }
+        }
+      }
+    },
+    "Substituir troca o texto de cada legenda e mantém os tempos e o estilo; Desfazer volta ao original. Exportar SRT traduzido não muda o projeto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace changes the text of each caption and keeps its times and style; Undo brings the original back. Export translated SRT does not change the project."
+          }
+        }
+      }
+    },
     "Sumir gradualmente" : {
       "localizations" : {
         "en" : {
@@ -3767,12 +4127,12 @@
         }
       }
     },
-    "Texto adiciona um texto no ponto de reprodução; toque em Editar para mudar o conteúdo, a fonte, as cores e o estilo. Stickers são emojis que se comportam como texto.\nLegendas cria legendas automáticas com o reconhecimento de fala do próprio aparelho. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet." : {
+    "Texto adiciona um texto no ponto de reprodução; toque em Editar para mudar o conteúdo, a fonte, as cores e o estilo. Stickers são emojis que se comportam como texto.\nLegendas cria legendas automáticas com o reconhecimento de fala do próprio aparelho: o modelo de fala novo do iOS quando ele está instalado (o painel mostra qual é usado e pode pedir ao sistema para instalar o modelo) ou, se não, o reconhecimento antigo. Se o idioma não tiver modelo no aparelho, o app avisa e não usa a internet. Exportar SRT compartilha as legendas num arquivo .srt; Importar SRT troca as legendas pelas de um arquivo .srt.\nTraduzir legendas traduz no aparelho para o idioma escolhido: Substituir as legendas troca o texto e mantém tempos e estilo (Desfazer volta ao original); Exportar SRT traduzido gera um .srt sem mudar o projeto. Se faltar um idioma, o sistema pede para baixá-lo.\nModelos aplicam fonte, cores e animações de uma vez; Salvar estilo guarda o seu. Nas legendas, Destaque palavra por palavra muda a cor de cada palavra quando ela é falada." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Text adds a text at the playhead; tap Edit to change the content, font, colours and style. Stickers are emojis that behave like text.\nCaptions creates automatic captions with the device's own speech recognition. If the language has no model on the device, the app says so and does not use the internet."
+            "value" : "Text adds a text at the playhead; tap Edit to change the content, font, colours and style. Stickers are emojis that behave like text.\nCaptions creates automatic captions with the device's own speech recognition: iOS's new speech model when it is installed (the panel shows which one is used and can ask the system to install the model), otherwise the older recognition. If the language has no model on the device, the app says so and does not use the internet. Export SRT shares the captions as an .srt file; Import SRT replaces the captions with those of an .srt file.\nTranslate captions translates on the device into the language you pick: Replace the captions changes the text and keeps times and style (Undo brings the original back); Export translated SRT makes an .srt without changing the project. If a language is missing, the system asks to download it.\nTemplates apply font, colours and animations at once; Save style keeps yours. On captions, Word-by-word highlight changes the colour of each word as it is spoken."
           }
         }
       }
@@ -3837,6 +4197,46 @@
         }
       }
     },
+    "Traduzindo…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translating…"
+          }
+        }
+      }
+    },
+    "Traduzir legendas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translate captions"
+          }
+        }
+      }
+    },
+    "Traduzir para" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translate to"
+          }
+        }
+      }
+    },
+    "Tradução cancelada." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translation cancelled."
+          }
+        }
+      }
+    },
     "Transferência" : {
       "localizations" : {
         "en" : {
@@ -3883,6 +4283,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thermal"
+          }
+        }
+      }
+    },
+    "Usa o reconhecimento de fala do aparelho. Palavras que também têm sentido (como “tipo” ou “like”) chegam desmarcadas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses the device's speech recognition. Words that also have a meaning (such as “tipo” or “like”) arrive deselected."
+          }
+        }
+      }
+    },
+    "Usando o reconhecimento de fala antigo. O sistema pode instalar o modelo novo para este idioma." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Using the older speech recognition. The system can install the new model for this language."
+          }
+        }
+      }
+    },
+    "Usando o reconhecimento de fala do aparelho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Using the device's speech recognition."
           }
         }
       }
@@ -3963,6 +4393,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vivid"
+          }
+        }
+      }
+    },
+    "Voltar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
           }
         }
       }
