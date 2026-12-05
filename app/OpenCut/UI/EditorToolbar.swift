@@ -195,6 +195,7 @@ struct EditorToolbar: View {
         ToolButton(title: "Texto", symbol: "textformat") { model.addText() }
         ToolButton(title: "Legendas", symbol: "captions.bubble", isEnabled: !model.project.isEmpty, reason: addFirst) { model.panel = .captions }
         ToolButton(title: "Stickers", symbol: "face.smiling") { model.panel = .stickers }
+        ToolButton(title: "Assistente", symbol: "wand.and.sparkles") { model.panel = .assistant }
         ToolButton(title: "Sobrepor", symbol: "square.on.square") { pick(.overlay) }
         ToolGroupDivider()
         ToolButton(title: "Filtros", symbol: "camera.filters", isEnabled: hasClips, reason: addFirst) { openForClipAtPlayhead(.filters) }

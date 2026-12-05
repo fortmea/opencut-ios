@@ -61,6 +61,7 @@ struct PanelView: View {
         case .speech: SpeechPanel(model: model)
         case .voiceEffects: VoiceEffectsPanel(model: model)
         case .beats: BeatsPanel(model: model)
+        case .assistant: AssistantPanel(model: model)
         }
     }
 }
