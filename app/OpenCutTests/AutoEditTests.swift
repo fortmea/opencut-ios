@@ -438,6 +438,7 @@ struct SoundDetectionTests {
 }
 
 @Suite("Detected speech and labelled markers in the project")
+@MainActor
 struct SoundProjectTests {
     private func project() -> Project {
         var project = Project(name: "Sons")

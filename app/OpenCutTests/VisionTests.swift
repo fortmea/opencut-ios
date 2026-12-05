@@ -61,6 +61,7 @@ struct PictureMappingTests {
 // MARK: - 042 Object cutout
 
 @Suite("Vision: object cutout")
+@MainActor
 struct CutoutTests {
     /// 4×2 map: object 1 on the left column pair, object 2 at the bottom right, background top right.
     private let map = LabelMap(width: 4, height: 2, labels: [1, 1, 0, 0,
@@ -127,6 +128,7 @@ struct CutoutTests {
 // MARK: - 044 Face blur
 
 @Suite("Vision: face blur")
+@MainActor
 struct FaceBlurTests {
     private func rect(_ x: Double, _ y: Double, _ size: Double = 0.1) -> FaceRect {
         FaceRect(x: x, y: y, width: size, height: size)
