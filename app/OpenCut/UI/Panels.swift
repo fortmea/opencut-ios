@@ -66,6 +66,7 @@ struct PanelView: View {
         case .faceBlur: FaceBlurPanel(model: model)
         case .highlights: HighlightsPanel(model: model)
         case .sounds: SoundsPanel(model: model)
+        case .silenceCut: SilenceCutPanel(model: model)
         }
     }
 }
@@ -921,6 +922,7 @@ private struct CaptionsPanel: View {
     @State private var srtURL: URL?
     @State private var importing = false
     @State private var karaoke = true
+    @State private var translating = false
 
     var body: some View {
         PanelContainer(title: "Legendas automáticas", model: model) {
@@ -931,6 +933,7 @@ private struct CaptionsPanel: View {
                 Picker("Idioma falado", selection: $language) {
                     ForEach(Captioner.languages, id: \.id) { Text($0.name).tag($0.id) }
                 }
+                SpeechModelStatusView(language: language)
                 Toggle("Destaque palavra por palavra", isOn: $karaoke)
                 Button {
                     model.panel = nil
@@ -950,6 +953,15 @@ private struct CaptionsPanel: View {
                     }
                 }
                 .font(.footnote)
+                if !model.project.captionCues.isEmpty {
+                    Button {
+                        translating = true
+                    } label: {
+                        Label("Traduzir legendas", systemImage: "translate")
+                    }
+                    .font(.footnote)
+                    .accessibilityIdentifier("captions-translate")
+                }
                 if model.project.overlays.contains(where: { $0.text?.isCaption == true }) {
                     Button("Apagar legendas", role: .destructive) {
                         model.edit { $0.overlays.removeAll { $0.text?.isCaption == true } }
@@ -960,6 +972,9 @@ private struct CaptionsPanel: View {
         }
         .sheet(isPresented: Binding(get: { srtURL != nil }, set: { if !$0 { srtURL = nil } })) {
             if let srtURL { ShareSheet(url: srtURL) }
+        }
+        .sheet(isPresented: $translating) {
+            CaptionTranslationView(model: model)
         }
         .sheet(isPresented: $importing) {
             DocumentPicker(types: [UTType(filenameExtension: "srt") ?? .plainText, .plainText]) { urls in

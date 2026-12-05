@@ -48,6 +48,15 @@ Estes recursos usam o reconhecimento de imagem do próprio aparelho; nada é env
 
 **Reenquadrar** (clipes de vídeo da trilha principal) serve quando o formato do clipe é diferente do quadro, como um vídeo horizontal num quadro 9:16. O app olha o vídeo inteiro (rostos primeiro, senão o que mais chama a atenção), amplia o clipe para preencher o quadro e cria keyframes de posição que acompanham o assunto com movimento suave. Uma barra mostra o andamento e dá para cancelar; o resultado é um único passo de desfazer, e os keyframes podem ser ajustados depois no painel Transformar.
 
+### Cortar silêncios
+
+**Silêncios** (barra de ferramentas sem seleção) analisa **no aparelho** o som dos clipes de vídeo da trilha principal e propõe trechos para cortar:
+
+- **Silêncios**: onde o som fica abaixo do limite (em dB) por pelo menos o **Silêncio mínimo**; a **Margem** deixa um pouco de silêncio de cada lado para a fala não ficar cortada.
+- **Palavras de preenchimento** (opcional): usa o reconhecimento de fala do aparelho e procura as palavras da lista, que você pode editar (português: é, ãh, hum, tipo, né; inglês: um, uh, like, you know). Palavras que também têm sentido, como "tipo" ou "like", chegam desmarcadas.
+
+Revise a lista (tocar num trecho leva o ponto de reprodução até ele), desmarque o que quer manter e toque em **Cortar**. Os clipes são divididos e os trechos saem como em **Excluir e fechar espaço**: o que vem depois (sobreposições, textos, áudio e marcadores) é puxado para trás, e as legendas que ficavam só dentro de um trecho cortado são apagadas. Tudo vira **um único passo de desfazer**. Fotos, vazios, grupos e clipes sem som (ou silenciados) não são cortados.
+
 ### Copiar e colar
 
 **Copiar** guarda o item e **Colar** (barra de ferramentas sem seleção) o coloca no ponto de reprodução. Funciona **entre projetos**: a mídia é copiada junto.
