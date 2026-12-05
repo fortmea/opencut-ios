@@ -65,6 +65,16 @@ Specs in `specs/<NNN>-*/spec.md`, reports in `specs/pipeline/2026-12-07/`. All b
 Deferred (owner decision + constitution amendment needed): voice/music separation, frame interpolation, super resolution,
 style transfer (bundled third-party model weights).
 
+## Cycle 2026-12-08 (model packs)
+
+Constitution 1.1.0: third-party model weights only as optional packs imported by the user. Reports in `specs/pipeline/2026-12-08/`.
+
+| # | Feature | Stage |
+|---|---------|-------|
+| 052 | [Model packs](052-model-packs/spec.md): Importar, validar, compilar e remover pacotes `.opencutmodel` (Ajustes → Modelos de IA) | built |
+| 053 | [Smooth slow motion](053-smooth-slow-motion/spec.md): Câmera lenta suave 0,5x/0,25x/0,125x com quadros do RIFE (vídeo de alta taxa de quadros) | built |
+| 054 | [Model pack builds](054-model-pack-builds/spec.md): Conversão do RIFE 4.6 para Core ML, workflow `model-packs.yml`, pacote de teste TinyBlend | built (workflow not run yet) |
+
 ## Fora do escopo
 
 - Qualquer coisa que dependa de servidor: modelos de IA na nuvem, biblioteca online de músicas/efeitos,

@@ -93,3 +93,6 @@ CI (`.github/workflows/ci.yml`) runs the tests and uploads `OpenCut.ipa`; pushin
   -f ref=<branch>` runs tests + IPA on the branch (~5 min). Swift Testing pitfalls found there: `#expect(x.mutating())` on a value
   fails ("'$0' is immutable"), key paths as functions inside `#expect(a.allSatisfy(\.p))` fail ("call can throw"), and suites
   that call `ProjectStore.encode/decode` must be `@MainActor`.
+- 2026-12-08: git keeps no empty folders: a `.mlpackage` whose `Manifest.json` names an empty `weights` item fails to load
+  ("Item does not exist for identifier"); `scripts/model-packs/packlib.py` drops such entries. Fixture model packs go in the
+  test target as a folder reference (`project.yml`), or Xcode compiles the `.mlpackage` and generates a class.
