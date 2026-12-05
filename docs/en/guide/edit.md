@@ -18,7 +18,7 @@ With a clip selected, the tool bar shows everything you can do with it.
 |---|---|
 | Split | Cuts the clip at the playhead |
 | Trim start / Trim end | Removes what comes before / after the playhead (clips, overlays, texts and audio) |
-| Speed | 0.1x to 10x keeping the pitch, and curves such as Hero and Jump |
+| Speed | 0.1x to 10x keeping the pitch, curves such as Hero and Jump, and smooth slow motion |
 | Volume | Volume and mute |
 | Animation | In and out |
 | Filters, Adjust, Effects | The look of the clip |
@@ -37,6 +37,14 @@ With a clip selected, the tool bar shows everything you can do with it.
 | Insert gap | Adds a 1 s empty stretch to the main track at the playhead; it shows the canvas background and can be trimmed and split like a clip |
 
 <img class="shot" src="{{ '/assets/shots/panel-speed-en.png' | relative_url }}" alt="panel-speed">
+
+### Smooth slow motion
+
+When a video is slowed down, frames repeat and the motion stutters. **Smooth slow motion**, in the **Speed** panel (video clips on the main track or overlays), makes the missing frames between each pair of original frames **on the device**, with the RIFE interpolation model. Choose **0.5x**, **0.25x** or **0.125x** (2, 4 or 8 times more frames).
+
+The app writes a new video file (at most 1920 pixels on the long side) and puts it in place of the clip's media; the clip's speed is divided by the same factor. The sound follows the speed keeping its pitch, as on any slowed clip. A bar shows the progress and you can cancel; the result is **a single undo step**. The final speed cannot go below 0.1x, and a speed curve keeps working.
+
+The RIFE model does not ship with the app: it is an optional **model pack**. Download `RIFE.opencutmodel.zip` from the repository's **Releases** page, open it in the Files app (it becomes the `RIFE.opencutmodel` folder) and install it in **Settings → AI models**, on the projects screen. Without the pack the buttons are off and the panel says where to install it. Long clips or 8× can take a few minutes.
 
 ### Cutout, faces and reframe
 
