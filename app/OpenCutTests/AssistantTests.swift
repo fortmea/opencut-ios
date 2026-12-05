@@ -320,7 +320,7 @@ struct AssistantCommandTests {
         let context = AssistantContext(selection: .clip(a), time: 2)
         let changed9 = p.applyAssistant(.mute(true, .all), context: context)
         #expect(changed9)
-        #expect(p.clips.filter { !$0.isGapClip }.allSatisfy(\.muted))
+        #expect(p.clips.filter { !$0.isGapClip }.allSatisfy { $0.muted })
         let changed10 = p.applyAssistant(.volume(0.5, .selection), context: context)
         #expect(changed10)
         #expect(p.clips[0].volume == 0.5 && !p.clips[0].muted)

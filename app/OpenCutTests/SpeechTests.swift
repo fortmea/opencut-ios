@@ -317,7 +317,7 @@ struct FillerWordTests {
         #expect(cuts.map(\.text) == ["um", "uh"])
         #expect(cuts.map(\.start) == [1, 4])
         #expect(near(cuts[0].end, 1.5))
-        #expect(cuts.allSatisfy(\.enabled))
+        #expect(cuts.allSatisfy { $0.enabled })
     }
 
     @Test func phrasesAreMatchedAcrossWordsAndLongestFirst() {
