@@ -65,7 +65,8 @@ struct SlowMotionPlanTests {
 
     @Test func outputTimesDivideCommonFrameDurationsExactly() {
         // 1/30 s split in 8, 1001/30000 s split in 8, 1/25 s split in 4: whole units of the time scale.
-        for (seconds, factor) in [(1.0 / 30, 8), (1001.0 / 30000, 8), (1.0 / 25, 4), (1.0 / 24, 8), (1.0 / 60, 8)] {
+        let cases: [(seconds: Double, factor: Int)] = [(1.0 / 30, 8), (1001.0 / 30000, 8), (1.0 / 25, 4), (1.0 / 24, 8), (1.0 / 60, 8)]
+        for (seconds, factor) in cases {
             let step = SlowMotionRenderer.outputTime(seconds / Double(factor))
             #expect(near(step.seconds * Double(factor), seconds, 1e-7))
         }
