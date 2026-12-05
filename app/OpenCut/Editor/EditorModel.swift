@@ -6,6 +6,7 @@ import Observation
 enum Panel: String, Identifiable, Sendable {
     case speed, volume, animation, filters, adjust, effects, text, transition
     case canvas, background, export, captions, stickers, transform, crop, chromaKey, blend, voiceover, mask, speech, voiceEffects, beats
+    case highlights, sounds
 
     var id: String { rawValue }
 }
@@ -76,6 +77,8 @@ final class EditorModel {
     @ObservationIgnored private var captionTask: Task<Void, Never>?
     /// The subject tracking in progress (cancellable from the busy overlay too).
     @ObservationIgnored private var trackingTask: Task<Void, Never>?
+    /// The automatic-editing analysis in progress (auto colour, highlights, sounds), cancellable from the busy overlay.
+    @ObservationIgnored var autoEditTask: Task<Void, Never>?
     /// Waiting for a tap on the preview that names the subject to follow.
     private(set) var subjectPicking = false
     private(set) var busyCancellable = false
@@ -236,6 +239,7 @@ final class EditorModel {
         proxyQueue?.cancel()
         captionTask?.cancel()
         trackingTask?.cancel()
+        autoEditTask?.cancel()
         TimelineMediaCache.shared.removeAll()
         if let take = recorder.stop() {
             // A take in progress is kept: it becomes a voice-over before the project is saved and cleaned.
@@ -377,6 +381,7 @@ final class EditorModel {
         }
         preview.pause()
         seek(target)
+        if let label = project.markerLabel(near: target) { toast = label }
     }
 
     /// Moves the playhead by whole frames (paused).
@@ -894,6 +899,7 @@ final class EditorModel {
     func cancelBusy() {
         captionTask?.cancel()
         trackingTask?.cancel()
+        autoEditTask?.cancel()
     }
 
     private func runCaptions(language: String, karaoke: Bool) async {
@@ -1292,5 +1298,17 @@ final class EditorModel {
 
     func showBusy(_ text: String?) {
         busy = text
+    }
+
+    /// Shows or hides the busy overlay with progress and a Cancel button (for work in other files).
+    func setBusy(_ text: String?, progress: Double? = nil, cancellable: Bool = false) {
+        busy = text
+        busyProgress = progress
+        busyCancellable = cancellable
+    }
+
+    func setBusyProgress(_ value: Double) {
+        guard busy != nil else { return }
+        busyProgress = value
     }
 }

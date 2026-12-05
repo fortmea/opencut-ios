@@ -20,7 +20,7 @@ O menu **Áudio** da barra de ferramentas adiciona:
 
 Com um áudio selecionado você muda volume e velocidade, aplica **efeitos de voz** e usa **Batidas** para detectar o ritmo; depois, os cortes dos clipes podem ser alinhados às batidas. **Extrair áudio** de um vídeo cria um áudio separado e silencia o clipe.
 
-Em uma **música**, ligue **Abaixar sob a voz** no painel de volume: ela diminui sozinha enquanto há fala e volta depois. **Abaixar sob** escolhe o gatilho: **Narração** (padrão: gravações de voz e textos para fala) ou **Todo o som** (também clipes com som e sobreposições). Projetos antigos que já usavam o abaixar ficam em **Todo o som**, para soar como antes. **Quanto abaixar** ajusta a redução.
+Em uma **música**, ligue **Abaixar sob a voz** no painel de volume: ela diminui sozinha enquanto há fala e volta depois. **Abaixar sob** escolhe o gatilho: **Narração** (padrão: gravações de voz e textos para fala), **Fala** (narrações e a fala que o aparelho encontra no som dos clipes; na primeira vez ele analisa os clipes, e **Analisar de novo** refaz a análise depois de trocar ou adicionar clipes) ou **Todo o som** (também clipes com som e sobreposições). Projetos antigos que já usavam o abaixar ficam em **Todo o som**, para soar como antes. **Quanto abaixar** ajusta a redução.
 
 **Fade na linha do tempo:** com um áudio selecionado e largo o bastante, duas bolinhas aparecem no alto do bloco, no fim da cunha escura do fade (com fade zero ficam um pouco para dentro das bordas, para não atrapalhar o ajuste das pontas). Arraste a da esquerda para o fade de entrada e a da direita para o de saída (até 5 s; os dois nunca passam da duração). É o mesmo ajuste dos controles **Aparecer gradualmente** e **Sumir gradualmente**, num único passo de desfazer.
 

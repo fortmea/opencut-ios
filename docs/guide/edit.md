@@ -59,4 +59,12 @@ Agrupar junta dois ou mais clipes seguidos da trilha principal num só. Toque em
 
 Com o grupo selecionado, Filtros, Ajustar, Efeitos, Animação, Transformar, keyframes, Máscara, Volume e Transição valem para o grupo inteiro. Dividir, Cortar, Velocidade e Substituir não valem para o grupo fechado: abra-o para editar. Textos, sobreposições e áudio não entram no grupo, e não é possível agrupar dentro de um grupo.
 
+### Edição automática
+
+Tudo roda no próprio aparelho, sem internet.
+
+- **Auto** (no painel **Ajustar**): olha alguns quadros do clipe e acerta brilho, contraste, exposição, temperatura, matiz, vibração, realces e sombras de uma vez, com os mesmos controles do painel. Nitidez, vinheta e esmaecer ficam como estavam. Depois é só mexer nos controles; **Desfazer** volta ao que era.
+- **Destaques** (barra sem seleção): procura os melhores momentos dos vídeos da trilha principal (mudanças de cena, rostos, nitidez, movimento e, quando o aparelho oferece, a nota de estética do Vision) e monta um vídeo de **15, 30 ou 60 s** no lugar da trilha principal, na ordem original. Com as batidas de uma música marcadas, **Cortar nas batidas da música** faz cada corte cair na batida mais próxima. Textos, sobreposições e áudio ficam onde estão; fotos, vazios e grupos saem da trilha. **Desfazer** volta ao original.
+- **Sons** (barra sem seleção): escuta o projeto e põe um **marcador com nome** (Risadas, Aplausos, Música, Fala) onde cada som começa. Os botões de marcador pulam entre eles e mostram o nome. **Apagar marcadores de sons** tira só esses.
+
 </div>

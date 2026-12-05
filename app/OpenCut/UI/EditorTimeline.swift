@@ -118,7 +118,7 @@ struct EditorTimeline: View {
             let contentWidth = max(1, model.duration * pps)
             ScrollView(.horizontal, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 6) {
-                    TimeRuler(duration: model.duration, pps: pps, markers: model.project.sortedMarkers)
+                    TimeRuler(duration: model.duration, pps: pps, markers: model.project.sortedMarkers, labels: model.project.markerLabels ?? [])
                         .frame(width: contentWidth, height: 18)
                     zones(contentWidth: contentWidth, availableHeight: geometry.size.height - Self.chrome)
                         .overlay(alignment: .topLeading) {
@@ -417,9 +417,15 @@ private struct TimeRuler: View {
     let duration: Double
     let pps: Double
     var markers: [Double] = []
+    /// Texts of labelled markers (sound markers), drawn next to their flag.
+    var labels: [MarkerLabel] = []
 
     var body: some View {
         Canvas { context, size in
+            for label in labels where markers.contains(where: { abs($0 - label.time) < Project.markerTolerance }) {
+                context.draw(Text(label.text).font(.system(size: 8, weight: .semibold)).foregroundStyle(Theme.accent),
+                             at: CGPoint(x: label.time * pps + 10, y: 4), anchor: .leading)
+            }
             for marker in markers {
                 let x = marker * pps
                 var flag = Path()

@@ -524,6 +524,10 @@ struct Project: Codable, Sendable, Hashable, Identifiable {
     var markers: [Double]?
     /// Looks imported from `.cube` files (stored in the media folder); nil when there are none.
     var luts: [ImportedLUT]?
+    /// Texts of labelled markers (sound markers); nil when there are none.
+    var markerLabels: [MarkerLabel]?
+    /// Where speech was heard in the project's media files, for ducking under speech; nil until analysed.
+    var detectedSpeech: [DetectedSpeech]?
 
     init(name: String) {
         self.name = name

@@ -185,6 +185,32 @@ extension AudioDucking {
         trigger = .allSound
         try f.fill(&self, \.amount, "amount")
         try f.fill(&self, \.trigger, "trigger")
+        try f.fill(&self, \.detectedSpeech, "detectedSpeech")
+    }
+}
+
+extension SoundSpan {
+    init(from decoder: Decoder) throws {
+        let f = try decoder.lenient(SoundSpan.self)
+        self.init(start: 0, end: 0)
+        try f.fill(&self, \.start, "start")
+        try f.fill(&self, \.end, "end")
+    }
+}
+
+extension DetectedSpeech {
+    init(from decoder: Decoder) throws {
+        let f = try decoder.lenient(DetectedSpeech.self)
+        self.init(fileName: try f.need("fileName"))
+        try f.fill(&self, \.spans, "spans")
+    }
+}
+
+extension MarkerLabel {
+    init(from decoder: Decoder) throws {
+        let f = try decoder.lenient(MarkerLabel.self)
+        self.init(time: try f.need("time"), text: "")
+        try f.fill(&self, \.text, "text")
     }
 }
 
@@ -370,6 +396,8 @@ extension Project {
         try f.fill(&self, \.export, "export")
         try f.fill(&self, \.markers, "markers")
         try f.fill(&self, \.luts, "luts")
+        try f.fill(&self, \.markerLabels, "markerLabels")
+        try f.fill(&self, \.detectedSpeech, "detectedSpeech")
     }
 }
 

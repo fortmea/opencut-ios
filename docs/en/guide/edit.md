@@ -59,4 +59,12 @@ Group joins two or more adjacent main-track clips into one. Tap **Select**, mark
 
 With the group selected, Filters, Adjust, Effects, Animation, Transform, keyframes, Mask, Volume and Transition apply to the whole group. Split, Trim, Speed and Replace do not apply to a closed group: open it to edit. Texts, overlays and audio cannot go inside a group, and a group cannot be grouped inside another group.
 
+### Automatic editing
+
+Everything runs on the device, with no internet.
+
+- **Auto** (in the **Adjust** panel): looks at a few frames of the clip and sets brightness, contrast, exposure, temperature, tint, vibrance, highlights and shadows in one go, with the panel's own sliders. Sharpen, vignette and fade stay as they were. Then fine-tune with the sliders; **Undo** brings back what was there.
+- **Highlights** (tool bar with nothing selected): finds the best moments of the main track's videos (scene changes, faces, sharpness, motion and, where the device offers it, Vision's aesthetics score) and builds a **15, 30 or 60 s** video in place of the main track, in the original order. With a song's beats marked, **Cut on the music's beats** puts each cut on the nearest beat. Texts, overlays and audio stay where they are; photos, gaps and groups leave the track. **Undo** brings back the original.
+- **Sounds** (tool bar with nothing selected): listens to the project and puts a **named marker** (Laughter, Applause, Music, Speech) where each sound starts. The marker buttons jump between them and show the name. **Delete sound markers** removes only those.
+
 </div>

@@ -13,6 +13,7 @@ extension Project {
         if let index = list.firstIndex(where: { abs($0 - time) < Self.markerTolerance }) {
             list.remove(at: index)
             markers = list.isEmpty ? nil : list
+            pruneMarkerLabels()
             return false
         }
         list.append(max(0, time))
