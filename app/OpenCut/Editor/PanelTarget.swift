@@ -27,6 +27,7 @@ extension Panel {
         case (.transform, .mainClip), (.transform, .overlayClip), (.transform, .text), (.transform, .sticker): true
         case (.text, .text): true
         case (.voiceEffects, .audio), (.beats, .audio): true
+        case (.voiceSeparation, .mainClip), (.voiceSeparation, .overlayClip), (.voiceSeparation, .audio): true
         case (.transition, .transition): true
         // The assistant acts on whatever is selected when a command is confirmed, so it stays open.
         case (.assistant, _): true

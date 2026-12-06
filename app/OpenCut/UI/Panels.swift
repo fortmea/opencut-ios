@@ -67,6 +67,7 @@ struct PanelView: View {
         case .highlights: HighlightsPanel(model: model)
         case .sounds: SoundsPanel(model: model)
         case .silenceCut: SilenceCutPanel(model: model)
+        case .voiceSeparation: VoiceSeparationPanel(model: model)
         }
     }
 }
