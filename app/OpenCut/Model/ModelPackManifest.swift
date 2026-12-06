@@ -1,15 +1,61 @@
 import Foundation
 
-/// What a model pack does. Only frame interpolation exists for now; the list grows with new packs
-/// (super resolution, style transfer, source separation), each with its own I/O contract.
+/// What a model pack does. The list grows with new packs (super resolution, style transfer), each with its own
+/// I/O contract.
 enum ModelKind: String, Codable, Sendable, CaseIterable {
     case frameInterpolation
+    /// Demucs-style music source separation (`specs/055-separation-packs`).
+    case sourceSeparation
 
     /// The name shown in the "Modelos de IA" list.
     var title: String {
         switch self {
         case .frameInterpolation: String(localized: "Interpolação de quadros")
+        case .sourceSeparation: String(localized: "Separação de áudio")
         }
+    }
+}
+
+/// The `separation` block of a `sourceSeparation` manifest: how the host prepares the model's chunks
+/// (`specs/055-separation-packs/spec.md`, charter of cycle 2026-12-09).
+struct SeparationParameters: Codable, Sendable, Equatable {
+    /// Samples per second the model was trained on (44100 for Demucs).
+    let sampleRate: Int
+    /// STFT size (a power of two, at least 64).
+    let nfft: Int
+    /// STFT hop; divides `nfft`.
+    let hop: Int
+    /// Samples per model chunk.
+    let segment: Int
+    /// Fraction of a chunk shared with the next one, in `0 ..< 1`.
+    let overlap: Double
+    /// The model's stems, in output order; contains `"vocals"`.
+    let stems: [String]
+    /// How the spectrogram is fed: only `"cac"` (complex as channels) for now.
+    let spectral: String
+
+    /// The only `spectral` value this app understands.
+    static let complexAsChannels = "cac"
+
+    /// Frequency bins the model sees (the Nyquist bin is dropped, as in demucs `_spec`).
+    var bins: Int { nfft / 2 }
+    /// Spectrogram frames per chunk: `ceil(segment / hop)`.
+    var frames: Int { (segment + hop - 1) / hop }
+    /// Index of the vocals stem (validated to exist by `ModelPackManifest.decode`).
+    var vocalsIndex: Int { stems.firstIndex(of: "vocals")! }
+
+    /// Checks the rules of the charter; throws `missingField("separation.<name>")` for a bad value and
+    /// `unsupportedModel` for a spectral layout this app does not know.
+    func validate() throws {
+        guard sampleRate > 0 else { throw ModelPackError.missingField("separation.sampleRate") }
+        guard nfft >= 64, nfft & (nfft - 1) == 0 else { throw ModelPackError.missingField("separation.nfft") }
+        guard hop > 0, nfft % hop == 0 else { throw ModelPackError.missingField("separation.hop") }
+        guard segment > 0 else { throw ModelPackError.missingField("separation.segment") }
+        guard overlap >= 0, overlap < 1 else { throw ModelPackError.missingField("separation.overlap") }
+        guard !stems.isEmpty, Set(stems).count == stems.count, stems.contains("vocals") else {
+            throw ModelPackError.missingField("separation.stems")
+        }
+        guard spectral == Self.complexAsChannels else { throw ModelPackError.unsupportedModel(spectral) }
     }
 }
 
@@ -25,6 +71,8 @@ struct ModelPackManifest: Codable, Sendable, Equatable {
     let source: String
     let model: String
     let sizeBytes: Int?
+    /// Required for `sourceSeparation` packs, nil for every other kind.
+    let separation: SeparationParameters?
 
     /// The newest manifest format this app reads.
     static let currentFormat = 1
@@ -67,8 +115,17 @@ struct ModelPackManifest: Codable, Sendable, Equatable {
         let version = try required(raw.version, "version")
         let licence = try required(raw.licence, "licence")
         let source = try required(raw.source, "source")
+        let separation: SeparationParameters?
+        switch kind {
+        case .frameInterpolation:
+            separation = nil
+        case .sourceSeparation:
+            guard let block = raw.separation, block.isObject else { throw ModelPackError.missingField("separation") }
+            separation = try block.parameters()
+        }
         return ModelPackManifest(format: format, id: id, kind: kind, name: name, version: version, licence: licence,
-                                 licenceFile: licenceFile, source: source, model: model, sizeBytes: raw.sizeBytes)
+                                 licenceFile: licenceFile, source: source, model: model, sizeBytes: raw.sizeBytes,
+                                 separation: separation)
     }
 
     /// Checks that the files the manifest names are in the pack (`exists` answers for a name inside the folder).
@@ -104,6 +161,61 @@ private struct RawManifest: Decodable {
     let source: String?
     let model: String?
     let sizeBytes: Int?
+    let separation: RawSeparation?
+}
+
+/// The `separation` block with every field optional and never failing the whole manifest: a missing or mistyped
+/// field gets its own `missingField("separation.<name>")`, a block that is not an object `missingField("separation")`.
+private struct RawSeparation: Decodable {
+    enum CodingKeys: String, CodingKey {
+        case sampleRate, nfft, hop, segment, overlap, stems, spectral
+    }
+
+    let isObject: Bool
+    let sampleRate: Int?
+    let nfft: Int?
+    let hop: Int?
+    let segment: Int?
+    let overlap: Double?
+    let stems: [String]?
+    let spectral: String?
+
+    init(from decoder: Decoder) throws {
+        guard let container = try? decoder.container(keyedBy: CodingKeys.self) else {
+            isObject = false
+            sampleRate = nil
+            nfft = nil
+            hop = nil
+            segment = nil
+            overlap = nil
+            stems = nil
+            spectral = nil
+            return
+        }
+        isObject = true
+        sampleRate = try? container.decodeIfPresent(Int.self, forKey: .sampleRate)
+        nfft = try? container.decodeIfPresent(Int.self, forKey: .nfft)
+        hop = try? container.decodeIfPresent(Int.self, forKey: .hop)
+        segment = try? container.decodeIfPresent(Int.self, forKey: .segment)
+        overlap = try? container.decodeIfPresent(Double.self, forKey: .overlap)
+        stems = try? container.decodeIfPresent([String].self, forKey: .stems)
+        spectral = try? container.decodeIfPresent(String.self, forKey: .spectral)
+    }
+
+    /// The checked parameters.
+    func parameters() throws -> SeparationParameters {
+        guard let sampleRate else { throw ModelPackError.missingField("separation.sampleRate") }
+        guard let nfft else { throw ModelPackError.missingField("separation.nfft") }
+        guard let hop else { throw ModelPackError.missingField("separation.hop") }
+        guard let segment else { throw ModelPackError.missingField("separation.segment") }
+        guard let overlap else { throw ModelPackError.missingField("separation.overlap") }
+        guard let stems else { throw ModelPackError.missingField("separation.stems") }
+        guard let spectral else { throw ModelPackError.missingField("separation.spectral") }
+        let parameters = SeparationParameters(sampleRate: sampleRate, nfft: nfft, hop: hop, segment: segment,
+                                              overlap: overlap, stems: stems, spectral: spectral)
+        try parameters.validate()
+        return parameters
+    }
 }
 
 /// Why a pack could not be installed. The messages are shown as they are.
@@ -189,11 +301,68 @@ enum ModelContract {
     /// Height and width must be multiples of this.
     static let sizeStep = 64
 
-    /// Throws `ModelPackError.wrongModel` with the first problem found.
+    /// Checks a model against its pack's manifest (the kind and, for source separation, the shapes derived from the
+    /// `separation` block). Throws `ModelPackError.wrongModel` with the first problem found.
+    static func validate(_ io: ModelIODescription, manifest: ModelPackManifest) throws {
+        switch manifest.kind {
+        case .frameInterpolation:
+            try validateFrameInterpolation(io)
+        case .sourceSeparation:
+            guard let parameters = manifest.separation else { throw ModelPackError.missingField("separation") }
+            try validateSourceSeparation(io, parameters: parameters)
+        }
+    }
+
+    /// Throws `ModelPackError.wrongModel` with the first problem found. Kinds whose shapes come from the manifest
+    /// (source separation) need `validate(_:manifest:)`.
     static func validate(_ io: ModelIODescription, for kind: ModelKind) throws {
         switch kind {
         case .frameInterpolation: try validateFrameInterpolation(io)
+        case .sourceSeparation: throw ModelPackError.missingField("separation")
         }
+    }
+
+    /// Charter of cycle 2026-12-09: inputs `spec` float [1, 4, bins, frames] and `wave` float [1, 2, segment], no other
+    /// input; outputs `spec_out` float [1, 4·S, bins, frames] and `wave_out` float [1, 2·S, segment], whose shapes the
+    /// model may leave undeclared (empty). Float32 or Float16 everywhere.
+    private static func validateSourceSeparation(_ io: ModelIODescription, parameters: SeparationParameters) throws {
+        let stems = parameters.stems.count
+        let inputs: [(String, [Int])] = [
+            ("spec", [1, 4, parameters.bins, parameters.frames]),
+            ("wave", [1, 2, parameters.segment]),
+        ]
+        for (name, shape) in inputs {
+            guard let feature = io.inputs[name] else { throw ModelPackError.wrongModel(String(localized: "falta a entrada \(name).")) }
+            try checkTensor(feature, name: name, shape: shape, allowsUndeclared: false)
+        }
+        let extra = Set(io.inputs.keys).subtracting(inputs.map { $0.0 })
+        if let name = extra.sorted().first {
+            throw ModelPackError.wrongModel(String(localized: "entrada desconhecida \(name)."))
+        }
+        let outputs: [(String, [Int])] = [
+            ("spec_out", [1, 4 * stems, parameters.bins, parameters.frames]),
+            ("wave_out", [1, 2 * stems, parameters.segment]),
+        ]
+        for (name, shape) in outputs {
+            guard let feature = io.outputs[name] else { throw ModelPackError.wrongModel(String(localized: "falta a saída \(name).")) }
+            try checkTensor(feature, name: name, shape: shape, allowsUndeclared: true)
+        }
+    }
+
+    /// A float tensor that accepts exactly `shape`: as its fixed shape, one of its enumerated shapes, or within its
+    /// ranges. With `allowsUndeclared`, an empty declared shape is accepted (the consumer checks each prediction).
+    private static func checkTensor(_ feature: ModelFeature, name: String, shape expected: [Int], allowsUndeclared: Bool) throws {
+        let text = "[" + expected.map(String.init).joined(separator: ", ") + "]"
+        let wrong = ModelPackError.wrongModel(String(localized: "\(name) deve ser uma matriz decimal \(text)."))
+        guard case .multiArray(let type, let shape, let constraint) = feature, isFloat(type) else { throw wrong }
+        if allowsUndeclared && shape.isEmpty { return }
+        if case .ranges(let ranges) = constraint {
+            guard ranges.count == expected.count,
+                  zip(ranges, expected).allSatisfy({ $0.0.contains($0.1) }) else { throw wrong }
+            return
+        }
+        let shapes = feature.shapes ?? [shape]
+        guard shapes.contains(expected) else { throw wrong }
     }
 
     /// `img0`, `img1`: float [1, 3, H, W]; `timestep`: float, one value; `output`: float [1, 3, H, W];

@@ -102,7 +102,7 @@ final class ModelPackStore: @unchecked Sendable {
         } catch {
             throw ModelPackError.compileFailed(error.localizedDescription)
         }
-        try ModelContract.validate(io, for: pack.manifest.kind)
+        try ModelContract.validate(io, manifest: pack.manifest)
         return try commit(manifest: pack.manifest, licenceText: pack.licenceText, compiled: compiled)
     }
 

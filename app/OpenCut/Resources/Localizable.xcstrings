@@ -21,6 +21,16 @@
         }
       }
     },
+    "%@ deve ser uma matriz decimal %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ must be a decimal array %2$@."
+          }
+        }
+      }
+    },
     "%@ · %lld" : {
       "localizations" : {
         "en" : {
@@ -2489,6 +2499,16 @@
         }
       }
     },
+    "Separação de áudio" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio separation"
+          }
+        }
+      }
+    },
     "Invertendo clipe…" : {
       "localizations" : {
         "en" : {
@@ -4943,6 +4963,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "output output is missing."
+          }
+        }
+      }
+    },
+    "falta a saída %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "output %@ is missing."
           }
         }
       }
