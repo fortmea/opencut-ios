@@ -284,6 +284,43 @@ enum SeparationMixing {
     static func finishedFrame(afterChunk index: Int, chunkStarts: [Int], length: Int) -> Int {
         index + 1 < chunkStarts.count ? min(chunkStarts[index + 1], length) : length
     }
+
+    /// The first frame the window of the chunk after `index` needs (the track end after the last chunk): samples before
+    /// it, and before the finished frame, can be forgotten.
+    static func keepFrom(afterChunk index: Int, chunkStarts: [Int], segment: Int, length: Int) -> Int {
+        let finished = finishedFrame(afterChunk: index, chunkStarts: chunkStarts, length: length)
+        guard index + 1 < chunkStarts.count else { return finished }
+        let next = SeparationChunk(start: chunkStarts[index + 1], segment: segment, trackLength: length)
+        return min(finished, max(0, next.windowStart))
+    }
+}
+
+/// Where one chunk's model window sits, as demucs `apply_model` / `TensorChunk.padded` does it: a chunk shorter than
+/// `segment` (the last one or two) gets a window centred on it and filled with the neighbouring track samples, zeros only
+/// outside the track; the output is centre-trimmed back to the chunk.
+struct SeparationChunk: Equatable, Sendable {
+    /// First track frame of the chunk.
+    let start: Int
+    /// Frames of the chunk (`segment`, or fewer at the end of the track).
+    let length: Int
+    /// First track frame of the model window (`segment` frames; may be negative or run past the track).
+    let windowStart: Int
+    /// Frames of the window that hold track samples (the rest are zeros), in window coordinates.
+    let validWindow: Range<Int>
+
+    init(start: Int, segment: Int, trackLength: Int) {
+        self.start = start
+        length = max(0, min(segment, trackLength - start))
+        windowStart = start - (segment - length) / 2
+        let lower = min(segment, max(0, -windowStart))
+        validWindow = lower ..< max(lower, min(segment, trackLength - windowStart))
+    }
+
+    /// Where the chunk's output starts in the window's output.
+    var offset: Int { start - windowStart }
+
+    /// The window frames that belong to the chunk, in window coordinates.
+    var outputRange: Range<Int> { offset ..< offset + length }
 }
 
 // MARK: - Model outputs

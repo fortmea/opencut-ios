@@ -204,9 +204,9 @@ struct VoiceSeparationStreamingTests {
         #expect(window.end == 6)
     }
 
-    /// The engine's loop with an identity "model": streaming overlap-add gives the signal back, sample for sample,
-    /// whatever the block sizes the decoder delivers.
-    @Test(arguments: [(1000, 256, 100), (4096, 256, 4096), (300, 256, 7), (5000, 1024, 333)])
+    /// The engine's loop with an identity "model": streaming overlap-add with demucs' window placement gives the signal
+    /// back, sample for sample, whatever the block sizes the decoder delivers.
+    @Test(arguments: [(1000, 256, 100), (4096, 256, 4096), (300, 256, 7), (5000, 1024, 333), (1000, 256, 1)])
     func identityModelGivesTheSignalBack(length: Int, segment: Int, block: Int) {
         let left: [Float] = (0 ..< length).map { sin(Float($0) * 0.05) }
         let right: [Float] = (0 ..< length).map { cos(Float($0) * 0.031) * 0.5 }
@@ -218,27 +218,65 @@ struct VoiceSeparationStreamingTests {
         var outLeft: [Float] = []
         var outRight: [Float] = []
         var held: [Int] = []
+        var historyMissing = false
         for (index, start) in starts.enumerated() {
-            while window.end < min(start + segment, length), fed < length {
+            let chunk = SeparationChunk(start: start, segment: segment, trackLength: length)
+            while window.end < min(chunk.windowStart + segment, length), fed < length {
                 let end = min(length, fed + block)
                 window.append(left: Array(left[fed ..< end]), right: Array(right[fed ..< end]))
                 fed = end
             }
-            let chunk = window.chunk(at: start, segment: segment)
-            accumulator.add(left: chunk.left, right: chunk.right, at: start, weights: weights, length: length)
+            if window.base > max(0, chunk.windowStart) { historyMissing = true }
+            let samples = window.chunk(at: chunk.windowStart, segment: segment)
+            accumulator.add(left: Array(samples.left[chunk.outputRange]), right: Array(samples.right[chunk.outputRange]),
+                            at: start, weights: weights, length: length)
             let finished = SeparationMixing.finishedFrame(afterChunk: index, chunkStarts: starts, length: length)
             let done = accumulator.takeFinished(upTo: finished)
             outLeft += done.left
             outRight += done.right
-            window.drop(before: finished)
+            window.drop(before: SeparationMixing.keepFrom(afterChunk: index, chunkStarts: starts, segment: segment, length: length))
             held.append(window.end - window.base)
         }
+        #expect(!historyMissing)
         #expect(outLeft.count == length)
         #expect(outRight.count == length)
         #expect(maxDifference(outLeft, left) < 1e-5)
         #expect(maxDifference(outRight, right) < 1e-5)
-        // Memory stays bounded by a chunk plus a decoder block.
-        #expect((held.max() ?? 0) <= segment + block)
+        // Memory stays bounded by a chunk, half a chunk of history and a decoder block.
+        #expect((held.max() ?? 0) <= segment + segment / 2 + block)
+    }
+
+    /// demucs `TensorChunk.padded`: a short final chunk is centred in its window, which holds the neighbouring track
+    /// samples (zeros only past the track end); the output is centre-trimmed back to the chunk.
+    @Test func shortFinalChunkTakesNeighbouringSamples() {
+        let starts = SeparationMath.chunkStarts(length: 1000, segment: 256, overlap: 0.25)
+        #expect(starts.last == 960)
+        let last = SeparationChunk(start: 960, segment: 256, trackLength: 1000)
+        #expect(last.length == 40)
+        #expect(last.windowStart == 960 - 108)
+        #expect(last.offset == 108)
+        #expect(last.outputRange == 108 ..< 148)
+        #expect(last.validWindow == 0 ..< 148)
+        // A full chunk keeps its own window.
+        let full = SeparationChunk(start: 192, segment: 256, trackLength: 1000)
+        #expect(full.windowStart == 192 && full.offset == 0 && full.validWindow == 0 ..< 256)
+        // Track shorter than a segment: the window starts before the track, zeros there.
+        let short = SeparationChunk(start: 0, segment: 256, trackLength: 100)
+        #expect(short.windowStart == -78)
+        #expect(short.validWindow == 78 ..< 178)
+        #expect(short.outputRange == 78 ..< 178)
+        // The window the engine builds holds the track samples before the chunk.
+        let track: [Float] = (0 ..< 1000).map { Float($0) }
+        var window = SeparationWindow()
+        window.append(left: track, right: track)
+        let keep = SeparationMixing.keepFrom(afterChunk: starts.count - 2, chunkStarts: starts, segment: 256, length: 1000)
+        window.drop(before: keep)
+        #expect(window.base <= last.windowStart)
+        let samples = window.chunk(at: last.windowStart, segment: 256)
+        #expect(samples.left[0] == 852)
+        #expect(samples.left[147] == 999)
+        #expect(samples.left[148] == 0)
+        #expect(Array(samples.left[last.outputRange]) == Array(track[960 ..< 1000]))
     }
 
     @Test func finishedFrames() {
@@ -428,9 +466,9 @@ struct VoiceSeparationModelTests {
         #expect(vocals.right.count == segment)
         // Spectrogram round trip and both normalisations: the vocals stem is the chunk itself (plus the wave branch's
         // mean, which the fixture's zero `wave_out` turns into a tiny constant). A faithful demucs `_spec`/`_ispec` does not
-        // round-trip in the first and last 1.5 hops of a chunk (the real model compensates; overlap weights hide the
+        // round-trip in the first and last 1.5 hops (2 hops skipped) of a chunk (the real model compensates; overlap weights hide the
         // interior edges), so only the middle is compared.
-        let edge = 3 * separator.parameters.hop / 2
+        let edge = 2 * separator.parameters.hop
         let middle = edge ..< segment - edge
         let left = Array(vocals.left[middle])
         let expected = Array(signal.left[middle])

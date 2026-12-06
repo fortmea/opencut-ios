@@ -54,7 +54,7 @@ Contract; none of those are defined here. The end-to-end tests need squad S's `T
 
 - Clips with a speed curve: the parts get the constant base speed (same as `extractAudio`).
 - No UI test (no seeded pack in UI tests). No 4-stem output, no strength slider.
-- demucs `shifts` and neighbour padding of the last chunk not reproduced (charter: zero padding).
+- demucs `shifts` not reproduced.
 - Progress callback fires per decoded block in pass 1 (one main-actor hop each), as `SlowMotionRenderer` does per frame.
 
 ## Device-only unknowns
@@ -81,3 +81,15 @@ Contract; none of those are defined here. The end-to-end tests need squad S's `T
   (`identityModelGivesTheSignalBack(length:segment:block:)`); `#expect(throws: SourceSeparationError.unsupportedModel) { _ = try … }`.
 - `VoiceSeparationTests.swift`: `ModelPackManifest.decode` of the TinySeparator manifest (depends on Q's `separation` parsing).
 - `UI/VoiceSeparationPanel.swift`: SF Symbol `person.wave.2` (also used in the tool bar).
+
+## Follow-up (after the merge on `claude/quirky-cerf-h56luv`): demucs short-chunk padding
+
+Squad S measured that the charter's right zero-padding of a short last chunk gives 10.9 dB against demucs (135 dB with
+demucs' rule). Now `SeparationChunk(start:segment:trackLength:)` (Model) places each window as `TensorChunk.padded`:
+`windowStart = s − (segment − chunkLength) / 2`, track samples inside `[0, length)`, zeros outside, output
+`[s − windowStart, +chunkLength)` overlap-added with `weights[0..<chunkLength]`. `SeparationMixing.keepFrom` tells the
+streaming window how much history to keep (up to half a segment), so memory stays bounded (≤ 1.5 segments + one decoder
+block of mix). `SourceSeparator.separate` uses both; `normalisedChunk` now normalises only the window frames inside the
+track. Tests: the identity-model streaming test uses the demucs windows (and checks no history is missing, one more case
+with 1-frame decoder blocks); new `shortFinalChunkTakesNeighbouringSamples`; the one-chunk TinySeparator test skips 2 hops at
+each end. Charter "Chunks:" line and the spec updated.

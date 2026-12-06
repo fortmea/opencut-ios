@@ -31,7 +31,8 @@ struct SeparatedFiles: Sendable, Equatable {
 ///
 /// Memory stays constant whatever the length: a first pass decodes the source range only to measure the track
 /// normalisation (mean and std of the mid signal); the second pass decodes it again and keeps just the samples the next
-/// chunk needs plus the overlap-add sums of the vocals, writing finished samples to the AAC files as it goes.
+/// chunk's window needs (a short last chunk's window reaches up to half a segment back, as demucs pads it with the
+/// neighbouring samples) plus the overlap-add sums of the vocals, writing finished samples to the AAC files as it goes.
 /// One instance is used by one job at a time.
 final class SourceSeparator: @unchecked Sendable {
     let parameters: SeparationParameters
@@ -207,7 +208,9 @@ final class SourceSeparator: @unchecked Sendable {
             var readerDone = false
             for (index, chunkStart) in starts.enumerated() {
                 try Task.checkCancellation()
-                let needed = min(chunkStart + parameters.segment, length)
+                // demucs `TensorChunk.padded`: a short chunk's window is centred on it, filled with neighbouring samples.
+                let chunk = SeparationChunk(start: chunkStart, segment: parameters.segment, trackLength: length)
+                let needed = min(chunk.windowStart + parameters.segment, length)
                 while window.end < needed, !readerDone {
                     if let block = try reader.next() {
                         let room = max(0, length - window.end)
@@ -216,12 +219,12 @@ final class SourceSeparator: @unchecked Sendable {
                         readerDone = true
                     }
                 }
-                let raw = window.chunk(at: chunkStart, segment: parameters.segment)
-                let valid = max(0, min(parameters.segment, length - chunkStart))
-                let chunkLeft = normalisedChunk(raw.left, valid: valid, mean: trackMean, std: trackStd)
-                let chunkRight = normalisedChunk(raw.right, valid: valid, mean: trackMean, std: trackStd)
+                let raw = window.chunk(at: chunk.windowStart, segment: parameters.segment)
+                let chunkLeft = normalisedChunk(raw.left, valid: chunk.validWindow, mean: trackMean, std: trackStd)
+                let chunkRight = normalisedChunk(raw.right, valid: chunk.validWindow, mean: trackMean, std: trackStd)
                 let vocals = try separator.vocals(left: chunkLeft, right: chunkRight)
-                accumulator.add(left: vocals.left, right: vocals.right, at: chunkStart, weights: weights, length: length)
+                accumulator.add(left: Array(vocals.left[chunk.outputRange]), right: Array(vocals.right[chunk.outputRange]),
+                                at: chunkStart, weights: weights, length: length)
 
                 let from = accumulator.base
                 let finished = SeparationMixing.finishedFrame(afterChunk: index, chunkStarts: starts, length: length)
@@ -234,7 +237,8 @@ final class SourceSeparator: @unchecked Sendable {
                     try musicWriter?.write(left: SeparationMixing.music(mix: padded(mix.left, to: voiceLeft.count), voice: voiceLeft),
                                            right: SeparationMixing.music(mix: padded(mix.right, to: voiceRight.count), voice: voiceRight))
                 }
-                window.drop(before: finished)
+                window.drop(before: SeparationMixing.keepFrom(afterChunk: index, chunkStarts: starts,
+                                                              segment: parameters.segment, length: length))
                 progress(0.05 + 0.95 * Double(index + 1) / Double(starts.count))
             }
             // Releasing the files finishes them (AVAudioFile writes the AAC trailer when it goes away).
@@ -263,12 +267,11 @@ final class SourceSeparator: @unchecked Sendable {
         }
     }
 
-    /// Track-normalised chunk: the first `valid` samples normalised, the zero padding after them left at zero.
-    private static func normalisedChunk(_ samples: [Float], valid: Int, mean: Float, std: Float) -> [Float] {
-        var result = samples
+    /// Track-normalised window: the frames in `valid` (track samples) normalised, the others (outside the track) zero.
+    private static func normalisedChunk(_ samples: [Float], valid: Range<Int>, mean: Float, std: Float) -> [Float] {
+        var result = [Float](repeating: 0, count: samples.count)
         let scale: Float = std > 0 ? 1 / std : 1
-        for index in 0 ..< min(valid, result.count) { result[index] = (result[index] - mean) * scale }
-        for index in min(valid, result.count) ..< result.count { result[index] = 0 }
+        for index in valid where index < samples.count { result[index] = (samples[index] - mean) * scale }
         return result
     }
 

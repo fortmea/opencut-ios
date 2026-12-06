@@ -47,14 +47,19 @@ delete like any other.
     manifest's sample rate (the reader resamples), 1 channel for mono sources (duplicated), else 2 (the reader downmixes).
   - Pass 1 decodes only to measure the track normalisation (demucs `separate`: mean and unbiased std of the mid signal
     `(L + R) / 2`) and the exact length. Pass 2 decodes again and keeps only the samples the next chunk needs.
-  - Chunks: `SeparationMath.chunkStarts` / `weights`. Per chunk: track-normalise the real samples, zero padding after the
+  - Chunks: `SeparationMath.chunkStarts` / `weights`, windows placed as demucs `TensorChunk.padded` does
+    (`SeparationChunk`): a chunk shorter than `segment` (the last one or two) gets a window centred on it, starting
+    `(segment − chunkLength) / 2` frames before it, filled with the neighbouring track samples (zeros only outside the
+    track); its output is centre-trimmed back to the chunk and overlap-added with `weights[0..<chunkLength]`. The
+    streaming window therefore keeps up to half a segment of history (`SeparationMixing.keepFrom`).
+    Per chunk: track-normalise the real samples, zero padding outside the
     track end, `DemucsSpectrogram.forward` per channel, `spec` `[1,4,bins,frames]` normalised `(z − mean)/(1e-5 + std)`,
     `wave` `[1,2,segment]` normalised the same way over all its values, predict, read the vocals stem's 4 spectral and 2
     wave channels of `spec_out` / `wave_out` (shape checked: bins, frames, segment; channel count ≥ needed), denormalise
     (`× std + mean`), `inverse(length: segment)`, add the wave part.
   - Weighted overlap-add of the **vocals only**; after each chunk the frames before the next chunk start are final: they
     are divided by the summed weights, track-denormalised, and written (voice), and music = mix − voice is written from the
-    held mix samples. Memory: one chunk of mix + one chunk of sums + one decoder block, whatever the length.
+    held mix samples. Memory: one and a half chunks of mix + one chunk of sums + one decoder block, whatever the length.
   - Files: `AVAudioFile` with AAC settings (192 kbit/s), Float32 non-interleaved processing format; releasing the file
     finishes it. Then `MediaImporter.probe(kind: .audio)`.
   - Cooperative cancellation (`Task.checkCancellation` per block and chunk); on any error both files are removed.
@@ -62,7 +67,7 @@ delete like any other.
 
 ## Acceptance criteria
 
-- Pure tests: source for main clip, overlay clip and audio item; refused selections (nil, silent clip, photo, gap,
+- Pure tests: short final chunk window (centred, neighbouring samples, centre-trimmed output); source for main clip, overlay clip and audio item; refused selections (nil, silent clip, photo, gap,
   transition, missing id); problems; the edit (two items, start, speed, length capped to the file, roles, lanes apart,
   original muted / volume 0, ducking kept on music only, one output only, nothing when no file); running stats equal
   `SeparationMath.meanStd`; streaming overlap-add with an identity model returns the signal for several lengths, segment
@@ -73,7 +78,7 @@ delete like any other.
   < 0.01, error RMS < 3 % — the fixture's zero `wave_out` adds the wave mean, a tiny constant); a 0.5 s range of a stereo
   test file separated into AAC files gives voice ≈ mix (same level within 10 %, correlation > 0.98 allowing the AAC delay)
   and music ≈ silence (RMS < 5 % of the mix); "Só a voz" writes one file; a pack of another kind is refused.
-  Comparisons skip the first and last 1.5 hops of a chunk / the track ends: a faithful demucs `_spec`/`_ispec` does not
+  Comparisons skip 2 hops at each chunk / track end (tolerance ~0.01): a faithful demucs `_spec`/`_ispec` does not
   round-trip there (the real model compensates; interior chunk edges get almost no overlap weight).
 
 ## Non-goals
@@ -81,8 +86,7 @@ delete like any other.
 - Four stems (drums, bass, other) or other separators; a strength / mix slider; separating the main track as a whole.
 - Speed curves: the new items get the clip's constant speed, like `extractAudio` (a clip with a speed curve plays its
   separated parts at the base speed).
-- demucs `shifts` (random time shifts averaging) and the neighbour-sample padding of the last chunk: the charter's
-  zero-padding is used.
+- demucs `shifts` (random time shifts averaging). (The neighbour-sample padding of short chunks is implemented.)
 
 ## Risks
 

@@ -75,7 +75,12 @@ Shapes use the manifest's derived values. Float32 (Float16 accepted for every fe
 
 **Track normalisation** (demucs `separate`): before chunking, `ref = mean of L and R` per sample; `wav = (wav − mean(ref)) /
 std(ref)`; after overlap-add, `stems = stems × std(ref) + mean(ref)`. Two-stem output: `voice = vocals`, `music = mix − vocals`.
-Chunks: `chunkStarts` + `weights`; the last chunk is zero-padded to `segment`, outputs cropped to the track length.
+Chunks: `chunkStarts` + `weights`, padded as demucs `apply_model` / `TensorChunk.padded` (amended after squad S measured
+10.9 dB vs demucs with right zero-padding, 135 dB with this rule): for a chunk start `s`, `chunkLength = min(segment,
+length − s)` and `windowStart = s − (segment − chunkLength) / 2` (integer division); the model window `[windowStart,
+windowStart + segment)` holds the track-normalised track samples, zeros only outside `[0, length)`; the output samples
+`[s − windowStart, s − windowStart + chunkLength)` are overlap-added at `s` with `weights[0..<chunkLength]`. Reference:
+`scripts/model-packs/separation/hostdsp.py` `separate(..., demucs_padding=True)`.
 
 ### Fixtures (S provides; Q and R test with them)
 - `app/OpenCutTests/Fixtures/ModelPacks/TinySeparator.opencutmodel/`: real tiny ML Program honouring the contract with
