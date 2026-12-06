@@ -97,3 +97,5 @@ main and on demand (input `device`: iPhone or iPad); `model-packs.yml` builds mo
 - 2026-12-08: git keeps no empty folders: a `.mlpackage` whose `Manifest.json` names an empty `weights` item fails to load
   ("Item does not exist for identifier"); `scripts/model-packs/packlib.py` drops such entries. Fixture model packs go in the
   test target as a folder reference (`project.yml`), or Xcode compiles the `.mlpackage` and generates a class.
+- 2026-12-06: UI tests run in CI (`ui-tests.yml`, ~90 min full, input `only` for a few tests). The first "library"/"basic"
+  launch of a run builds the media under a "preparing" overlay: wait for the last seeded item before tapping.
