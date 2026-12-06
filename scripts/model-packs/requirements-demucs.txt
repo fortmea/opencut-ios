@@ -1,0 +1,2 @@
+# Installed with: pip install --no-deps -r scripts/model-packs/requirements-demucs.txt (see requirements.txt)
+demucs==4.0.1
