@@ -22,10 +22,10 @@ Para reaproveitar um projeto, segure-o e escolha **Salvar como modelo**. Os mode
 
 ### Modelos de IA (opcionais)
 
-Alguns recursos, como a câmera lenta suave, usam um **pacote de modelo** que você instala se quiser. O OpenCut funciona sem eles e nunca baixa nada sozinho; o modelo roda só no aparelho.
+Alguns recursos usam um **pacote de modelo** que você instala se quiser: a **câmera lenta suave** usa o RIFE (**RIFE.opencutmodel.zip**) e **Separar voz** usa o Demucs (**Demucs.opencutmodel.zip**, cerca de 80 MB). O OpenCut funciona sem eles e nunca baixa nada sozinho; o modelo roda só no aparelho.
 
-1. No computador ou no próprio aparelho, abra a página **Releases** do repositório do OpenCut no GitHub e baixe o arquivo **RIFE.opencutmodel.zip**.
-2. Na biblioteca do OpenCut, toque na **engrenagem** (Ajustes) > **Modelos de IA** > **Importar pacote** e escolha o arquivo baixado (no app Arquivos, em **Downloads**). Não precisa descompactar; se já descompactou, escolha a pasta **RIFE.opencutmodel**.
+1. No computador ou no próprio aparelho, abra a página **Releases** do repositório do OpenCut no GitHub e baixe o arquivo do pacote que quer (**RIFE.opencutmodel.zip** ou **Demucs.opencutmodel.zip**).
+2. Na biblioteca do OpenCut, toque na **engrenagem** (Ajustes) > **Modelos de IA** > **Importar pacote** e escolha o arquivo baixado (no app Arquivos, em **Downloads**). Não precisa descompactar; se já descompactou, escolha a pasta **.opencutmodel**.
 
 O app confere o pacote, prepara o modelo para o aparelho (leva alguns segundos) e o mostra na lista com nome, versão, tipo, tamanho e licença. Toque na licença para ler o texto completo; **Remover** apaga o pacote. Se a pasta não for um pacote, se o formato for mais novo do que o app entende ou se o modelo não tiver as entradas esperadas, o app explica o motivo e nada muda.
 

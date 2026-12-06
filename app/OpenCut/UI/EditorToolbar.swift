@@ -259,6 +259,8 @@ struct EditorToolbar: View {
         ToolButton(title: "Congelar", symbol: "snowflake", isEnabled: isVideo, reason: videoOnly) { Task { await model.freezeFrame() } }
         ToolButton(title: "Inverter", symbol: "backward.end.alt", isEnabled: isVideo, reason: videoOnly) { Task { await model.reverseSelected() } }
         ToolButton(title: "Extrair áudio", symbol: "waveform.badge.minus", isEnabled: clip?.media.hasAudio == true && !isGroup, reason: isGroup ? openGroup : noAudio) { model.extractAudio() }
+        ToolButton(title: "Separar voz", symbol: "person.wave.2", isEnabled: isVideo && clip?.media.hasAudio == true && !isGroup,
+                   reason: isGroup ? openGroup : noAudio) { model.panel = .voiceSeparation }
         ToolButton(title: "Substituir", symbol: "arrow.triangle.2.circlepath", isEnabled: !isGroup, reason: openGroup) { pick(.replace) }
         ToolGroupDivider()
         if isMain {
@@ -298,6 +300,7 @@ struct EditorToolbar: View {
         ToolButton(title: "Volume", symbol: "speaker.wave.2") { model.panel = .volume }
         ToolButton(title: "Velocidade", symbol: "speedometer") { model.panel = .speed }
         ToolButton(title: "Voz", symbol: "waveform.badge.mic") { model.panel = .voiceEffects }
+        ToolButton(title: "Separar voz", symbol: "person.wave.2") { model.panel = .voiceSeparation }
         ToolButton(title: "Batidas", symbol: "metronome", isOn: model.selectedAudio?.beats != nil) { model.panel = .beats }
         ToolButton(title: "Dividir", symbol: "scissors") { model.splitSelected() }
         ToolButton(title: "Cortar início", symbol: "align.horizontal.left") { model.trimToPlayhead(keep: .after) }

@@ -821,6 +821,16 @@
         }
       }
     },
+    "Em sons longos pode levar alguns minutos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long sounds can take a few minutes."
+          }
+        }
+      }
+    },
     "Este arquivo não é um ZIP válido." : {
       "localizations" : {
         "en" : {
@@ -837,6 +847,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This ZIP uses a feature OpenCut cannot read (%@). Unzip it in the Files app and import the folder."
+          }
+        }
+      }
+    },
+    "Este item não tem som para separar." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This item has no sound to separate."
+          }
+        }
+      }
+    },
+    "Instale o pacote Demucs em Ajustes → Modelos de IA, na tela de projetos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install the Demucs pack in Settings → AI models, on the projects screen."
+          }
+        }
+      }
+    },
+    "Não foi possível separar a voz." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not separate the voice."
           }
         }
       }
@@ -2875,12 +2915,12 @@
         }
       }
     },
-    "Modelos de IA são pacotes opcionais que acrescentam recursos, como a câmera lenta suave (RIFE). O app funciona sem eles e nunca baixa nada sozinho.\nPara instalar: baixe o arquivo RIFE.opencutmodel.zip na página Releases do repositório do OpenCut no GitHub. Depois, na biblioteca, toque na engrenagem (Ajustes) > Modelos de IA > Importar pacote e escolha o arquivo baixado (em Arquivos > Downloads). Não precisa descompactar; se já descompactou, escolha a pasta RIFE.opencutmodel.\nO app confere o pacote, prepara o modelo para este aparelho e mostra nome, versão, tipo, tamanho e licença. Toque na licença para ler o texto completo; Remover apaga o pacote.\nSe o pacote não servir (pasta errada, formato mais novo, modelo com entradas diferentes), o app explica o motivo e nada muda." : {
+    "Modelos de IA são pacotes opcionais que acrescentam recursos: a câmera lenta suave (RIFE) e Separar voz (Demucs). O app funciona sem eles e nunca baixa nada sozinho.\nPara instalar: baixe o arquivo do pacote (RIFE.opencutmodel.zip ou Demucs.opencutmodel.zip) na página Releases do repositório do OpenCut no GitHub. Depois, na biblioteca, toque na engrenagem (Ajustes) > Modelos de IA > Importar pacote e escolha o arquivo baixado (em Arquivos > Downloads). Não precisa descompactar; se já descompactou, escolha a pasta .opencutmodel.\nO app confere o pacote, prepara o modelo para este aparelho e mostra nome, versão, tipo, tamanho e licença. Toque na licença para ler o texto completo; Remover apaga o pacote.\nSe o pacote não servir (pasta errada, formato mais novo, modelo com entradas diferentes), o app explica o motivo e nada muda." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AI models are optional packs that add features, such as smooth slow motion (RIFE). The app works without them and never downloads anything by itself.\nTo install: download RIFE.opencutmodel.zip from the Releases page of the OpenCut repository on GitHub. Then, in the library, tap the gear (Settings) > AI models > Import pack and choose the downloaded file (in Files > Downloads). No need to unzip it; if you already did, choose the RIFE.opencutmodel folder.\nThe app checks the pack, prepares the model for this device and shows its name, version, kind, size and licence. Tap the licence to read the full text; Remove deletes the pack.\nIf the pack does not fit (wrong folder, newer format, a model with different inputs), the app says why and nothing changes."
+            "value" : "AI models are optional packs that add features: smooth slow motion (RIFE) and Split voice (Demucs). The app works without them and never downloads anything by itself.\nTo install: download the pack's file (RIFE.opencutmodel.zip or Demucs.opencutmodel.zip) from the Releases page of the OpenCut repository on GitHub. Then, in the library, tap the gear (Settings) > AI models > Import pack and choose the downloaded file (in Files > Downloads). No need to unzip it; if you already did, choose the .opencutmodel folder.\nThe app checks the pack, prepares the model for this device and shows its name, version, kind, size and licence. Tap the licence to read the full text; Remove deletes the pack.\nIf the pack does not fit (wrong folder, newer format, a model with different inputs), the app says why and nothing changes."
           }
         }
       }
@@ -3431,6 +3471,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The model is deleted from the device. Clips already made with it do not change."
+          }
+        }
+      }
+    },
+    "O pacote de modelo não é compatível com Separar voz." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The model pack does not work with Split voice."
           }
         }
       }
@@ -4297,6 +4347,16 @@
         }
       }
     },
+    "Selecione um clipe com som ou um áudio." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a clip with sound or an audio item."
+          }
+        }
+      }
+    },
     "Selecione um clipe de vídeo." : {
       "localizations" : {
         "en" : {
@@ -4383,6 +4443,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No sound"
+          }
+        }
+      }
+    },
+    "Separa a voz da música no próprio aparelho com o modelo Demucs. O original é silenciado e as partes viram áudios novos." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separates the voice from the music on the device with the Demucs model. The original is muted and the parts become new audio items."
+          }
+        }
+      }
+    },
+    "Separando a voz…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separating the voice…"
+          }
+        }
+      }
+    },
+    "Separar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separate"
+          }
+        }
+      }
+    },
+    "Separar voz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split voice"
+          }
+        }
+      }
+    },
+    "Separar voz aceita até 20 minutos de som por vez. Divida o item e separe as partes." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split voice takes up to 20 minutes of sound at a time. Split the item and separate the parts."
           }
         }
       }
@@ -4543,6 +4653,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sepia"
+          }
+        }
+      }
+    },
+    "Só a música" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Music only"
+          }
+        }
+      }
+    },
+    "Só a voz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice only"
           }
         }
       }
@@ -4837,12 +4967,32 @@
         }
       }
     },
+    "Voz e música" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice and music"
+          }
+        }
+      }
+    },
     "Voz e ruído" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voice and noise"
+          }
+        }
+      }
+    },
+    "Voz separada. O som original foi silenciado." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice separated. The original sound was muted."
           }
         }
       }
@@ -5883,12 +6033,12 @@
         }
       }
     },
-    "No menu Áudio você adiciona música de Arquivos, grava uma narração ou transforma texto em fala.\nSelecione um áudio para mudar volume, velocidade, aplicar efeitos de voz ou marcar as batidas, que servem para alinhar os cortes ao ritmo.\nExtrair áudio separa o som de um clipe de vídeo.\nEm uma música, Abaixar sob a voz reduz o volume enquanto há fala; Abaixar sob escolhe Narração (narrações e texto para fala) ou Todo o som (também clipes com som e sobreposições); Quanto abaixar ajusta a redução." : {
+    "No menu Áudio você adiciona música de Arquivos, grava uma narração ou transforma texto em fala.\nSelecione um áudio para mudar volume, velocidade, aplicar efeitos de voz ou marcar as batidas, que servem para alinhar os cortes ao ritmo.\nExtrair áudio separa o som de um clipe de vídeo.\nSeparar voz, num clipe com som ou num áudio, separa a voz da música no aparelho com o pacote Demucs: escolha Voz e música, Só a voz ou Só a música e toque em Separar. As partes viram áudios novos (Voz e Música) no mesmo lugar e com a mesma velocidade, e o som original é silenciado; tudo vira um só passo de desfazer.\nEm uma música, Abaixar sob a voz reduz o volume enquanto há fala; Abaixar sob escolhe Narração (narrações e texto para fala) ou Todo o som (também clipes com som e sobreposições); Quanto abaixar ajusta a redução." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The Audio menu adds music from Files, records a voice-over or turns text into speech.\nSelect an audio item to change volume and speed, apply voice effects or mark the beats, which help line cuts up with the rhythm.\nExtract audio separates the sound of a video clip.\nOn a music item, Lower under voice reduces the volume while there is speech; Lower under chooses Voice-over (voice-overs and text to speech) or All sound (also clips with sound and overlays); Amount sets how much it drops."
+            "value" : "The Audio menu adds music from Files, records a voice-over or turns text into speech.\nSelect an audio item to change volume and speed, apply voice effects or mark the beats, which help line cuts up with the rhythm.\nExtract audio separates the sound of a video clip.\nSplit voice, on a clip with sound or an audio item, separates the voice from the music on the device with the Demucs pack: choose Voice and music, Voice only or Music only and tap Separate. The parts become new audio items (Voice and Music) in the same place and at the same speed, and the original sound is muted; it is all one undo step.\nOn a music item, Lower under voice reduces the volume while there is speech; Lower under chooses Voice-over (voice-overs and text to speech) or All sound (also clips with sound and overlays); Amount sets how much it drops."
           }
         }
       }
