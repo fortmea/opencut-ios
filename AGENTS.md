@@ -72,7 +72,8 @@ content in two languages; media in `docs/assets` comes from `scripts/docs-media.
 cd app && brew install xcodegen && xcodegen
 xcodebuild test -project OpenCut.xcodeproj -scheme OpenCut -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
-CI (`.github/workflows/ci.yml`) runs the tests and uploads `OpenCut.ipa`; pushing a `v*` tag publishes a release.
+CI (`.github/workflows/ci.yml`) runs the unit tests and uploads `OpenCut.ipa`; `ui-tests.yml` runs the `OpenCutUI` scheme on
+main and on demand (input `device`: iPhone or iPad); `model-packs.yml` builds model packs; pushing a `v*` tag publishes a release.
 
 ## Facts learnt
 

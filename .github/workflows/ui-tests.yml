@@ -1,0 +1,52 @@
+name: UI tests
+
+# The OpenCutUI scheme drives the app in a simulator (gestures, panels, undo). Slower than the unit tests, so it
+# runs on main and on demand (also from a branch: gh api -X POST .../actions/workflows/ui-tests.yml/dispatches -f ref=<branch>).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      device:
+        description: "Simulator name prefix (iPhone or iPad)"
+        default: "iPhone"
+        required: false
+
+concurrency:
+  group: ui-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ui:
+    runs-on: macos-26
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: brew install xcodegen
+      - name: Generate the project
+        run: xcodegen
+      - name: UI tests
+        env:
+          DEVICE_KIND: ${{ inputs.device || 'iPhone' }}
+        run: |
+          set +e
+          device="$(xcrun simctl list devices available "$DEVICE_KIND" | grep -m1 -o "$DEVICE_KIND [^(]*" | sed 's/ *$//')"
+          echo "Simulator: $device"
+          xcodebuild test -project OpenCut.xcodeproj -scheme OpenCutUI -derivedDataPath build \
+            -resultBundlePath build/OpenCutUI.xcresult \
+            -destination "platform=iOS Simulator,name=$device" 2>&1 \
+            | tee ui.log | grep -E "error:|Test Case .* (passed|failed)|Executed|\*\* "
+          exit ${PIPESTATUS[0]}
+      - name: Upload the log and result bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-tests
+          path: |
+            app/ui.log
+            app/build/OpenCutUI.xcresult
+          if-no-files-found: ignore
