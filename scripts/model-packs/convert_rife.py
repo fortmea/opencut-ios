@@ -9,7 +9,7 @@ Runs on a maintainer's machine or in `.github/workflows/model-packs.yml`, never 
    `frameInterpolation` contract: img0, img1 [1, 3, H, W] RGB 0...1, timestep [1] -> output [1, 3, H, W];
 3. checks that the traced graph is size independent (traced at one size, compared with eager at another);
 4. converts with coremltools to an ML Program (iOS 17+, FLOAT16 compute, Float32 inputs and output,
-   H and W flexible in 64...2048; the app pads to multiples of 64);
+   H and W from an enumerated list of sizes, multiples of 64; the app picks the nearest);
 5. writes `RIFE.opencutmodel/` (manifest.json, LICENSE.txt, Model.mlpackage).
 """
 
@@ -38,10 +38,15 @@ WEIGHTS_URL = "https://github.com/HolyWu/vs-rife/releases/download/model/flownet
 WEIGHTS_SHA256 = "008646e761f0e67cb77f0c6c44cfe3c3e5a05d9d9465311b9681ca650ce030db"
 SOURCE = "https://github.com/hzwer/Practical-RIFE"
 
-MIN_SIDE = 64
-MAX_SIDE = 2048
 TRACE_SIZE = (256, 448)  # H, W used for tracing
 CHECK_SIZE = (192, 320)  # a second size, to prove the traced graph does not bake the size in
+# Sizes (H, W) the Core ML model accepts. A flexible range (RangeDim) converts but fails at prediction time on macOS
+# for any size but the default ("E5RT: Error(s) occurred reshaping a BNNS Op"), so the model enumerates the
+# processing sizes instead; the app picks the nearest one and pads/scales (InterpolationPlan). All multiples of 64.
+LANDSCAPE_SIZES = [(256, 448), (384, 640), (576, 1024), (704, 1280), (1088, 1920),  # about 16:9
+                   (448, 576), (768, 1024),                                          # about 4:3
+                   (512, 512), (768, 768), (1024, 1024)]                             # square
+ENUMERATED_SIZES = list(dict.fromkeys(LANDSCAPE_SIZES + [(w, h) for h, w in LANDSCAPE_SIZES]))
 
 
 class FrameInterpolation(nn.Module):
@@ -105,7 +110,7 @@ def verify(mlmodel: ct.models.MLModel, model: nn.Module) -> None:
     if sys.platform != "darwin":
         print("Core ML prediction check skipped (needs macOS)")
         return
-    for height, width in (TRACE_SIZE, CHECK_SIZE, (704, 1280)):
+    for height, width in (TRACE_SIZE, (704, 1280), (1280, 704), (768, 768)):
         img0, img1, t = sample(height, width, seed=3)
         with torch.no_grad():
             expected = model(img0, img1, t).numpy()
@@ -163,9 +168,8 @@ def keeps_float32(op) -> bool:
 
 def convert(traced: torch.jit.ScriptModule) -> ct.models.MLModel:
     _float32_memo.clear()
-    height = ct.RangeDim(lower_bound=MIN_SIDE, upper_bound=MAX_SIDE, default=TRACE_SIZE[0])
-    width = ct.RangeDim(lower_bound=MIN_SIDE, upper_bound=MAX_SIDE, default=TRACE_SIZE[1])
-    image = ct.Shape(shape=(1, 3, height, width))
+    assert TRACE_SIZE in ENUMERATED_SIZES
+    image = ct.EnumeratedShapes(shapes=[(1, 3, h, w) for h, w in ENUMERATED_SIZES], default=(1, 3, *TRACE_SIZE))
     model = ct.convert(
         traced,
         source="pytorch",
@@ -180,7 +184,7 @@ def convert(traced: torch.jit.ScriptModule) -> ct.models.MLModel:
         outputs=[ct.TensorType(name="output", dtype=np.float32)],
     )
     model.short_description = (
-        f"RIFE {RIFE_VERSION} frame interpolation (Practical-RIFE, MIT). H and W multiples of 64, 64...2048."
+        f"RIFE {RIFE_VERSION} frame interpolation (Practical-RIFE, MIT). H and W from an enumerated list of multiples of 64 (up to 1920x1088)."
     )
     model.author = "hzwer (Practical-RIFE); Core ML conversion: OpenCut"
     model.license = "MIT"

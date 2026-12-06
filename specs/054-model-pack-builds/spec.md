@@ -33,7 +33,7 @@ tests can load without network or large files.
 
 - `manifest.json`: `format` 1, `id`, `kind` `frameInterpolation`, `name`, `version`, `licence`, `licenceFile`
   `LICENSE.txt`, `source`, `model` `Model.mlpackage`, `sizeBytes` = total bytes of the files inside `Model.mlpackage`.
-- Inputs `img0`, `img1` Float32 `[1, 3, H, W]` with H, W each a range 64…2048 (`shapeRange`); `timestep` Float32 `[1]`.
+- Inputs `img0`, `img1` Float32 `[1, 3, H, W]` with H, W each a range 64…2048 (`shapeRange`) in the test pack, and an enumerated list of sizes in the RIFE pack (a flexible RIFE model failed to run at other sizes on macOS: BNNS reshape error); `timestep` Float32 `[1]`.
   Output `output` Float32 (rank not declared in the description, as coremltools leaves it for flexible outputs; at run
   time it is `[1, 3, H, W]`). Minimum deployment target iOS 17 (spec version 8, opset CoreML7).
 - Fixture: id `tiny-blend`, name "Tiny Blend (test)", version 1.0.0, licence "MIT (test fixture)",

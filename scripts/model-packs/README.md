@@ -34,8 +34,9 @@ Conversion takes a few seconds on a laptop CPU; the pack is about 10.8 MB (FP16 
 ## The `frameInterpolation` contract
 
 Inputs `img0`, `img1`: Float32 `[1, 3, H, W]`, RGB 0…1; `timestep`: Float32 `[1]` in (0, 1). Output `output`:
-Float32 `[1, 3, H, W]`. Both packs declare H and W as flexible ranges 64…2048; the app pads each side to a multiple
-of 64 (RIFE itself needs multiples of 32) and crops back. `sizeBytes` in the manifest is the total size of the files
+Float32 `[1, 3, H, W]`. The test pack declares H and W as flexible ranges 64…2048; the RIFE pack enumerates its sizes (up to
+1920×1088, both orientations), because a flexible RIFE model fails at prediction time on macOS for any size but the
+default ("E5RT: Error(s) occurred reshaping a BNNS Op"). The app picks the nearest allowed size, pads and crops back. `sizeBytes` in the manifest is the total size of the files
 inside `Model.mlpackage`.
 
 ## Precision
