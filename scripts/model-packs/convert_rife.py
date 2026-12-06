@@ -174,7 +174,7 @@ def convert(traced: torch.jit.ScriptModule) -> ct.models.MLModel:
         traced,
         source="pytorch",
         convert_to="mlprogram",
-        minimum_deployment_target=ct.target.iOS17,
+        minimum_deployment_target=ct.target.iOS18,  # several EnumeratedShapes inputs need iOS 18
         compute_precision=ct.transform.FP16ComputePrecision(op_selector=lambda op: not keeps_float32(op)),
         inputs=[
             ct.TensorType(name="img0", shape=image, dtype=np.float32),
