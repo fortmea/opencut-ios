@@ -6,7 +6,7 @@ A feature-rich video editor for iPhone and iPad, inspired by CapCut, that runs *
 no account, no server, no network code. Installed by sideloading the unsigned `OpenCut.ipa` from this
 repository's CI. Rules: `.specify/memory/constitution.md`. Progress: `specs/roadmap.md`.
 
-Status (2026-12-05): features 001–038 built, plus cycle 2026-12-04 (data safety, interaction fixes, snapping) and cycle 2026-12-05 (whole backlog except compound clips, see `specs/pipeline/2026-12-05/`), cycle 2026-12-06 (039–041) and cycle 2026-12-07 (on-device AI, 042–051, `specs/pipeline/2026-12-07/`); host tests run in CI; **untested on device** (device batch 1:
+Status (2026-12-05): features 001–038 built, plus cycle 2026-12-04 (data safety, interaction fixes, snapping) and cycle 2026-12-05 (whole backlog except compound clips, see `specs/pipeline/2026-12-05/`), cycle 2026-12-06 (039–041) and cycle 2026-12-07 (on-device AI, 042–051, `specs/pipeline/2026-12-07/`), cycle 2026-12-08 (model packs, RIFE, 052–054) and cycle 2026-12-09 (model survey, Separar voz with Demucs, 055–057); host tests run in CI; **untested on device** (device batch 1:
 `specs/004-render-engine/quickstart.md`).
 
 ## Architecture
@@ -47,6 +47,8 @@ Status (2026-12-05): features 001–038 built, plus cycle 2026-12-04 (data safet
   Bundled third-party models (separation, interpolation, super resolution, style) deferred: they need a constitution amendment.
 - 2026-12-08 (owner): constitution 1.1.0: third-party model weights allowed only as optional model packs imported by the user
   (folder `*.opencutmodel`, Core ML model + manifest + licence; data, not code); the app never downloads them. First pack: RIFE.
+- 2026-12-09: model survey (`specs/pipeline/2026-12-09/01-survey.md`): second pack Demucs (voice separation); next candidates
+  Real-ESRGAN, EdgeTAM, Depth Anything V2 Small, MI-GAN. Packs are imported as the downloaded `.zip` (own ZIP reader, no deps).
 - 2026-12-03: Reverse writes a new silent clip (chunks of 0.5 s read from the end, ≤1920 px).
 
 ## Unknowns (check on a device)
@@ -99,3 +101,8 @@ main and on demand (input `device`: iPhone or iPad); `model-packs.yml` builds mo
   test target as a folder reference (`project.yml`), or Xcode compiles the `.mlpackage` and generates a class.
 - 2026-12-06: UI tests run in CI (`ui-tests.yml`, ~90 min full, input `only` for a few tests). The first "library"/"basic"
   launch of a run builds the media under a "preparing" overlay: wait for the last seeded item before tapping.
+- 2026-12-09: Demucs in Core ML: fp16 (even with norms/attention in fp32) gives 14 dB vs PyTorch, so the pack is fp32 (88 dB,
+  177 MB). The host must pad short chunks like demucs `TensorChunk.padded` (centred window with neighbouring samples):
+  zero-padding on the right gave 35.6 dB. demucs `_ispec(_spec(x)) != x` at the ends (dropped Nyquist bin/frames): test the
+  Swift inverse against demucs' own inverse. huggingface.co and dl.fbaipublicfiles.com are blocked in cloud sessions; the
+  macOS workflow downloads weights.

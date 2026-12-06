@@ -73,7 +73,17 @@ Constitution 1.1.0: third-party model weights only as optional packs imported by
 |---|---------|-------|
 | 052 | [Model packs](052-model-packs/spec.md): Importar, validar, compilar e remover pacotes `.opencutmodel` (Ajustes → Modelos de IA) | built |
 | 053 | [Smooth slow motion](053-smooth-slow-motion/spec.md): Câmera lenta suave 0,5x/0,25x/0,125x com quadros do RIFE (vídeo de alta taxa de quadros) | built |
-| 054 | [Model pack builds](054-model-pack-builds/spec.md): Conversão do RIFE 4.6 para Core ML, workflow `model-packs.yml`, pacote de teste TinyBlend | built (workflow not run yet) |
+| 054 | [Model pack builds](054-model-pack-builds/spec.md): Conversão do RIFE 4.6 para Core ML, workflow `model-packs.yml`, pacote de teste TinyBlend | built (pack in release v0.6.0); `.zip` import added 2026-12-06 |
+
+## Cycle 2026-12-09 (model survey + Separar voz)
+
+Survey of future packs: `specs/pipeline/2026-12-09/01-survey.md` (next: Real-ESRGAN, EdgeTAM, Depth Anything V2 Small, MI-GAN).
+
+| # | Feature | Stage |
+|---|---------|-------|
+| 055 | [Separation packs](055-separation-packs/spec.md): tipo `sourceSeparation`, bloco `separation` no manifesto, STFT/iSTFT do Demucs em Swift (vDSP) | built |
+| 056 | [Separar voz](056-voice-separation/spec.md): voz e música, só a voz ou só a música, em faixas de áudio novas | built (device check pending) |
+| 057 | [Separation pack build](057-separation-pack-build/spec.md): HTDemucs ft (voz) para Core ML, pacote `Demucs.opencutmodel.zip`, fixtures | built (fp32, 177 MB) |
 
 ## Fora do escopo
 
