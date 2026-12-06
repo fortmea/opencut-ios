@@ -8,7 +8,7 @@ Runs on a maintainer's machine or in `.github/workflows/model-packs.yml`, never 
 2. builds the IFNet 4.6 network (`rife/ifnet_v4_6.py`) and wraps it so that it honours the
    `frameInterpolation` contract: img0, img1 [1, 3, H, W] RGB 0...1, timestep [1] -> output [1, 3, H, W];
 3. checks that the traced graph is size independent (traced at one size, compared with eager at another);
-4. converts with coremltools to an ML Program (iOS 17+, FLOAT16 compute, Float32 inputs and output,
+4. converts with coremltools to an ML Program (iOS 18+, FLOAT16 compute, Float32 inputs and output,
    H and W from an enumerated list of sizes, multiples of 64; the app picks the nearest);
 5. writes `RIFE.opencutmodel/` (manifest.json, LICENSE.txt, Model.mlpackage).
 """

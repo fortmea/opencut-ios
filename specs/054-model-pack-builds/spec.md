@@ -35,7 +35,7 @@ tests can load without network or large files.
   `LICENSE.txt`, `source`, `model` `Model.mlpackage`, `sizeBytes` = total bytes of the files inside `Model.mlpackage`.
 - Inputs `img0`, `img1` Float32 `[1, 3, H, W]` with H, W each a range 64…2048 (`shapeRange`) in the test pack, and an enumerated list of sizes in the RIFE pack (a flexible RIFE model failed to run at other sizes on macOS: BNNS reshape error); `timestep` Float32 `[1]`.
   Output `output` Float32 (rank not declared in the description, as coremltools leaves it for flexible outputs; at run
-  time it is `[1, 3, H, W]`). Minimum deployment target iOS 17 (spec version 8, opset CoreML7).
+  time it is `[1, 3, H, W]`). Minimum deployment target iOS 17 for the test pack (spec version 8, opset CoreML7) and iOS 18 for RIFE (several enumerated-shape inputs).
 - Fixture: id `tiny-blend`, name "Tiny Blend (test)", version 1.0.0, licence "MIT (test fixture)",
   `output = img0 + (img1 − img0) · t` (= `img0 · (1 − t) + img1 · t`), Float32 compute (exact).
 - RIFE: id `rife-4.6`, name "RIFE 4.6", version 4.6.0, licence "MIT", source `https://github.com/hzwer/Practical-RIFE`.
