@@ -3,7 +3,7 @@
 Pack format (spec 052-model-packs, charter 2026-12-08):
 
     <Name>.opencutmodel/
-        manifest.json     format 1, see write_manifest
+        manifest.json     format 1, see write_pack (kind-specific blocks such as `separation` via `extra`)
         LICENSE.txt       licence of the model weights (and of the code that defines them)
         Model.mlpackage   Core ML ML Program
 
@@ -48,8 +48,12 @@ def write_pack(
     licence: str,
     licence_text: str,
     source: str,
+    extra: dict | None = None,
 ) -> dict:
-    """Writes `destination` (a `.opencutmodel` folder) from scratch and returns the manifest."""
+    """Writes `destination` (a `.opencutmodel` folder) from scratch and returns the manifest.
+
+    `extra` holds kind-specific manifest blocks (for example `{"separation": {...}}` for `sourceSeparation`); they are
+    written after the common keys and may not replace one of them."""
     if destination.suffix != ".opencutmodel":
         raise ValueError(f"{destination} must end in .opencutmodel")
     if destination.exists():
@@ -73,6 +77,10 @@ def write_pack(
         "model": MODEL_NAME,
         "sizeBytes": directory_size(model_path),
     }
+    for key, value in (extra or {}).items():
+        if key in manifest:
+            raise ValueError(f"extra manifest key {key!r} would replace a common key")
+        manifest[key] = value
     (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -112,3 +120,28 @@ def drop_empty_items(package: Path) -> None:
             path.rmdir()
             del entries[key]
     manifest_path.write_text(json.dumps(manifest, indent=4) + "\n")
+
+
+def check_separation(block: dict) -> dict:
+    """Checks a manifest `separation` block against the rules of the `sourceSeparation` contract (charter 2026-12-09,
+    mirrored by the app's manifest validation) and returns it unchanged."""
+    keys = {"sampleRate", "nfft", "hop", "segment", "overlap", "stems", "spectral"}
+    if set(block) != keys:
+        raise ValueError(f"separation keys {sorted(block)} != {sorted(keys)}")
+    nfft, hop = block["nfft"], block["hop"]
+    if not (isinstance(nfft, int) and nfft >= 64 and nfft & (nfft - 1) == 0):
+        raise ValueError(f"nfft {nfft} must be a power of two >= 64")
+    if not (isinstance(hop, int) and hop > 0 and nfft % hop == 0):
+        raise ValueError(f"hop {hop} must be > 0 and divide nfft")
+    if not (isinstance(block["segment"], int) and block["segment"] > 0):
+        raise ValueError("segment must be a positive integer")
+    if not (isinstance(block["sampleRate"], int) and block["sampleRate"] > 0):
+        raise ValueError("sampleRate must be a positive integer")
+    if not 0 <= block["overlap"] < 1:
+        raise ValueError("overlap must be in [0, 1)")
+    stems = block["stems"]
+    if not stems or len(set(stems)) != len(stems) or "vocals" not in stems:
+        raise ValueError(f"stems {stems} must be non-empty, unique and contain 'vocals'")
+    if block["spectral"] != "cac":
+        raise ValueError("spectral must be 'cac'")
+    return block
