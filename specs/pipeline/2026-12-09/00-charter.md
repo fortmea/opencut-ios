@@ -24,7 +24,7 @@ Mind the Swift Testing pitfalls in AGENTS.md "Facts learnt".
                   "stems": ["drums", "bass", "other", "vocals"], "spectral": "cac" } }
 ```
 Rules: `separation` is required when `kind == sourceSeparation` (else `missingField("separation")`), ignored otherwise.
-`nfft` a power of two ≥ 64; `hop` divides `nfft`... at least `hop > 0 && nfft % hop == 0`; `segment > 0`; `0 ≤ overlap < 1`;
+`nfft` a power of two ≥ 64; `hop > 0` and `nfft % hop == 0`; `segment > 0`; `0 ≤ overlap < 1`;
 `stems` non-empty, unique, contains `"vocals"`; `spectral == "cac"` (only value now; others → `unsupportedModel`).
 Derived: `bins = nfft / 2`, `frames = ceil(segment / hop)`, `S = stems.count`.
 
