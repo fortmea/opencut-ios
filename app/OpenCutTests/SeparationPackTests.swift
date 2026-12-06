@@ -501,6 +501,8 @@ struct DemucsSpectrogramTests {
         let samples: [Float]
         let re: [Float]
         let im: [Float]
+        /// demucs `_ispec` of `re`/`im` (the real inverse: it drops the Nyquist bin and outer frames, so it is not `samples`).
+        let inverse: [Float]?
     }
 
     /// `demucs-spec-golden.json` comes from the real demucs `HTDemucs._spec` (squad S, `convert_demucs.py`).
@@ -515,8 +517,13 @@ struct DemucsSpectrogramTests {
         #expect(maxDifference(re[...], golden.re[...]) < 1e-4)
         #expect(maxDifference(im[...], golden.im[...]) < 1e-4)
         let back = spectrogram.inverse(re: golden.re, im: golden.im, length: golden.samples.count)
+        let inverse = try #require(golden.inverse, "golden has no demucs inverse")
+        try #require(back.count == inverse.count)
+        // Whole signal, edges included: the port must match demucs' own inverse, not the original samples.
+        #expect(maxDifference(back[...], inverse[...]) < 1e-4)
+        // In the middle the round trip is close to the input (5e-5 in torch on this chirp).
         let range = exactRange(length: golden.samples.count, hop: golden.hop)
-        #expect(maxDifference(back[range], golden.samples[range]) < 1e-4)
+        #expect(maxDifference(back[range], golden.samples[range]) < 5e-4)
     }
 }
 
