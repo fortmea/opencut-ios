@@ -1,8 +1,15 @@
 name: Release
 
+# A pushed v* tag creates the release; a release made on github.com (its tag is created with it) gets the IPA attached.
 on:
   push:
     tags: ["v*"]
+  release:
+    types: [published]
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -42,5 +49,9 @@ jobs:
         run: |
           prerelease=""
           case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" OpenCut.ipa \
-            --title "OpenCut ${GITHUB_REF_NAME#v}" --generate-notes $prerelease
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" OpenCut.ipa --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" OpenCut.ipa \
+              --title "OpenCut ${GITHUB_REF_NAME#v}" --generate-notes $prerelease
+          fi
