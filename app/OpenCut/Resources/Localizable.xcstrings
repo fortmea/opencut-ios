@@ -801,12 +801,52 @@
         }
       }
     },
-    "Baixe o pacote (por exemplo RIFE.opencutmodel.zip) na página Releases do repositório do OpenCut, descompacte-o no app Arquivos e importe a pasta .opencutmodel. O modelo roda só no aparelho." : {
+    "Baixe o pacote (por exemplo RIFE.opencutmodel.zip) na página Releases do repositório do OpenCut e importe o arquivo .zip como veio, ou a pasta .opencutmodel. O modelo roda só no aparelho." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Download the pack (for example RIFE.opencutmodel.zip) from the Releases page of the OpenCut repository, unzip it in the Files app and import the .opencutmodel folder. The model runs only on the device."
+            "value" : "Download the pack (for example RIFE.opencutmodel.zip) from the Releases page of the OpenCut repository and import the .zip file as it is, or the .opencutmodel folder. The model runs only on the device."
+          }
+        }
+      }
+    },
+    "Este arquivo não é um ZIP válido." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file is not a valid ZIP."
+          }
+        }
+      }
+    },
+    "Este ZIP usa um recurso que o OpenCut não lê (%@). Descompacte-o no app Arquivos e importe a pasta." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This ZIP uses a feature OpenCut cannot read (%@). Unzip it in the Files app and import the folder."
+          }
+        }
+      }
+    },
+    "O ZIP tem um nome de arquivo não permitido: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ZIP has a file name that is not allowed: %@."
+          }
+        }
+      }
+    },
+    "O ZIP está danificado (%@). Baixe-o de novo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ZIP is damaged (%@). Download it again."
           }
         }
       }
@@ -2815,12 +2855,12 @@
         }
       }
     },
-    "Modelos de IA são pacotes opcionais que acrescentam recursos, como a câmera lenta suave (RIFE). O app funciona sem eles e nunca baixa nada sozinho.\nPara instalar: baixe o arquivo RIFE.opencutmodel.zip na página Releases do repositório do OpenCut no GitHub, abra o app Arquivos e toque no .zip para descompactá-lo. Depois, na biblioteca, toque na engrenagem (Ajustes) > Modelos de IA > Importar pacote e escolha a pasta RIFE.opencutmodel.\nO app confere o pacote, prepara o modelo para este aparelho e mostra nome, versão, tipo, tamanho e licença. Toque na licença para ler o texto completo; Remover apaga o pacote.\nSe o pacote não servir (pasta errada, formato mais novo, modelo com entradas diferentes), o app explica o motivo e nada muda." : {
+    "Modelos de IA são pacotes opcionais que acrescentam recursos, como a câmera lenta suave (RIFE). O app funciona sem eles e nunca baixa nada sozinho.\nPara instalar: baixe o arquivo RIFE.opencutmodel.zip na página Releases do repositório do OpenCut no GitHub. Depois, na biblioteca, toque na engrenagem (Ajustes) > Modelos de IA > Importar pacote e escolha o arquivo baixado (em Arquivos > Downloads). Não precisa descompactar; se já descompactou, escolha a pasta RIFE.opencutmodel.\nO app confere o pacote, prepara o modelo para este aparelho e mostra nome, versão, tipo, tamanho e licença. Toque na licença para ler o texto completo; Remover apaga o pacote.\nSe o pacote não servir (pasta errada, formato mais novo, modelo com entradas diferentes), o app explica o motivo e nada muda." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AI models are optional packs that add features, such as smooth slow motion (RIFE). The app works without them and never downloads anything by itself.\nTo install: download RIFE.opencutmodel.zip from the Releases page of the OpenCut repository on GitHub, open the Files app and tap the .zip to unzip it. Then, in the library, tap the gear (Settings) > AI models > Import pack and choose the RIFE.opencutmodel folder.\nThe app checks the pack, prepares the model for this device and shows its name, version, kind, size and licence. Tap the licence to read the full text; Remove deletes the pack.\nIf the pack does not fit (wrong folder, newer format, a model with different inputs), the app says why and nothing changes."
+            "value" : "AI models are optional packs that add features, such as smooth slow motion (RIFE). The app works without them and never downloads anything by itself.\nTo install: download RIFE.opencutmodel.zip from the Releases page of the OpenCut repository on GitHub. Then, in the library, tap the gear (Settings) > AI models > Import pack and choose the downloaded file (in Files > Downloads). No need to unzip it; if you already did, choose the RIFE.opencutmodel folder.\nThe app checks the pack, prepares the model for this device and shows its name, version, kind, size and licence. Tap the licence to read the full text; Remove deletes the pack.\nIf the pack does not fit (wrong folder, newer format, a model with different inputs), the app says why and nothing changes."
           }
         }
       }

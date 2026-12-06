@@ -2,7 +2,7 @@
 
 Optional third-party models are shipped as **model packs** (constitution 1.1.0, specs 052–054): a folder
 `<Name>.opencutmodel` with `manifest.json`, `LICENSE.txt` and `Model.mlpackage` (Core ML ML Program). The app never
-downloads a pack; the user downloads the zip from the Releases page, unzips it in Files and imports the folder in
+downloads a pack; the user downloads the zip from the Releases page and imports it (the zip as it is, or the unzipped folder) in
 **Ajustes → Modelos**. Nothing in this folder is part of the app.
 
 | File | What it does |

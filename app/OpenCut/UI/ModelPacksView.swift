@@ -66,7 +66,7 @@ struct ModelPacksView: View {
                 .disabled(installing)
                 .accessibilityIdentifier("import-model-pack")
             } footer: {
-                Text("Baixe o pacote (por exemplo RIFE.opencutmodel.zip) na página Releases do repositório do OpenCut, descompacte-o no app Arquivos e importe a pasta .opencutmodel. O modelo roda só no aparelho.")
+                Text("Baixe o pacote (por exemplo RIFE.opencutmodel.zip) na página Releases do repositório do OpenCut e importe o arquivo .zip como veio, ou a pasta .opencutmodel. O modelo roda só no aparelho.")
             }
             Section("Instalados") {
                 if rows.isEmpty {
@@ -81,7 +81,7 @@ struct ModelPacksView: View {
         .navigationTitle("Modelos de IA")
         .navigationBarTitleDisplayMode(.inline)
         .task { reload() }
-        .fileImporter(isPresented: $showImporter, allowedContentTypes: [.openCutModelPack, .package, .folder]) { result in
+        .fileImporter(isPresented: $showImporter, allowedContentTypes: [.zip, .openCutModelPack, .package, .folder]) { result in
             switch result {
             case .success(let url): install(url)
             case .failure(let error): message = error.localizedDescription
@@ -155,7 +155,7 @@ struct ModelPacksView: View {
         installing = true
         Task {
             do {
-                let model = try await store.install(packFolder: url)
+                let model = try await store.install(importing: url)
                 message = String(localized: "Pacote “\(model.manifest.name)” instalado.")
             } catch {
                 message = error.localizedDescription

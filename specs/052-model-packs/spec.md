@@ -11,8 +11,8 @@ their kind. The app works fully without any pack and never downloads one.
 
 ## User stories
 
-1. As a user, I download `RIFE.opencutmodel.zip` from the repository's Releases page, unzip it in Files, and import the
-   folder from **Ajustes → Modelos de IA → Importar pacote**; after a few seconds the pack is listed.
+1. As a user, I download `RIFE.opencutmodel.zip` from the repository's Releases page and import the zip as it is (or the unzipped folder),
+   from **Ajustes → Modelos de IA → Importar pacote**; after a few seconds the pack is listed.
 2. As a user, I see each pack's name, version, kind (in Portuguese), size on disk and licence; tapping the licence shows
    its full text and source.
 3. As a user, I remove a pack with a confirmation.

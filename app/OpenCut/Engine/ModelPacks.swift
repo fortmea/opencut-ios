@@ -51,6 +51,33 @@ final class ModelPackStore: @unchecked Sendable {
         installed().first { $0.manifest.kind == kind }
     }
 
+    /// Installs what the user picked in Files: a `.opencutmodel` folder, or a `.zip` holding one (as downloaded from the
+    /// Releases page; Files does not need to unpack it first).
+    func install(importing url: URL) async throws -> InstalledModel {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        var isFolder: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isFolder) else { throw ModelPackError.notAPack }
+        if isFolder.boolValue { return try await install(packFolder: url) }
+        let unpacked = FileManager.default.temporaryDirectory.appendingPathComponent("opencutzip-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: unpacked) }
+        try ZipExtractor.extract(url, to: unpacked)
+        return try await install(packFolder: Self.packFolder(in: unpacked))
+    }
+
+    /// The pack inside an unpacked archive: the folder itself when the manifest is at its top, else the one folder below
+    /// it that holds a manifest (`RIFE.opencutmodel/manifest.json`).
+    static func packFolder(in unpacked: URL) throws -> URL {
+        let manager = FileManager.default
+        if manager.fileExists(atPath: unpacked.appendingPathComponent(ModelPackManifest.fileName).path) { return unpacked }
+        let children = (try? manager.contentsOfDirectory(at: unpacked, includingPropertiesForKeys: nil)) ?? []
+        let packs = children.filter {
+            !$0.lastPathComponent.hasPrefix(".") && manager.fileExists(atPath: $0.appendingPathComponent(ModelPackManifest.fileName).path)
+        }
+        guard packs.count == 1, let pack = packs.first else { throw ModelPackError.notAPack }
+        return pack
+    }
+
     /// Validates the pack (manifest, files, licence), compiles its model on the device, checks the model's
     /// inputs and outputs against its kind's contract, then moves it into the store in one step.
     /// Throws `ModelPackError` with a message for the user.
