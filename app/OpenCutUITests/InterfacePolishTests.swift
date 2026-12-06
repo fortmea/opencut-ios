@@ -14,7 +14,9 @@ final class InterfacePolishUITests: UITestCase {
         let bar = el("toolbar").frame
         return app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'tool-'")).allElementsBoundByIndex
             .map { (id: $0.identifier, frame: $0.frame) }
-            .filter { $0.frame.width > 0 && $0.frame.intersects(bar) }
+            // Only tiles wholly inside the scrolling bar: a tile scrolled half out of it reports its full frame,
+            // which then reaches under the pinned Excluir/Camada buttons beside the bar.
+            .filter { $0.frame.width > 0 && $0.frame.minX >= bar.minX - 1 && $0.frame.maxX <= bar.maxX + 1 }
             .sorted { $0.frame.minX < $1.frame.minX }
     }
 

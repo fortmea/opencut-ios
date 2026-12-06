@@ -23,6 +23,7 @@ struct SlowMotionSection: View {
                     .buttonStyle(.bordered)
                     .tint(Theme.accent)
                     .disabled(!hasPack || !InterpolationPlan.canSlow(speed: speed, factor: factor))
+                    .accessibilityLabel(Text("Câmera lenta suave, \(InterpolationPlan.speedLabel(factor: factor))"))
                     .accessibilityIdentifier("slowmo-\(factor)")
                 }
             }

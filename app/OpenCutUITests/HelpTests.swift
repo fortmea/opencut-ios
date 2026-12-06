@@ -5,7 +5,12 @@ final class HelpTests: UITestCase {
         launch("library")
         el("help").tap()
         XCTAssertTrue(exists("help-start", timeout: 5))
-        for id in ["timeline", "layers", "export", "keys"] { XCTAssertTrue(exists("help-\(id)"), id) }
+        // The list is lazy: later topics exist only once scrolled to.
+        for id in ["timeline", "layers", "export", "keys", "models", "safety"] {
+            for _ in 0 ..< 6 where !el("help-\(id)").exists { app.swipeUp() }
+            XCTAssertTrue(exists("help-\(id)"), id)
+        }
+        for _ in 0 ..< 6 where !el("help-layers").isHittable { app.swipeDown() }
         el("help-layers").tap()
         XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 3))
         app.navigationBars.buttons.firstMatch.tap()

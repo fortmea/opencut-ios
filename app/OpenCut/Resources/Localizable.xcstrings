@@ -7023,6 +7023,16 @@
         }
       }
     },
+    "Câmera lenta suave, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smooth slow motion, %@"
+          }
+        }
+      }
+    },
     "Câmera lenta suave: %@." : {
       "localizations" : {
         "en" : {

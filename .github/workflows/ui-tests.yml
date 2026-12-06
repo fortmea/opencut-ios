@@ -11,6 +11,10 @@ on:
         description: "Simulator name prefix (iPhone or iPad)"
         default: "iPhone"
         required: false
+      only:
+        description: "Optional tests to run, comma separated (e.g. ClipToolTests/testVolumeAndMute,HelpTests)"
+        default: ""
+        required: false
 
 concurrency:
   group: ui-${{ github.ref }}
@@ -32,15 +36,24 @@ jobs:
       - name: UI tests
         env:
           DEVICE_KIND: ${{ inputs.device || 'iPhone' }}
+          ONLY: ${{ inputs.only || '' }}
         run: |
           set +e
+          filters=()
+          IFS=',' read -ra picked <<< "$ONLY"
+          for t in "${picked[@]}"; do t="$(echo "$t" | xargs)"; [ -n "$t" ] && filters+=("-only-testing:OpenCutUITests/$t"); done
           device="$(xcrun simctl list devices available "$DEVICE_KIND" | grep -m1 -o "$DEVICE_KIND [^(]*" | sed 's/ *$//')"
           echo "Simulator: $device"
           xcodebuild test -project OpenCut.xcodeproj -scheme OpenCutUI -derivedDataPath build \
-            -resultBundlePath build/OpenCutUI.xcresult \
+            -resultBundlePath build/OpenCutUI.xcresult "${filters[@]}" \
             -destination "platform=iOS Simulator,name=$device" 2>&1 \
             | tee ui.log | grep -E "error:|Test Case .* (passed|failed)|Executed|\*\* "
-          exit ${PIPESTATUS[0]}
+          status=${PIPESTATUS[0]}
+          if [ "$status" != 0 ]; then
+            # The steps that led to each failure, readable in the job log without the result bundle.
+            echo "::group::Failure context"; grep -B 30 -E ": error: " ui.log | grep -vE "^\s*$" | tail -400; echo "::endgroup::"
+          fi
+          exit $status
       - name: Upload the log and result bundle
         if: always()
         uses: actions/upload-artifact@v4
