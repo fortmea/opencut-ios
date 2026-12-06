@@ -22,7 +22,10 @@ final class FeatureTests: UITestCase {
 
     func testResumeShortcutOpensTheMostRecentProject() {
         launch("library")
-        XCTAssertTrue(exists("resume-project", timeout: 10))
+        // The first "library" launch of a run builds the media: the shortcut appears with the first project,
+        // while the "preparing" overlay still covers the screen. Wait for the last project.
+        XCTAssertTrue(exists("project-card-Beta", timeout: 30))
+        XCTAssertTrue(exists("resume-project", timeout: 5))
         el("resume-project").tap()
         XCTAssertTrue(exists("timeline", timeout: 10))
     }
