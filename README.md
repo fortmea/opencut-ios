@@ -21,6 +21,11 @@ sem servidor, sem nada saindo do seu telefone.
 - Copiar/colar itens, também entre projetos; seleção múltipla; atalhos de teclado e arrastar-e-soltar no iPad
 - Miniaturas de filtros, efeitos e transições; cópia leve (proxy) de vídeos 4K na prévia
 - Ajuda e tour dentro do app
+- IA no aparelho (frameworks da Apple): recortar objetos e pessoas, desfocar rostos, reenquadrar para outro formato,
+  legendas com palavras destacadas e tradução, cortar silêncios, cor automática, melhores momentos, sons e um
+  assistente de edição (Apple Intelligence)
+- Pacotes de modelo opcionais (`.opencutmodel.zip`, importados em Ajustes → Modelos de IA; o app nunca baixa nada):
+  **RIFE** para câmera lenta suave e **Demucs** para separar voz e música
 
 **Site e guia do usuário:** https://fortmea.github.io/opencut-ios/ (também em inglês).
 
@@ -28,6 +33,8 @@ sem servidor, sem nada saindo do seu telefone.
 
 Baixe o `OpenCut.ipa` da última [release](https://github.com/fortmea/opencut-ios/releases) (ou do artefato
 `ipa` do CI) e instale por sideload (Selo, SideStore, AltStore, LiveContainer…). Requer iOS/iPadOS 26.
+Os pacotes de modelo opcionais (`RIFE.opencutmodel.zip`, `Demucs.opencutmodel.zip`) ficam na mesma release; o
+levantamento dos próximos está em `specs/pipeline/2026-12-09/01-survey.md`.
 
 ## Documentação e testes
 

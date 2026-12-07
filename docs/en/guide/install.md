@@ -20,6 +20,13 @@ OpenCut is not on the App Store. You install the unsigned `OpenCut.ipa` directly
 
 <div class="note">Requires iOS 26. Works on iPhone and iPad. Apps signed with a free Apple ID must be re-signed every 7 days.</div>
 
+### Model packs (optional)
+
+Two features use a model you install only if you want: **smooth slow motion** (`RIFE.opencutmodel.zip`, 10 MB) and
+**split voice** (`Demucs.opencutmodel.zip`, 102 MB). Download them from the same [release](https://github.com/fortmea/opencut-ios/releases/latest)
+and import the `.zip` as it is in **Settings** (gear in the library) > **AI models** > **Import pack**. Details in
+[Getting started]({{ '/en/guide/start/' | relative_url }}). The app works without them and never downloads anything by itself.
+
 ### Permissions
 
 - **Photos**: to import from your library and save exported videos.

@@ -39,4 +39,10 @@ en_url: /en/guide/troubleshooting/
 **Exportar o projeto avisa que faltam arquivos.** Mídias que o projeto usa mas que não estão mais na pasta ficam de fora do pacote; o aviso diz quantas. O pacote temporário é apagado depois que a folha de compartilhamento fecha.
 
 
+**O pacote de modelo não importa.** Escolha o arquivo `.zip` baixado (ou a pasta `.opencutmodel` já descompactada); o app explica o motivo quando o pacote não serve (arquivo danificado, formato mais novo, modelo diferente). Se o ZIP estiver danificado, baixe de novo e confira com o `.sha256` da página de versões.
+
+**Separar voz demora ou esquenta o aparelho.** O Demucs processa o som em trechos de 7,8 s no aparelho; músicas longas levam alguns minutos. Toque em **Cancelar** se quiser parar: nada muda no projeto. Separe só o trecho que vai usar (corte o clipe antes).
+
+**O assistente diz que o Apple Intelligence não está disponível.** Ele precisa de um aparelho compatível com o Apple Intelligence ativado em Ajustes; o app nunca usa um servidor no lugar.
+
 </div>

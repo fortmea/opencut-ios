@@ -39,4 +39,10 @@ pt: /guide/troubleshooting/
 **Exporting the project warns that files are missing.** Media the project uses that is no longer in its folder is left out of the package; the notice says how many. The temporary package is deleted after the share sheet closes.
 
 
+**The model pack does not import.** Choose the downloaded `.zip` file (or the unzipped `.opencutmodel` folder); the app says why when a pack does not fit (damaged file, newer format, a different model). If the ZIP is damaged, download it again and check it against the `.sha256` on the releases page.
+
+**Split voice is slow or warms the device.** Demucs processes the sound in 7.8 s chunks on the device; long songs take a few minutes. Tap **Cancel** to stop: nothing changes in the project. Separate only the part you will use (trim the clip first).
+
+**The assistant says Apple Intelligence is not available.** It needs a compatible device with Apple Intelligence turned on in Settings; the app never uses a server instead.
+
 </div>

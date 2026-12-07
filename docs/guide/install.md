@@ -20,6 +20,13 @@ O OpenCut não está na App Store. Você instala o arquivo `OpenCut.ipa` (sem as
 
 <div class="note">Requer iOS 26. Funciona em iPhone e iPad. Apps assinados com Apple ID gratuito precisam ser reassinados a cada 7 dias.</div>
 
+### Pacotes de modelo (opcional)
+
+Dois recursos usam um modelo que você instala só se quiser: a **câmera lenta suave** (`RIFE.opencutmodel.zip`, 10 MB) e
+**separar voz** (`Demucs.opencutmodel.zip`, 102 MB). Baixe-os na mesma [versão](https://github.com/fortmea/opencut-ios/releases/latest)
+e importe o `.zip` como veio em **Ajustes** (engrenagem na biblioteca) > **Modelos de IA** > **Importar pacote**. Detalhes em
+[Primeiros passos]({{ '/guide/start/' | relative_url }}). O app funciona sem eles e nunca baixa nada sozinho.
+
 ### Permissões
 
 - **Fotos**: para importar da galeria e salvar vídeos exportados.
